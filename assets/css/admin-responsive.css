@@ -1,8 +1,8 @@
 /* Shared admin theme and responsive shell. Page-specific data and actions stay in place. */
 :root {
   --admin-teal: #013230;
-  --admin-cream: #fdf3e4;
-  --admin-orange: #fb7a0c;
+  --admin-cream: #f3ebdd;
+  --admin-orange: #ff6a1f;
   --admin-line: #d6cdbc;
   --admin-surface: #fffaf2;
   --topbar-bg: var(--admin-teal);
@@ -223,7 +223,7 @@
 }
 
 /* Admin sign-in */
-.login-page-body { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); background: #FDF3E4 !important; }
+.login-page-body { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); background: #F3EBDD !important; }
 .login-page-body .login-card { box-sizing: border-box; padding: 28px 22px 24px; border-radius: 20px; background: #FFF8EC !important; border: 1px solid #EEDCC1 !important; }
 .login-brand-header { text-align: center; margin-bottom: 22px; }
 .login-brand-logo { width: 150px !important; height: 68px !important; margin: 0 auto 14px; }

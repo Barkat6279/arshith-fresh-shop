@@ -156,11 +156,11 @@
 
         .form-input-control, .form-select-control {
             width: 100% !important;
-            height: 44px !important;
+            height: 56px !important;
             border: 1.5px solid var(--brand-teal) !important;
-            border-radius: 10px !important;
+            border-radius: 14px !important;
             padding: 0 14px !important;
-            font-size: 13.5px !important;
+            font-size: 16px !important; font-weight: 500 !important;
             font-family: 'Plus Jakarta Sans', sans-serif !important;
             color: var(--brand-teal) !important;
             background: var(--brand-cream) !important;
@@ -182,6 +182,10 @@
             background: var(--brand-cream) !important;
             box-shadow: none !important;
         }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; min-width: 0; }
+        .form-grid > .is-wide { grid-column: 1 / -1; }
+        @media (min-width: 600px) { .form-grid.is-three { grid-template-columns: 1fr 1fr 1fr; } .form-grid.is-three > .is-wide { grid-column: auto; } }
 
         .dual-inputs-grid {
             display: grid !important;
@@ -212,341 +216,55 @@
             user-select: none !important;
         }
 
-        /* ============================================================ */
-        /* ADDRESS AUTOCOMPLETE & GEOLOCATION STYLES                   */
-        /* ============================================================ */
-        .address-autocomplete-wrapper {
-            position: relative !important;
-            width: 100% !important;
-        }
+        /* Fields */
+        .field { min-width: 0; }
+        .field > label, .field > .field-label { display: block; margin: 0 0 6px; font-size: 13.5px; font-weight: 600; line-height: 1.4; color: var(--brand-teal); }
+        .field-note { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--brand-teal); }
+        .field-note[hidden] { display: none; }
+        .field-note.is-bad { color: #b42318; font-weight: 600; }
+        #checkoutForm :is(input, select)::placeholder { opacity: .68 !important; }
+        #checkoutForm .form-input-control[aria-invalid="true"] { border-color: #b42318 !important; }
+        .delivery-area-note { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 14px; font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--brand-teal); }
 
-        .locate-btn {
-            cursor: pointer !important;
-            pointer-events: auto !important;
-            transition: all 0.25s ease !important;
-            user-select: none !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            font-size: 15px !important;
-        }
+        /* Address search */
+        .address-autocomplete-wrapper { position: relative; width: 100%; }
+        .address-autocomplete-wrapper > .form-input-control { padding-right: 56px !important; text-overflow: ellipsis; }
+        .locate-btn { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--brand-orange); cursor: pointer; }
+        .locate-btn.is-busy svg { animation: dd-spin 1.2s linear infinite; }
 
-        .locate-btn:hover {
-            transform: translateY(-50%) scale(1.18) !important;
-            filter: none !important;
-        }
-
-        .locate-btn.locating {
-            animation: spinLocateIcon 1s linear infinite !important;
-            color: var(--brand-teal) !important;
-        }
-
-        @keyframes spinLocateIcon {
-            from { transform: translateY(-50%) rotate(0deg); }
-            to { transform: translateY(-50%) rotate(360deg); }
-        }
-
-        .address-dropdown {
-            position: absolute !important;
-            top: calc(100% + 6px) !important;
-            left: 0 !important;
-            right: 0 !important;
-            background: var(--brand-cream) !important;
-            border-radius: 14px !important;
-            border: 1.5px solid var(--brand-teal) !important;
-            box-shadow: none !important;
-            z-index: 99999 !important;
-            max-height: 290px !important;
-            overflow-y: auto !important;
-            padding: 6px !important;
-            box-sizing: border-box !important;
-            animation: addressDropdownSlide 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
-        }
-
-        @keyframes addressDropdownSlide {
-            from { opacity: 0; transform: translateY(-6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .address-dropdown::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        .address-dropdown::-webkit-scrollbar-thumb {
-            background: var(--brand-cream);
-            border-radius: 4px;
-        }
-
-        .address-dropdown::-webkit-scrollbar-thumb:hover {
-            background: var(--brand-cream);
-        }
-
-        .address-locate-action {
-            display: flex !important;
-            align-items: center !important;
-            gap: 10px !important;
-            padding: 10px 12px !important;
-            background: var(--brand-cream) !important;
-            border-radius: 10px !important;
-            margin-bottom: 6px !important;
-            border: 1px dashed var(--brand-teal) !important;
-            cursor: pointer !important;
-            color: var(--brand-teal) !important;
-            font-weight: 700 !important;
-            font-size: 13px !important;
-            transition: all 0.2s ease !important;
-        }
-
-        .address-locate-action:hover, .address-locate-action.active {
-            background: var(--brand-cream) !important;
-            transform: scale(0.99) !important;
-            box-shadow: none !important;
-        }
-
-        .address-locate-action .locate-pulse-icon {
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            width: 24px !important;
-            height: 24px !important;
-            background: var(--brand-teal) !important;
-            color: var(--brand-cream) !important;
-            border-radius: 50% !important;
-            font-size: 12px !important;
-            flex-shrink: 0 !important;
-            animation: locatePulse 1.8s infinite !important;
-        }
-
-        @keyframes locatePulse {
-            0% { box-shadow: none; }
-            70% { box-shadow: none; }
-            100% { box-shadow: none; }
-        }
-
-        .address-dropdown-item {
-            display: flex !important;
-            align-items: flex-start !important;
-            gap: 10px !important;
-            padding: 9px 12px !important;
-            border-radius: 9px !important;
-            cursor: pointer !important;
-            transition: all 0.15s ease !important;
-            border-bottom: 1px solid var(--brand-teal) !important;
-        }
-
-        .address-dropdown-item:last-child {
-            border-bottom: none !important;
-        }
-
-        .address-dropdown-item:hover, .address-dropdown-item.active {
-            background: var(--brand-cream) !important;
-            border-color: var(--brand-teal) !important;
-        }
-
-        .address-item-icon {
-            font-size: 15px !important;
-            line-height: 1.2 !important;
-            flex-shrink: 0 !important;
-            color: var(--brand-teal) !important;
-            margin-top: 2px !important;
-        }
-
-        .address-item-content {
-            flex: 1 !important;
-            min-width: 0 !important;
-        }
-
-        .address-item-title {
-            font-size: 13.5px !important;
-            font-weight: 700 !important;
-            color: var(--brand-teal) !important;
-            line-height: 1.3 !important;
-            white-space: nowrap !important;
-            overflow: hidden !important;
-            text-overflow: ellipsis !important;
-        }
-
-        .address-item-title mark {
-            background: transparent !important;
-            color: var(--brand-teal) !important;
-            font-weight: 800 !important;
-            border-radius: 3px !important;
-            padding: 0 2px !important;
-        }
-
-        .address-item-sub {
-            font-size: 11.5px !important;
-            color: var(--brand-teal) !important;
-            margin-top: 2px !important;
-            line-height: 1.2 !important;
-            white-space: nowrap !important;
-            overflow: hidden !important;
-            text-overflow: ellipsis !important;
-        }
-
-        .address-field-autofilled {
-            animation: fieldAutofillGlow 1.2s ease !important;
-        }
-
-        @keyframes fieldAutofillGlow {
-            0% {
-                border-color: var(--brand-teal) !important;
-                background-color: var(--brand-cream) !important;
-                box-shadow: none !important;
-            }
-            100% {
-                border-color: var(--brand-teal);
-                background-color: var(--brand-cream);
-                box-shadow: none;
-            }
-        }
-
-        /* PAYMENT SECTION STYLING */
-        .payment-option-card {
-            border: 1.5px solid var(--brand-teal) !important;
-            border-radius: 12px !important;
-            margin-bottom: 10px !important;
-            overflow: hidden !important;
-            transition: all 0.2s ease !important;
-            cursor: pointer !important;
-            background: var(--brand-cream) !important;
-            width: 100% !important;
-            box-sizing: border-box !important;
-        }
-
-        .payment-option-card.selected {
-            border-color: var(--brand-teal) !important;
-            box-shadow: none !important;
-            background-color: var(--brand-cream) !important;
-        }
-
-        .payment-option-header {
-            display: flex !important;
-            align-items: center !important;
-            justify-content: space-between !important;
-            padding: 12px 14px !important;
-            background: var(--brand-cream) !important;
-            gap: 8px !important;
-            width: 100% !important;
-            box-sizing: border-box !important;
-        }
-
-        .payment-option-left {
-            display: flex !important;
-            align-items: center !important;
-            gap: 10px !important;
-            min-width: 0 !important;
-            flex: 1 1 auto !important;
-        }
-
-        .payment-radio-circle {
-            width: 18px !important;
-            height: 18px !important;
-            min-width: 18px !important;
-            min-height: 18px !important;
-            border-radius: 50% !important;
-            border: 2px solid var(--brand-teal) !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            transition: all 0.2s !important;
-        }
-
-        .payment-option-card.selected .payment-radio-circle {
-            border-color: var(--brand-teal) !important;
-        }
-
-        .payment-radio-inner {
-            width: 8px !important;
-            height: 8px !important;
-            border-radius: 50% !important;
-            background-color: transparent !important;
-            transition: all 0.2s !important;
-        }
-
-        .payment-option-card.selected .payment-radio-inner {
-            background-color: var(--brand-teal) !important;
-        }
-
-        .payment-name {
-            font-size: 13px !important;
-            font-weight: 700 !important;
-            color: var(--brand-teal) !important;
-            line-height: 1.3 !important;
-        }
-
-        .payment-badges {
-            display: flex !important;
-            gap: 4px !important;
-            align-items: center !important;
-            flex-shrink: 0 !important;
-        }
-
-        .payment-option-body {
-            padding: 12px 14px !important;
-            background: var(--brand-cream) !important;
-            border-top: 1px solid var(--brand-teal) !important;
-            font-size: 12.5px !important;
-            color: var(--brand-teal) !important;
-            line-height: 1.5 !important;
-            display: none;
-            width: 100% !important;
-            box-sizing: border-box !important;
-        }
-
-        .payment-option-card.selected .payment-option-body {
-            display: block !important;
-        }
+        /* Payment method */
+        .pay-method { border: 1.5px solid var(--brand-teal); border-radius: 14px; background: var(--brand-cream); color: var(--brand-teal); overflow: hidden; }
+        .pay-method.is-wrong { border-color: #b42318; }
+        .pay-method-field { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 14px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+        .pay-method-field:focus-visible { outline: 2px solid var(--brand-orange) !important; outline-offset: -4px !important; }
+        .pay-method-field[aria-expanded="true"] .dd-arrow { transform: rotate(180deg); }
+        .pay-method-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .18s ease, visibility 0s .18s; }
+        .pay-method-panel > div { min-height: 0; overflow: hidden; }
+        .pay-method.is-open .pay-method-panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .22s ease; }
+        .pay-option { display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 64px; padding: 12px 14px; border: 0; border-top: 1px solid rgba(1,50,48,.16) !important; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+        .pay-option[aria-checked="true"] { background: rgba(1,50,48,.07); }
+        .pay-option[aria-disabled="true"] { cursor: not-allowed; }
+        .pay-option[aria-disabled="true"] :is(.pay-dot, .dd-icon, b) { opacity: .5 !important; }
+        .pay-option:focus-visible { outline: 2px solid var(--brand-orange) !important; outline-offset: -4px !important; }
+        .pay-dot { flex: none; width: 20px; height: 20px; margin-top: 2px; box-sizing: border-box; border: 2px solid var(--brand-teal); border-radius: 50%; }
+        [aria-checked="true"] > .pay-dot { border-color: var(--brand-orange); background: radial-gradient(circle, var(--brand-orange) 0 5px, transparent 5.5px); }
+        @media (prefers-reduced-motion: reduce) { .pay-method-panel { transition: none !important; } }
 
         /* BILLING ADDRESS BOX */
         .billing-options-box {
             border: 1.5px solid var(--brand-teal) !important;
-            border-radius: 12px !important;
-            overflow: hidden !important;
+            border-radius: 14px !important;
+            overflow: visible !important;
             background: var(--brand-cream) !important;
             width: 100% !important;
             box-sizing: border-box !important;
         }
 
-        .billing-option-row {
-            display: flex !important;
-            align-items: center !important;
-            gap: 10px !important;
-            padding: 13px 14px !important;
-            cursor: pointer !important;
-            font-size: 13.5px !important;
-            transition: background 0.15s ease !important;
-            width: 100% !important;
-            box-sizing: border-box !important;
-        }
-
-        .billing-option-row:not(:last-child) {
-            border-bottom: 1px solid var(--brand-teal) !important;
-        }
-
-        .billing-option-row.selected {
-            background-color: var(--brand-cream) !important;
-        }
-
-        .radio-dot-active {
-            width: 16px !important;
-            height: 16px !important;
-            min-width: 16px !important;
-            border-radius: 50% !important;
-            border: 5px solid var(--brand-teal) !important;
-            background: var(--brand-cream) !important;
-            box-sizing: border-box !important;
-        }
-
-        .radio-dot-inactive {
-            width: 16px !important;
-            height: 16px !important;
-            min-width: 16px !important;
-            border-radius: 50% !important;
-            border: 2px solid var(--brand-teal) !important;
-            background: var(--brand-cream) !important;
-            box-sizing: border-box !important;
-        }
+        .billing-option-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 12px 14px; box-sizing: border-box; border: 0; background: none; color: var(--brand-teal); font: inherit; font-size: 15px; font-weight: 500; text-align: left; cursor: pointer; }
+        .billing-option-row + .billing-option-row { border-top: 1px solid rgba(1,50,48,.16) !important; }
+        .billing-option-row .pay-dot { margin-top: 0; }
+        .billing-form { display: grid; gap: 14px; padding: 14px; border-top: 1px solid rgba(1,50,48,.16) !important; }
+        .billing-form[hidden] { display: none; }
 
         .pay-now-btn {
             background: var(--brand-teal) !important;
@@ -1376,6 +1094,9 @@
         });
     </script>
     <link rel="stylesheet" href="../assets/css/premium-theme.css">
+    <link rel="stylesheet" href="../assets/css/dropdown.css">
+    <script src="../assets/js/dropdown.js" defer></script>
+    <script src="../assets/js/address-field.js"></script>
     <script src="../assets/js/brand-theme.js" defer blocking="render"></script>
 </head>
 
@@ -1474,9 +1195,9 @@
                     </span>
                 </div>
 
-                <div class="input-icon-wrap">
-                    <input type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="254" placeholder="Email address *" aria-label="Email address" required class="form-input-control" id="contactInput">
-                    <span class="input-icon-right">ⓘ</span>
+                <div class="field">
+                    <label for="contactInput">Email address *</label>
+                    <input type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="254" placeholder="name@example.com" required class="form-input-control" id="contactInput">
                 </div>
                 <div class="email-code-box" id="emailCodeBox" hidden>
                     <p id="emailCodeText" role="status"></p>
@@ -1497,42 +1218,64 @@
                 <div class="checkout-section-title" style="margin-top: 24px;">
                     <span>Delivery</span>
                 </div>
-                <div style="font-size: 12.5px; color: var(--brand-teal); background: var(--brand-cream); border: 1px solid var(--brand-teal); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Delivery in Bangalore (Bengaluru) only. PIN codes starting with 560</span>
+                <div class="delivery-area-note">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>We deliver in Bangalore (Bengaluru) only. PIN codes start with 560.</span>
                 </div>
 
-                <div style="margin-bottom: 12px;">
-                    <select class="form-select-control" id="countrySelect">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="firstNameInput">First name *</label>
+                        <input type="text" autocomplete="given-name" maxlength="70" required class="form-input-control" id="firstNameInput">
+                    </div>
+                    <div class="field">
+                        <label for="lastNameInput">Last name *</label>
+                        <input type="text" autocomplete="family-name" maxlength="70" required class="form-input-control" id="lastNameInput">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="addressInput">Delivery address *</label>
+                    <div class="address-autocomplete-wrapper" id="shippingAddressWrap">
+                        <input type="text" placeholder="House no., street, area" required class="form-input-control" id="addressInput" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="addressNote">
+                        <button type="button" class="locate-btn" id="locateAddressBtn" aria-label="Use my current location"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+                        <div class="dd-list" id="addressDropdown" hidden></div>
+                    </div>
+                    <p class="field-note" id="addressNote" role="status" hidden></p>
+                </div>
+
+                <div class="field">
+                    <label for="apartmentInput">Flat, floor or landmark (optional)</label>
+                    <input type="text" class="form-input-control" id="apartmentInput">
+                </div>
+
+                <div class="form-grid is-three">
+                    <div class="field">
+                        <label for="cityInput">City *</label>
+                        <input type="text" autocomplete="address-level2" value="Bengaluru" required class="form-input-control" id="cityInput">
+                    </div>
+                    <div class="field">
+                        <span class="field-label">State *</span>
+                        <select class="form-select-control" id="stateSelect" aria-label="State">
+                            <option value="Karnataka" selected>Karnataka</option>
+                        </select>
+                    </div>
+                    <div class="field is-wide">
+                        <label for="pinCodeInput">PIN code *</label>
+                        <input type="text" placeholder="560xxx" inputmode="numeric" maxlength="6" autocomplete="postal-code" required aria-describedby="deliveryCheck" class="form-input-control" id="pinCodeInput">
+                    </div>
+                </div>
+                <p class="field-note" id="deliveryCheck" role="status" hidden></p>
+
+                <div class="field">
+                    <span class="field-label">Country</span>
+                    <select class="form-select-control" id="countrySelect" aria-label="Country">
                         <option value="India" selected>India</option>
                     </select>
                 </div>
 
-                <div class="dual-inputs-grid">
-                    <input type="text" placeholder="First name *" aria-label="First name" autocomplete="given-name" maxlength="70" required class="form-input-control" id="firstNameInput">
-                    <input type="text" placeholder="Last name *" aria-label="Last name" autocomplete="family-name" maxlength="70" required class="form-input-control" id="lastNameInput">
-                </div>
-
-                <div class="input-icon-wrap address-autocomplete-wrapper" style="margin-top: 12px;" id="shippingAddressWrap">
-                    <input type="text" placeholder="House no., building, street, area *" aria-label="Delivery address" required class="form-input-control" id="addressInput" autocomplete="off" style="padding-right: 42px !important;">
-                    <span class="input-icon-right locate-btn" id="locateAddressBtn" title="Auto-detect current location (GPS)" style="cursor: pointer; pointer-events: auto;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span>
-                    <div class="address-dropdown" id="addressDropdown" style="display: none;"></div>
-                </div>
-
-                <div style="margin-top: 12px;">
-                    <input type="text" placeholder="Apartment, suite, etc. (optional)" class="form-input-control" id="apartmentInput">
-                </div>
-
-                <div class="triple-inputs-grid">
-                    <input type="text" placeholder="City (Bengaluru) *" aria-label="City" value="Bengaluru" required class="form-input-control" id="cityInput">
-                    <select class="form-select-control" id="stateSelect">
-                        <option value="Karnataka" selected>Karnataka</option>
-                    </select>
-                    <input type="text" placeholder="PIN code (starts with 560) *" aria-label="PIN code" inputmode="numeric" autocomplete="postal-code" required class="form-input-control" id="pinCodeInput">
-                </div>
-
-                <div class="input-icon-wrap" style="margin-top: 12px;">
-                    <input type="tel" autocomplete="tel" placeholder="10-digit mobile number *" aria-label="Mobile number" required class="form-input-control" id="phoneInput">
-                    <span class="input-icon-right" title="In case there's an issue with delivery">ⓘ</span>
+                <div class="field">
+                    <label for="phoneInput">Mobile number *</label>
+                    <input type="tel" autocomplete="tel" placeholder="10-digit mobile number" required class="form-input-control" id="phoneInput">
                 </div>
 
                 <label class="checkbox-row" style="margin-top: 16px;">
@@ -1546,32 +1289,27 @@
                     <span>Payment Method</span>
                 </div>
                 <div class="is-payment" style="font-size: 13px; color: var(--brand-teal); margin-bottom: 12px;">
-                    All transactions are 100% secure, encrypted, and backed by Razorpay.
+                    Online payments are handled securely by Razorpay.
                 </div>
 
-                <!-- Razorpay Option -->
-                <div class="is-payment payment-option-card selected" id="cardRazorpay" onclick="selectPaymentMethod('Razorpay')">
-                    <div class="payment-option-header">
-                        <div class="payment-option-left">
-                            <div class="payment-radio-circle">
-                                <div class="payment-radio-inner"></div>
-                            </div>
-                            <span class="payment-name">Razorpay Secure (UPI, Cards, NetBanking, Wallets)</span>
-                        </div>
-                        <div class="payment-badges" style="display: flex; gap: 4px; align-items: center;">
-                            <span style="font-size: 10px; background: var(--brand-teal); color: var(--brand-cream); padding: 2px 5px; border-radius: 3px; font-weight: bold;">UPI</span>
-                            <span style="font-size: 10px; background: var(--brand-teal); color: var(--brand-cream); padding: 2px 5px; border-radius: 3px; font-weight: bold;">VISA</span>
-                            <span style="font-size: 10px; background: var(--brand-orange); color: var(--brand-cream); padding: 2px 5px; border-radius: 3px; font-weight: bold;">MC</span>
-                            <span class="badge-more" style="font-size: 10px; background: var(--brand-cream); color: var(--brand-teal); padding: 2px 4px; border-radius: 3px;">+18</span>
-                        </div>
-                    </div>
-                    <div class="payment-option-body">
-                        You'll be securely prompted by the official Razorpay payment modal to complete payment via UPI (GPay, PhonePe, Paytm), Credit/Debit Card, NetBanking, or Wallet.
-                    </div>
-                    <div id="paymentMaintenanceBanner" style="display: block; margin: 0 14px 12px 14px; padding: 10px 12px; background: var(--brand-cream); border: 1px solid var(--brand-teal); border-radius: 6px; font-size: 12.5px; color: var(--brand-orange); font-weight: 600;">
-                        🛠️ Our online payment server is currently under service. Please try after some time, or shop from our offline store in Bengaluru.
-                    </div>
+                <div class="is-payment pay-method" id="payMethod">
+                    <button type="button" class="pay-method-field" id="payMethodField" aria-expanded="false" aria-controls="payMethodPanel" aria-describedby="payMethodNote">
+                        <span class="dd-icon" id="payMethodIcon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg></span>
+                        <span class="dd-words"><b id="payMethodName">Select payment method</b><small id="payMethodSub"></small></span>
+                        <svg class="dd-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="pay-method-panel" id="payMethodPanel"><div role="radiogroup" aria-label="Payment Method">
+                        <button type="button" class="pay-option" role="radio" aria-checked="false" data-method="Razorpay">
+                            <span class="pay-dot"></span><span class="dd-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg></span>
+                            <span class="dd-words"><b>Online Payment</b><small>Pay securely online</small></span>
+                        </button>
+                        <button type="button" class="pay-option" role="radio" aria-checked="false" data-method="COD">
+                            <span class="pay-dot"></span><span class="dd-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/></svg></span>
+                            <span class="dd-words"><b>Cash on Delivery</b><small>Pay when your order is delivered</small></span>
+                        </button>
+                    </div></div>
                 </div>
+                <p class="is-payment field-note" id="payMethodNote" role="status" hidden></p>
 
                 <!-- BILLING ADDRESS SECTION -->
                 <div class="is-payment checkout-section-title" style="margin-top: 28px;">
@@ -1579,70 +1317,65 @@
                 </div>
 
                 <div class="is-payment billing-options-box" id="billingOptionsBox">
-                    <!-- Option 1: Same as shipping address -->
-                    <div class="billing-option-row selected" id="billingSameRow" onclick="selectBillingOption('same')">
-                        <span class="radio-dot-active" id="billingSameDot"></span>
-                        <span style="font-weight: 500; color: var(--brand-teal);">Same as shipping address</span>
+                    <div role="radiogroup" aria-label="Billing address">
+                        <button type="button" class="billing-option-row" role="radio" aria-checked="true" id="billingSameRow" onclick="selectBillingOption('same')"><span class="pay-dot"></span><span>Same as delivery address</span></button>
+                        <button type="button" class="billing-option-row" role="radio" aria-checked="false" id="billingDiffRow" onclick="selectBillingOption('different')"><span class="pay-dot"></span><span>Use a different billing address</span></button>
                     </div>
 
-                    <!-- Option 2: Use a different billing address -->
-                    <div class="billing-option-row" id="billingDiffRow" onclick="selectBillingOption('different')">
-                        <span class="radio-dot-inactive" id="billingDiffDot"></span>
-                        <span style="font-weight: 500; color: var(--brand-teal);">Use a different billing address</span>
+                    <div class="billing-form" id="billingFormContainer" hidden>
+                        <div class="form-grid">
+                            <div class="field">
+                        <label for="billingFirstNameInput">First name *</label>
+                        <input type="text" maxlength="70" class="form-input-control" id="billingFirstNameInput">
+                    </div>
+                            <div class="field">
+                        <label for="billingLastNameInput">Last name *</label>
+                        <input type="text" maxlength="70" class="form-input-control" id="billingLastNameInput">
+                    </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="billingAddressInput">Billing address *</label>
+                            <div class="address-autocomplete-wrapper" id="billingAddressWrap">
+                                <input type="text" id="billingAddressInput" placeholder="House no., street, area" class="form-input-control" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="billingAddressNote">
+                                <button type="button" class="locate-btn" id="locateBillingAddressBtn" aria-label="Use my current location for billing"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+                                <div class="dd-list" id="billingAddressDropdown" hidden></div>
+                            </div>
+                            <p class="field-note" id="billingAddressNote" role="status" hidden></p>
+                        </div>
+
+                        <div class="field">
+                        <label for="billingApartmentInput">Flat, floor or landmark (optional)</label>
+                        <input type="text" class="form-input-control" id="billingApartmentInput">
                     </div>
 
-                    <!-- Billing Address Form Container (Displayed when 'different' is selected) -->
-                    <div id="billingFormContainer" style="display: none; padding: 20px; background: var(--brand-cream); border-top: 1px solid var(--brand-teal);">
-                        <div class="dual-inputs-grid" style="margin-top: 0;">
-                            <div>
-                                <label style="display: block; font-size: 12.5px; font-weight: 600; color: var(--brand-teal); margin-bottom: 5px;">First name</label>
-                                <input type="text" id="billingFirstNameInput" placeholder="First name" class="form-input-control">
-                            </div>
-                            <div>
-                                <label style="display: block; font-size: 12.5px; font-weight: 600; color: var(--brand-teal); margin-bottom: 5px;">Last name</label>
-                                <input type="text" id="billingLastNameInput" placeholder="Last name" class="form-input-control">
-                            </div>
-                        </div>
-
-                        <div style="margin-top: 12px;" class="input-icon-wrap address-autocomplete-wrapper" id="billingAddressWrap">
-                            <label style="display: block; font-size: 12.5px; font-weight: 600; color: var(--brand-teal); margin-bottom: 5px;">Address (Type starting letter to locate address)</label>
-                            <input type="text" id="billingAddressInput" placeholder="Street address, House No., Building" class="form-input-control" autocomplete="off" style="padding-right: 42px !important;">
-                            <span class="input-icon-right locate-btn" id="locateBillingAddressBtn" title="Auto-detect current location (GPS)" style="cursor: pointer; pointer-events: auto; top: 38px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span>
-                            <div class="address-dropdown" id="billingAddressDropdown" style="display: none; top: calc(100% + 4px);"></div>
-                        </div>
-
-                        <div style="margin-top: 12px;">
-                            <label style="display: block; font-size: 12.5px; font-weight: 600; color: var(--brand-teal); margin-bottom: 5px;">Apartment, suite, etc. (optional)</label>
-                            <input type="text" id="billingApartmentInput" placeholder="Apartment, suite, unit, etc." class="form-input-control">
-                        </div>
-
-                        <div class="triple-inputs-grid" style="margin-top: 12px;">
-                            <div>
-                                <label style="display: block; font-size: 12.5px; font-weight: 600; color: var(--brand-teal); margin-bottom: 5px;">City</label>
-                                <input type="text" id="billingCityInput" placeholder="City (Bengaluru)" value="Bengaluru" class="form-input-control">
-                            </div>
-                            <div>
-                                <label style="display: block; font-size: 12.5px; font-weight: 600; color: var(--brand-teal); margin-bottom: 5px;">State</label>
-                                <select id="billingStateSelect" class="form-select-control">
+                        <div class="form-grid is-three">
+                            <div class="field">
+                        <label for="billingCityInput">City *</label>
+                        <input type="text" value="Bengaluru" class="form-input-control" id="billingCityInput">
+                    </div>
+                            <div class="field">
+                                <span class="field-label">State *</span>
+                                <select id="billingStateSelect" class="form-select-control" aria-label="Billing state">
                                     <option value="Karnataka" selected>Karnataka</option>
                                 </select>
                             </div>
-                            <div>
-                                <label style="display: block; font-size: 12.5px; font-weight: 600; color: var(--brand-teal); margin-bottom: 5px;">PIN code</label>
-                                <input type="text" id="billingPinCodeInput" placeholder="PIN code (starts with 560)" class="form-input-control">
-                            </div>
+                            <div class="field is-wide">
+                        <label for="billingPinCodeInput">PIN code *</label>
+                        <input type="text" inputmode="numeric" maxlength="6" class="form-input-control" id="billingPinCodeInput">
+                    </div>
                         </div>
 
-                        <div style="margin-top: 12px;">
-                            <label style="display: block; font-size: 12.5px; font-weight: 600; color: var(--brand-teal); margin-bottom: 5px;">Phone number (for billing verification)</label>
-                            <input type="tel" id="billingPhoneInput" placeholder="10-digit phone number" class="form-input-control">
-                        </div>
+                        <div class="field">
+                        <label for="billingPhoneInput">Billing phone number (optional)</label>
+                        <input type="tel" placeholder="10-digit phone number" class="form-input-control" id="billingPhoneInput">
+                    </div>
                     </div>
                 </div>
 
                 <!-- SUBMIT BUTTON -->
                 <button type="button" id="payNowBtn" class="is-payment pay-now-btn" style="margin-top: 24px;" onclick="handlePlaceOrder(event)">
-                    <span id="payNowBtnText">Pay now</span>
+                    <span id="payNowBtnText">Select payment method</span>
                 </button>
 
 
@@ -1962,7 +1695,7 @@
     <script src="../assets/js/locationModal.js"></script>
     <script src="../assets/js/script.js?v=3.8"></script>
     <script>
-        let selectedPayment = "Razorpay";
+        let selectedPayment = ""; // The customer chooses. "Razorpay" is the only one the server accepts.
         let selectedBillingOption = "same";
         let appliedCouponCode = "";
         let appliedDiscount = 0;
@@ -2026,41 +1759,140 @@
             }
         }
 
-        // Says so on the button itself while online payment is switched off.
+        // The button always says what pressing it does.
         let payableTotal = 0;
+        let paymentStatusKnown = false;
         function payButtonLabel() {
-            return isPaymentMaintenanceHold ? "Online payment is paused" : `Pay ₹${Math.round(payableTotal)} via Razorpay`;
+            if (paymentStatusKnown && isPaymentMaintenanceHold) return "Online payment is paused";
+            return selectedPayment ? `Pay Now ₹${Math.round(payableTotal)}` : "Select payment method";
         }
 
         async function fetchPaymentMaintenanceStatus() {
             try {
-                const res = await fetch(`${API_BASE}/api/payment/status`);
+                const res = await fetch(`${API_BASE}/api/payment/status`, { signal: AbortSignal.timeout(60000) });
                 if (res.ok) {
                     const data = await res.json();
                     isPaymentMaintenanceHold = Boolean(data && data.maintenance);
-                    const banner = document.getElementById("paymentMaintenanceBanner");
-                    if (banner) {
-                        banner.style.display = isPaymentMaintenanceHold ? "block" : "none";
-                    }
-                    const btnText = document.getElementById("payNowBtnText");
-                    if (btnText && payableTotal) btnText.textContent = payButtonLabel();
+                    paymentStatusKnown = true;
+                    showPaymentMethod();
                 }
             } catch (e) {
                 console.debug("Payment status check fallback:", e);
             }
+            return paymentStatusKnown;
         }
 
+        // Why a payment method cannot be chosen now. The server has the last word when an order is made.
+        function paymentMethodProblem(method) {
+            if (method === "COD") return "Not available. Please pay online.";
+            if (paymentStatusKnown && isPaymentMaintenanceHold) return "Paused for now. Please try again after some time, or visit our store in Bengaluru.";
+            return "";
+        }
+
+        function showPaymentMethod() {
+            const box = document.getElementById("payMethod"), note = document.getElementById("payMethodNote");
+            if (selectedPayment && paymentMethodProblem(selectedPayment)) {
+                selectedPayment = "";
+                note.textContent = "Online payment was just paused, so your choice was removed.";
+                note.hidden = false;
+            }
+            const options = [...box.querySelectorAll(".pay-option")];
+            options.forEach(option => {
+                const sub = option.querySelector("small"), problem = paymentMethodProblem(option.dataset.method);
+                sub.dataset.text = sub.dataset.text || sub.textContent;
+                sub.textContent = problem || sub.dataset.text;
+                option.setAttribute("aria-disabled", String(Boolean(problem)));
+                option.setAttribute("aria-checked", String(option.dataset.method === selectedPayment));
+            });
+            const chosen = options.find(option => option.dataset.method === selectedPayment);
+            document.getElementById("payMethodName").textContent = chosen ? chosen.querySelector("b").textContent : "Select payment method";
+            document.getElementById("payMethodSub").textContent = chosen ? chosen.querySelector("small").textContent : "";
+            document.getElementById("payMethodIcon").innerHTML = (chosen || options[0]).querySelector(".dd-icon").innerHTML;
+            const button = document.getElementById("payNowBtn");
+            if (!button.disabled) document.getElementById("payNowBtnText").textContent = payButtonLabel();
+        }
+
+        const paymentMethodList = {
+            inline: true,
+            holds: element => document.getElementById("payMethod").contains(element),
+            open() {
+                window.ArshithDropdown.opened(this);
+                document.getElementById("payMethod").classList.add("is-open");
+                document.getElementById("payMethodField").setAttribute("aria-expanded", "true");
+            },
+            close() {
+                document.getElementById("payMethod").classList.remove("is-open");
+                document.getElementById("payMethodField").setAttribute("aria-expanded", "false");
+                window.ArshithDropdown.closed(this);
+            }
+        };
+
+        // Only remembers the choice. No order is made and no payment window opens here.
         function selectPaymentMethod(method) {
-            selectedPayment = "Razorpay";
-            const rzpCard = document.getElementById("cardRazorpay");
-            if (rzpCard) rzpCard.classList.add("selected");
-            const btnText = document.getElementById("payNowBtnText");
-            if (btnText && payableTotal) {
-                btnText.textContent = payButtonLabel();
-            }
-            if (isPaymentMaintenanceHold) {
-                openPaymentMaintenanceModal();
-            }
+            if (paymentMethodProblem(method)) return;
+            selectedPayment = method;
+            document.getElementById("payMethod").classList.remove("is-wrong");
+            document.getElementById("payMethodNote").hidden = true;
+            showPaymentMethod();
+            paymentMethodList.close();
+        }
+
+        function setupPaymentMethod() {
+            const box = document.getElementById("payMethod"), field = document.getElementById("payMethodField");
+            field.addEventListener("click", () => {
+                // A payment is being started: the choice cannot change under it.
+                if (document.getElementById("payNowBtn").disabled) return;
+                if (field.getAttribute("aria-expanded") === "true") paymentMethodList.close(); else paymentMethodList.open();
+            });
+            box.addEventListener("click", event => {
+                const option = event.target.closest(".pay-option");
+                if (option) selectPaymentMethod(option.dataset.method);
+            });
+            box.addEventListener("keydown", event => {
+                const options = [...box.querySelectorAll(".pay-option")], at = options.indexOf(document.activeElement);
+                const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+                if (!step || field.getAttribute("aria-expanded") !== "true") return;
+                event.preventDefault();
+                options[(at + step + options.length) % options.length].focus();
+            });
+            showPaymentMethod();
+        }
+
+        function askForPaymentMethod() {
+            const box = document.getElementById("payMethod"), note = document.getElementById("payMethodNote");
+            box.classList.add("is-wrong");
+            note.textContent = "Please select a payment method.";
+            note.hidden = false;
+            paymentMethodList.open();
+            box.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        // What the server says about this PIN code. Only the answer for the address on screen counts.
+        let deliveryCheckRun = 0, deliveryCheckTimer = 0, deliveryCheckedFor = "";
+        function checkDelivery() {
+            const line = document.getElementById("deliveryCheck"), loc = getCustomerDeliveryLocation();
+            const key = [loc.city, loc.state, loc.pincode].join("|");
+            if (key === deliveryCheckedFor) return;
+            deliveryCheckedFor = key;
+            const mine = ++deliveryCheckRun;
+            clearTimeout(deliveryCheckTimer);
+            const say = (text, bad) => { line.textContent = text; line.hidden = !text; line.classList.toggle("is-bad", Boolean(bad)); };
+            if (!/^\d{6}$/.test(loc.pincode)) return say("");
+            if (!isBangaloreLocation(loc)) return say("We do not deliver to this address. We deliver only in Bangalore, to PIN codes starting with 560.", true);
+            say("Checking delivery…");
+            deliveryCheckTimer = setTimeout(async () => {
+                try {
+                    const res = await fetch(`${API_BASE}/api/location/estimate`, {
+                        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pincode: loc.pincode, city: loc.city, state: loc.state }), signal: AbortSignal.timeout(20000)
+                    });
+                    const { estimate } = await res.json();
+                    if (mine !== deliveryCheckRun) return;
+                    if (!estimate) return say("");
+                    say(estimate.isServiceable ? `We deliver to ${loc.pincode} in ${estimate.deliveryDays}.` : estimate.message, !estimate.isServiceable);
+                } catch (e) {
+                    if (mine === deliveryCheckRun) { say(""); deliveryCheckedFor = ""; }
+                }
+            }, 300);
         }
 
         // An area name alone (for example "HSR Layout") is not enough to deliver to.
@@ -2071,25 +1903,9 @@
 
         function selectBillingOption(option) {
             selectedBillingOption = option;
-            const sameRow = document.getElementById("billingSameRow");
-            const diffRow = document.getElementById("billingDiffRow");
-            const sameDot = document.getElementById("billingSameDot");
-            const diffDot = document.getElementById("billingDiffDot");
-            const formContainer = document.getElementById("billingFormContainer");
-
-            if (option === "same") {
-                if (sameRow) sameRow.classList.add("selected");
-                if (diffRow) diffRow.classList.remove("selected");
-                if (sameDot) sameDot.className = "radio-dot-active";
-                if (diffDot) diffDot.className = "radio-dot-inactive";
-                if (formContainer) formContainer.style.display = "none";
-            } else {
-                if (sameRow) sameRow.classList.remove("selected");
-                if (diffRow) diffRow.classList.add("selected");
-                if (sameDot) sameDot.className = "radio-dot-inactive";
-                if (diffDot) diffDot.className = "radio-dot-active";
-                if (formContainer) formContainer.style.display = "block";
-            }
+            document.getElementById("billingSameRow").setAttribute("aria-checked", String(option === "same"));
+            document.getElementById("billingDiffRow").setAttribute("aria-checked", String(option !== "same"));
+            document.getElementById("billingFormContainer").hidden = option === "same";
         }
 
         const EXTRA_BANGALORE_PINCODES = new Set(["562107", "562110", "562114"]);
@@ -2828,8 +2644,15 @@
             payableTotal = finalTotal;
             totalEl.textContent = `₹${Math.round(finalTotal)}`;
             if (countEl) countEl.textContent = totalCount;
-            if (btnText) btnText.textContent = payButtonLabel();
+            const payButton = document.getElementById("payNowBtn");
+            if (btnText && !(payButton && payButton.disabled)) btnText.textContent = payButtonLabel();
+            if (!knownDetailsFilled) { knownDetailsFilled = true; fillKnownDetails(); }
+            checkDelivery();
+        }
 
+        // Once, when the page opens. Later the fields belong to the customer: nothing typed or cleared is put back.
+        let knownDetailsFilled = false;
+        function fillKnownDetails() {
             // What this customer saved with an earlier order comes first.
             try {
                 const saved = readSavedDetails();
@@ -3159,11 +2982,20 @@
 
         async function handlePlaceOrder(e) {
             if (e && typeof e.preventDefault === 'function') e.preventDefault();
+            const btn = document.getElementById("payNowBtn");
+            if (btn && btn.disabled) return;
+            if (!paymentStatusKnown) {
+                btn.disabled = true;
+                document.getElementById("payNowBtnText").textContent = "Connecting to the store...";
+                const known = await fetchPaymentMaintenanceStatus();
+                btn.disabled = false;
+                document.getElementById("payNowBtnText").textContent = payButtonLabel();
+                if (!known) return alert("No connection to the store. Please check your internet and try again.");
+            }
             if (isPaymentMaintenanceHold) {
                 openPaymentMaintenanceModal();
                 return;
             }
-            const btn = document.getElementById("payNowBtn");
             const btnText = document.getElementById("payNowBtnText");
 
             const contact = (document.getElementById("contactInput") ? document.getElementById("contactInput").value : "").trim();
@@ -3260,6 +3092,9 @@
                 return;
             }
             const phone = `+91 ${phoneDigits.slice(0, 5)} ${phoneDigits.slice(5)}`;
+
+            // 6b. How to pay
+            if (selectedPayment !== "Razorpay") return askForPaymentMethod();
 
             // 7. Validate Cart Items
             const items = getActiveCartItems();
@@ -3389,6 +3224,7 @@
                         isPaymentMaintenanceHold = true;
                         openPaymentMaintenanceModal(createData.message);
                         resetButton();
+                        showPaymentMethod();
                         return;
                     }
                     if (createData.code === "EMAIL_NOT_CONFIRMED") {
@@ -3436,7 +3272,7 @@
                         contact: `+91${phoneDigits}`
                     },
                     theme: {
-                        color: "#0f7139"
+                        color: "#013230"
                     },
                     handler: async function (response) {
                         confirming = true;
@@ -4220,783 +4056,10 @@
             }
         }
 
-        /* ============================================================ */
-        /* SMART ADDRESS AUTOCOMPLETE & INSTANT LOCATOR ENGINE         */
-        /* ============================================================ */
-        const POPULAR_INDIAN_ADDRESSES = [
-            // A
-            { name: "AECS Layout, Kundalahalli", city: "Bengaluru", state: "Karnataka", pincode: "560037" },
-            { name: "AECS Layout, Kudlu Off Hosur Road", city: "Bengaluru", state: "Karnataka", pincode: "560068" },
-            { name: "Adugodi Main Road, Near Forum Mall", city: "Bengaluru", state: "Karnataka", pincode: "560030" },
-            { name: "Ashok Nagar, Brigade Road Cross", city: "Bengaluru", state: "Karnataka", pincode: "560025" },
-            { name: "Austin Town, Neelasandra", city: "Bengaluru", state: "Karnataka", pincode: "560047" },
-            { name: "Anand Rao Circle, Gandhi Nagar", city: "Bengaluru", state: "Karnataka", pincode: "560009" },
-            { name: "Akshayanagar, Near DLF Newtown", city: "Bengaluru", state: "Karnataka", pincode: "560068" },
-            { name: "Amruthahalli Main Road, Bellary Road", city: "Bengaluru", state: "Karnataka", pincode: "560092" },
-            { name: "Anjanapura Township 4th Block", city: "Bengaluru", state: "Karnataka", pincode: "560062" },
-            { name: "Arekere, Bannerghatta Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560076" },
-            { name: "Attibele Industrial Area, Hosur Road", city: "Bengaluru", state: "Karnataka", pincode: "562107" },
-            { name: "Avalahalli, Old Madras Road", city: "Bengaluru", state: "Karnataka", pincode: "560049" },
-            { name: "Agara Junction, HSR Layout Sector 1", city: "Bengaluru", state: "Karnataka", pincode: "560102" },
-            { name: "Airport Road, Kodihalli", city: "Bengaluru", state: "Karnataka", pincode: "560008" },
-
-            // B
-            { name: "Balaji Comforts for Gents, 7th Cross, BTM 2nd Stage", city: "Bengaluru", state: "Karnataka", pincode: "560076" },
-            { name: "Balaji PG for Gents, Green Glen Layout, Bellandur", city: "Bengaluru", state: "Karnataka", pincode: "560103" },
-            { name: "Balaji PG for Ladies, 19th Main, HSR Layout Sector 1", city: "Bengaluru", state: "Karnataka", pincode: "560102" },
-            { name: "Balaji Residency, Spice Garden, Marathahalli", city: "Bengaluru", state: "Karnataka", pincode: "560037" },
-            { name: "Balaji Layout, Doddakammanahalli, Bannerghatta Road", city: "Bengaluru", state: "Karnataka", pincode: "560083" },
-            { name: "Balaji Nagar, Vidyaranyapura Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560097" },
-            { name: "Balaji Towers, Neeladri Road, Electronic City Phase 1", city: "Bengaluru", state: "Karnataka", pincode: "560100" },
-            { name: "Sri Balaji Layout, Iblur, Bellandur ORR", city: "Bengaluru", state: "Karnataka", pincode: "560103" },
-            { name: "Sri Balaji PG for Gents, Kundalahalli Gate, Whitefield", city: "Bengaluru", state: "Karnataka", pincode: "560037" },
-            { name: "BTM Layout 2nd Stage, Outer Ring Road", city: "Bengaluru", state: "Karnataka", pincode: "560076" },
-            { name: "BTM Layout 1st Stage, 16th Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560068" },
-            { name: "Banashankari 3rd Stage, Kathriguppe", city: "Bengaluru", state: "Karnataka", pincode: "560085" },
-            { name: "Banashankari 2nd Stage, 24th Cross", city: "Bengaluru", state: "Karnataka", pincode: "560070" },
-            { name: "Bellandur Outer Ring Road, EcoSpace", city: "Bengaluru", state: "Karnataka", pincode: "560103" },
-            { name: "Basavanagudi, Gandhi Bazaar Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560004" },
-            { name: "Brigade Road, Ashok Nagar", city: "Bengaluru", state: "Karnataka", pincode: "560001" },
-            { name: "Bannerghatta Main Road, Arekere", city: "Bengaluru", state: "Karnataka", pincode: "560076" },
-            { name: "Begur Road, Hongasandra", city: "Bengaluru", state: "Karnataka", pincode: "560068" },
-            { name: "Bommanahalli, Hosur Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560068" },
-            { name: "Byatarayanapura, Bellary Road", city: "Bengaluru", state: "Karnataka", pincode: "560092" },
-            { name: "Basaveshwaranagar 3rd Stage", city: "Bengaluru", state: "Karnataka", pincode: "560079" },
-            { name: "Brookefield, ITPL Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560037" },
-            { name: "Banaswadi Main Road, Dodda Banaswadi", city: "Bengaluru", state: "Karnataka", pincode: "560043" },
-            { name: "Bilekahalli, Vijaya Bank Layout", city: "Bengaluru", state: "Karnataka", pincode: "560076" },
-            { name: "Bommasandra Industrial Area, Hosur Road", city: "Bengaluru", state: "Karnataka", pincode: "560099" },
-
-            // C
-            { name: "Commercial Street, Tasker Town", city: "Bengaluru", state: "Karnataka", pincode: "560001" },
-            { name: "Cunningham Road, Vasanth Nagar", city: "Bengaluru", state: "Karnataka", pincode: "560052" },
-            { name: "CV Raman Nagar, DRDO Complex", city: "Bengaluru", state: "Karnataka", pincode: "560093" },
-            { name: "Chamrajpet 5th Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560018" },
-            { name: "Church Street, Shanthala Nagar", city: "Bengaluru", state: "Karnataka", pincode: "560001" },
-            { name: "Cox Town, Wheeler Road", city: "Bengaluru", state: "Karnataka", pincode: "560005" },
-            { name: "Cooke Town, Milton Street", city: "Bengaluru", state: "Karnataka", pincode: "560005" },
-            { name: "Chandapura Circle, Hosur Road", city: "Bengaluru", state: "Karnataka", pincode: "560099" },
-            { name: "Central Silk Board, Hosur Road", city: "Bengaluru", state: "Karnataka", pincode: "560068" },
-            { name: "Carmelaram, Sarjapur Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560035" },
-            { name: "Chikkalasandra, Uttarahalli Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560061" },
-            { name: "Choodasandra, Central Jail Road", city: "Bengaluru", state: "Karnataka", pincode: "560099" },
-
-            // D
-            { name: "Domlur Layout, 1st Stage", city: "Bengaluru", state: "Karnataka", pincode: "560071" },
-            { name: "Dollars Colony, JP Nagar 4th Phase", city: "Bengaluru", state: "Karnataka", pincode: "560078" },
-            { name: "Doddakallasandra, Kanakapura Road", city: "Bengaluru", state: "Karnataka", pincode: "560062" },
-            { name: "Doddathoguru, Electronic City Phase 1", city: "Bengaluru", state: "Karnataka", pincode: "560100" },
-            { name: "Doddanekundi, Marathahalli Outer Ring Road", city: "Bengaluru", state: "Karnataka", pincode: "560037" },
-            { name: "Dasarahalli, Tumkur Road", city: "Bengaluru", state: "Karnataka", pincode: "560057" },
-            { name: "Devanahalli, Near Kempegowda Airport", city: "Bengaluru", state: "Karnataka", pincode: "562110" },
-
-            // E
-            { name: "Electronic City Phase 1, Neeladri Road", city: "Bengaluru", state: "Karnataka", pincode: "560100" },
-            { name: "Electronic City Phase 2, Hosur Road", city: "Bengaluru", state: "Karnataka", pincode: "560100" },
-            { name: "Ejipura, Inner Ring Road", city: "Bengaluru", state: "Karnataka", pincode: "560047" },
-            { name: "Embassy GolfLinks Tech Park, Domlur", city: "Bengaluru", state: "Karnataka", pincode: "560071" },
-            { name: "Embassy Manyata Tech Park, Nagavara", city: "Bengaluru", state: "Karnataka", pincode: "560045" },
-            { name: "Embassy TechVillage, Outer Ring Road", city: "Bengaluru", state: "Karnataka", pincode: "560103" },
-            { name: "EPIP Zone, Whitefield", city: "Bengaluru", state: "Karnataka", pincode: "560066" },
-
-            // F
-            { name: "Frazer Town (Pulikeshi Nagar), Mosque Road", city: "Bengaluru", state: "Karnataka", pincode: "560005" },
-            { name: "Forum South Mall, Konanakunte Cross", city: "Bengaluru", state: "Karnataka", pincode: "560062" },
-
-            // G
-            { name: "Gandhi Nagar, Subhash Nagar", city: "Bengaluru", state: "Karnataka", pincode: "560009" },
-            { name: "Giri Nagar 1st Phase", city: "Bengaluru", state: "Karnataka", pincode: "560085" },
-            { name: "Gottigere, Bannerghatta Road", city: "Bengaluru", state: "Karnataka", pincode: "560083" },
-            { name: "Gandhi Bazaar Main Road, Basavanagudi", city: "Bengaluru", state: "Karnataka", pincode: "560004" },
-            { name: "Green Glen Layout, Bellandur", city: "Bengaluru", state: "Karnataka", pincode: "560103" },
-            { name: "Garudacharpalya, Mahadevapura", city: "Bengaluru", state: "Karnataka", pincode: "560048" },
-            { name: "Gunjur Main Road, Varthur", city: "Bengaluru", state: "Karnataka", pincode: "560087" },
-
-            // H
-            { name: "HSR Layout Sector 1, 27th Main", city: "Bengaluru", state: "Karnataka", pincode: "560102" },
-            { name: "HSR Layout Sector 2, 14th Main", city: "Bengaluru", state: "Karnataka", pincode: "560102" },
-            { name: "HSR Layout Sector 3, 9th Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560102" },
-            { name: "HSR Layout Sector 4, 19th Cross", city: "Bengaluru", state: "Karnataka", pincode: "560102" },
-            { name: "HSR Layout Sector 6, 17th Cross", city: "Bengaluru", state: "Karnataka", pincode: "560102" },
-            { name: "HSR Layout Sector 7, Outer Ring Road", city: "Bengaluru", state: "Karnataka", pincode: "560102" },
-            { name: "Hebbal, Bellary Road Flyover", city: "Bengaluru", state: "Karnataka", pincode: "560024" },
-            { name: "Horamavu Main Road, Banaswadi", city: "Bengaluru", state: "Karnataka", pincode: "560043" },
-            { name: "HAL 2nd Stage, Indiranagar", city: "Bengaluru", state: "Karnataka", pincode: "560008" },
-            { name: "HAL 3rd Stage, Jeevan Bhima Nagar", city: "Bengaluru", state: "Karnataka", pincode: "560075" },
-            { name: "Hennur Gardens, Hennur Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560043" },
-            { name: "Hoodi, Whitefield Road", city: "Bengaluru", state: "Karnataka", pincode: "560048" },
-            { name: "Harlur Road, Off Sarjapur Road", city: "Bengaluru", state: "Karnataka", pincode: "560102" },
-            { name: "Hulimavu, Bannerghatta Road", city: "Bengaluru", state: "Karnataka", pincode: "560076" },
-            { name: "Hongasandra, Begur Road", city: "Bengaluru", state: "Karnataka", pincode: "560068" },
-            { name: "Hoskote Old Town", city: "Bengaluru", state: "Karnataka", pincode: "562114" },
-
-            // I
-            { name: "Indiranagar 100 Feet Road, 12th Main Junction", city: "Bengaluru", state: "Karnataka", pincode: "560038" },
-            { name: "Indiranagar 12th Main Road, HAL 2nd Stage", city: "Bengaluru", state: "Karnataka", pincode: "560008" },
-            { name: "Indiranagar 1st Stage, CMH Road", city: "Bengaluru", state: "Karnataka", pincode: "560038" },
-            { name: "Indiranagar 2nd Stage, Double Road", city: "Bengaluru", state: "Karnataka", pincode: "560038" },
-            { name: "ITPL Main Road, Whitefield", city: "Bengaluru", state: "Karnataka", pincode: "560066" },
-            { name: "ISRO Layout, Kumaraswamy Layout", city: "Bengaluru", state: "Karnataka", pincode: "560078" },
-            { name: "Iblur Junction, Sarjapur Outer Ring Road", city: "Bengaluru", state: "Karnataka", pincode: "560102" },
-            { name: "Immadihalli Main Road, Whitefield", city: "Bengaluru", state: "Karnataka", pincode: "560066" },
-
-            // J
-            { name: "Jayanagar 4th Block, Complex Road", city: "Bengaluru", state: "Karnataka", pincode: "560011" },
-            { name: "Jayanagar 3rd Block, 11th Main", city: "Bengaluru", state: "Karnataka", pincode: "560011" },
-            { name: "Jayanagar 9th Block, East End Circle", city: "Bengaluru", state: "Karnataka", pincode: "560069" },
-            { name: "JP Nagar 1st Phase, 15th Cross", city: "Bengaluru", state: "Karnataka", pincode: "560078" },
-            { name: "JP Nagar 2nd Phase, 24th Main", city: "Bengaluru", state: "Karnataka", pincode: "560078" },
-            { name: "JP Nagar 6th Phase, Outer Ring Road", city: "Bengaluru", state: "Karnataka", pincode: "560078" },
-            { name: "JP Nagar 7th Phase, Brigade Millennium Road", city: "Bengaluru", state: "Karnataka", pincode: "560078" },
-            { name: "Jeevan Bhima Nagar Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560075" },
-            { name: "Jalahalli West, Air Force Station Road", city: "Bengaluru", state: "Karnataka", pincode: "560015" },
-            { name: "Jakkur Main Road, Bellary Road", city: "Bengaluru", state: "Karnataka", pincode: "560064" },
-
-            // K
-            { name: "Koramangala 4th Block, 80 Feet Road", city: "Bengaluru", state: "Karnataka", pincode: "560034" },
-            { name: "Koramangala 5th Block, Jyoti Nivas College Road", city: "Bengaluru", state: "Karnataka", pincode: "560095" },
-            { name: "Koramangala 6th Block, 100 Feet Road", city: "Bengaluru", state: "Karnataka", pincode: "560095" },
-            { name: "Koramangala 7th Block, Sony World Signal", city: "Bengaluru", state: "Karnataka", pincode: "560095" },
-            { name: "Koramangala 1st Block, Wipro Park", city: "Bengaluru", state: "Karnataka", pincode: "560034" },
-            { name: "Kalyan Nagar, HRBR Layout 2nd Block", city: "Bengaluru", state: "Karnataka", pincode: "560043" },
-            { name: "Kasturi Nagar, East of NGEF", city: "Bengaluru", state: "Karnataka", pincode: "560043" },
-            { name: "Kengeri Satellite Town, Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560060" },
-            { name: "KR Puram (Krishnarajapuram), Old Madras Road", city: "Bengaluru", state: "Karnataka", pincode: "560036" },
-            { name: "Kundalahalli Gate, Varthur Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560037" },
-            { name: "Kadugodi, Whitefield Railway Station Road", city: "Bengaluru", state: "Karnataka", pincode: "560067" },
-            { name: "Kasavanahalli, Sarjapur Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560035" },
-            { name: "Kumaraswamy Layout 1st Stage", city: "Bengaluru", state: "Karnataka", pincode: "560078" },
-            { name: "Kammanahalli Main Road, St Thomas Town", city: "Bengaluru", state: "Karnataka", pincode: "560084" },
-            { name: "Konanakunte Cross, Kanakapura Road", city: "Bengaluru", state: "Karnataka", pincode: "560062" },
-            { name: "Kaggadasapura Main Road, CV Raman Nagar", city: "Bengaluru", state: "Karnataka", pincode: "560093" },
-            { name: "Kudlu Gate, Hosur Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560068" },
-
-            // L
-            { name: "Lalbagh Road, Mavalli", city: "Bengaluru", state: "Karnataka", pincode: "560027" },
-            { name: "Lavelle Road, Shanthala Nagar", city: "Bengaluru", state: "Karnataka", pincode: "560001" },
-            { name: "Lingarajapuram, Hennur Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560084" },
-            { name: "Langford Town, Richmond Town", city: "Bengaluru", state: "Karnataka", pincode: "560025" },
-            { name: "Laggere, Outer Ring Road", city: "Bengaluru", state: "Karnataka", pincode: "560058" },
-
-            // M
-            { name: "Malleshwaram 8th Cross, Sampige Road", city: "Bengaluru", state: "Karnataka", pincode: "560003" },
-            { name: "Malleshwaram 18th Cross, Margosa Road", city: "Bengaluru", state: "Karnataka", pincode: "560055" },
-            { name: "Marathahalli Bridge, Outer Ring Road", city: "Bengaluru", state: "Karnataka", pincode: "560037" },
-            { name: "MG Road (Mahatma Gandhi Road)", city: "Bengaluru", state: "Karnataka", pincode: "560001" },
-            { name: "Manyata Tech Park, Nagavara", city: "Bengaluru", state: "Karnataka", pincode: "560045" },
-            { name: "Mathikere Main Road, Gokula Extension", city: "Bengaluru", state: "Karnataka", pincode: "560054" },
-            { name: "Mahadevapura, Outer Ring Road", city: "Bengaluru", state: "Karnataka", pincode: "560048" },
-            { name: "Madiwala Market, Hosur Road", city: "Bengaluru", state: "Karnataka", pincode: "560068" },
-            { name: "Murugeshpalya, Wind Tunnel Road", city: "Bengaluru", state: "Karnataka", pincode: "560017" },
-            { name: "Munnekollal, Near Kundalahalli Gate", city: "Bengaluru", state: "Karnataka", pincode: "560037" },
-            { name: "Mysore Road, Satellite Bus Station", city: "Bengaluru", state: "Karnataka", pincode: "560026" },
-
-            // N
-            { name: "Nagavara Outer Ring Road, Near Hebbal", city: "Bengaluru", state: "Karnataka", pincode: "560045" },
-            { name: "Nagarabhavi 2nd Stage, 80 Feet Road", city: "Bengaluru", state: "Karnataka", pincode: "560072" },
-            { name: "Nandini Layout, Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560096" },
-            { name: "New Thippasandra Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560075" },
-            { name: "Nallurhalli, Whitefield Borewell Road", city: "Bengaluru", state: "Karnataka", pincode: "560066" },
-            { name: "Neelasandra, Anepalya", city: "Bengaluru", state: "Karnataka", pincode: "560047" },
-            { name: "Nagasandra, Tumkur Road", city: "Bengaluru", state: "Karnataka", pincode: "560073" },
-
-            // O
-            { name: "Old Airport Road, Kodihalli", city: "Bengaluru", state: "Karnataka", pincode: "560008" },
-            { name: "Old Madras Road, Near Swami Vivekananda Metro", city: "Bengaluru", state: "Karnataka", pincode: "560038" },
-            { name: "Outer Ring Road, Bellandur Junction", city: "Bengaluru", state: "Karnataka", pincode: "560103" },
-            { name: "OMBR Layout, Banaswadi", city: "Bengaluru", state: "Karnataka", pincode: "560043" },
-            { name: "Okalipuram, Near Majestic", city: "Bengaluru", state: "Karnataka", pincode: "560021" },
-
-            // P
-            { name: "Padmanabhanagar, 15th Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560070" },
-            { name: "Peenya Industrial Area 1st Stage", city: "Bengaluru", state: "Karnataka", pincode: "560058" },
-            { name: "Pragathi Nagar, Electronic City", city: "Bengaluru", state: "Karnataka", pincode: "560100" },
-            { name: "Panathur Main Road, Outer Ring Road", city: "Bengaluru", state: "Karnataka", pincode: "560087" },
-            { name: "Pulikeshi Nagar (Frazer Town)", city: "Bengaluru", state: "Karnataka", pincode: "560005" },
-            { name: "Pattandur Agrahara, Whitefield", city: "Bengaluru", state: "Karnataka", pincode: "560066" },
-
-            // Q
-            { name: "Queen's Road, Tasker Town", city: "Bengaluru", state: "Karnataka", pincode: "560052" },
-
-            // R
-            { name: "Rajajinagar 1st Block, Dr Rajkumar Road", city: "Bengaluru", state: "Karnataka", pincode: "560010" },
-            { name: "Rajajinagar 4th Block, West of Chord Road", city: "Bengaluru", state: "Karnataka", pincode: "560010" },
-            { name: "RT Nagar Main Road, Dinnur", city: "Bengaluru", state: "Karnataka", pincode: "560032" },
-            { name: "Richmond Town, Richmond Road", city: "Bengaluru", state: "Karnataka", pincode: "560025" },
-            { name: "RMV 2nd Stage, Dollars Colony", city: "Bengaluru", state: "Karnataka", pincode: "560094" },
-            { name: "Ramamurthy Nagar Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560016" },
-            { name: "Residency Road, Ashok Nagar", city: "Bengaluru", state: "Karnataka", pincode: "560025" },
-            { name: "Rajarajeshwari Nagar (RR Nagar)", city: "Bengaluru", state: "Karnataka", pincode: "560098" },
-
-            // S
-            { name: "Sarjapur Road, Carmelaram Post", city: "Bengaluru", state: "Karnataka", pincode: "560035" },
-            { name: "Sahakara Nagar, Bellary Road", city: "Bengaluru", state: "Karnataka", pincode: "560092" },
-            { name: "Sanjaynagar Main Road, RMV Extension", city: "Bengaluru", state: "Karnataka", pincode: "560094" },
-            { name: "Shivajinagar, Commercial Street Cross", city: "Bengaluru", state: "Karnataka", pincode: "560051" },
-            { name: "Sadashivanagar, Bashyam Circle", city: "Bengaluru", state: "Karnataka", pincode: "560080" },
-            { name: "Seshadripuram, Kumara Park West", city: "Bengaluru", state: "Karnataka", pincode: "560020" },
-            { name: "Shanthi Nagar, Double Road", city: "Bengaluru", state: "Karnataka", pincode: "560027" },
-            { name: "Subramanyapura, Uttarahalli Road", city: "Bengaluru", state: "Karnataka", pincode: "560061" },
-            { name: "Singasandra, Hosur Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560068" },
-            { name: "Sunkadakatte, Magadi Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560091" },
-
-            // T
-            { name: "Thanisandra Main Road, Manyata Backgate", city: "Bengaluru", state: "Karnataka", pincode: "560077" },
-            { name: "Thippasandra 80 Feet Road, HAL 3rd Stage", city: "Bengaluru", state: "Karnataka", pincode: "560075" },
-            { name: "TC Palya Main Road, Ramamurthy Nagar", city: "Bengaluru", state: "Karnataka", pincode: "560036" },
-            { name: "Tavarekere Main Road, BTM 1st Stage", city: "Bengaluru", state: "Karnataka", pincode: "560029" },
-            { name: "T Dasarahalli, Tumkur Road", city: "Bengaluru", state: "Karnataka", pincode: "560057" },
-            { name: "Thubarahalli, Varthur Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560066" },
-
-            // U
-            { name: "Ulsoor Lake Road, Sivanchetti Gardens", city: "Bengaluru", state: "Karnataka", pincode: "560008" },
-            { name: "Uttarahalli Main Road, Channasandra", city: "Bengaluru", state: "Karnataka", pincode: "560061" },
-            { name: "UB City, Vittal Mallya Road", city: "Bengaluru", state: "Karnataka", pincode: "560001" },
-
-            // V
-            { name: "Vijayanagar 1st Stage, RPC Layout", city: "Bengaluru", state: "Karnataka", pincode: "560040" },
-            { name: "Vasanth Nagar, Millers Road", city: "Bengaluru", state: "Karnataka", pincode: "560052" },
-            { name: "Vidyaranyapura Main Road, BEL Layout", city: "Bengaluru", state: "Karnataka", pincode: "560097" },
-            { name: "Varthur Road, Whitefield Suburb", city: "Bengaluru", state: "Karnataka", pincode: "560087" },
-            { name: "Victoria Layout, Richmond Town", city: "Bengaluru", state: "Karnataka", pincode: "560047" },
-            { name: "Viveknagar Main Road", city: "Bengaluru", state: "Karnataka", pincode: "560047" },
-            { name: "Vignana Nagar, Malleshpalya", city: "Bengaluru", state: "Karnataka", pincode: "560075" },
-
-            // W
-            { name: "Whitefield Main Road, Hope Farm Junction", city: "Bengaluru", state: "Karnataka", pincode: "560066" },
-            { name: "Whitefield ITPL Road, Pattandur Agrahara", city: "Bengaluru", state: "Karnataka", pincode: "560066" },
-            { name: "Wilson Garden 10th Cross, Hosur Road", city: "Bengaluru", state: "Karnataka", pincode: "560027" },
-            { name: "Wind Tunnel Road, Murugeshpalya", city: "Bengaluru", state: "Karnataka", pincode: "560017" },
-
-            // Y
-            { name: "Yelahanka New Town, 4th Phase", city: "Bengaluru", state: "Karnataka", pincode: "560064" },
-            { name: "Yelahanka Old Town, BB Road", city: "Bengaluru", state: "Karnataka", pincode: "560064" },
-            { name: "Yeshwanthpur Industrial Area, Tumkur Road", city: "Bengaluru", state: "Karnataka", pincode: "560022" },
-            { name: "Yemalur Main Road, Off Old Airport Road", city: "Bengaluru", state: "Karnataka", pincode: "560037" },
-
-            // Z
-            { name: "Zoo Road, Bannerghatta National Park Road", city: "Bengaluru", state: "Karnataka", pincode: "560083" },
-            { name: "Zuzuvadi, Hosur Road, Near Attibele Border", city: "Bengaluru", state: "Karnataka", pincode: "562107" }
-        ];
-
-        function smartSetStateSelect(selectEl, stateName) {
-            if (!selectEl || !stateName) return;
-            const target = stateName.trim().toLowerCase();
-            for (let i = 0; i < selectEl.options.length; i++) {
-                const opt = selectEl.options[i];
-                const optVal = opt.value.toLowerCase();
-                const optText = opt.text.toLowerCase();
-                if (optVal === target || optText === target || target.includes(optVal) || optVal.includes(target)) {
-                    selectEl.selectedIndex = i;
-                    break;
-                }
-            }
-        }
-
-        function applyAutofillGlow(elements) {
-            elements.forEach(el => {
-                if (!el) return;
-                el.classList.add("address-field-autofilled");
-                setTimeout(() => el.classList.remove("address-field-autofilled"), 1300);
-            });
-        }
-
-        async function detectAndFillAddress(targetElements, locateBtn) {
-            if (!navigator.geolocation) {
-                if (typeof showToast === 'function') showToast("⚠️ Geolocation is not supported by your browser");
-                else alert("Geolocation is not supported by your browser");
-                return;
-            }
-
-            if (locateBtn) locateBtn.classList.add("locating");
-            if (typeof showToast === 'function') showToast("🛰️ Detecting your current address...");
-
-            navigator.geolocation.getCurrentPosition(
-                async (pos) => {
-                    try {
-                        const lat = pos.coords.latitude;
-                        const lon = pos.coords.longitude;
-
-                        let addressText = "";
-                        let cityText = "";
-                        let stateText = "";
-                        let pincodeText = "";
-
-                        // 1. Try Photon reverse
-                        try {
-                            const photonRes = await fetch(`https://photon.komoot.io/reverse?lat=${lat}&lon=${lon}`);
-                            if (photonRes.ok) {
-                                const pData = await photonRes.json();
-                                if (pData && pData.features && pData.features.length > 0) {
-                                    const props = pData.features[0].properties;
-                                    const street = props.name || props.street || "";
-                                    const locality = props.locality || props.district || props.suburb || "";
-                                    addressText = [street, locality].filter(Boolean).join(", ");
-                                    cityText = props.city || props.county || props.district || "";
-                                    stateText = props.state || "";
-                                    pincodeText = props.postcode || "";
-                                }
-                            }
-                        } catch (pe) {
-                            console.warn("Photon reverse warning:", pe);
-                        }
-
-                        // 2. Fallback to OpenStreetMap Nominatim
-                        if (!addressText || !cityText) {
-                            try {
-                                const nomRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`);
-                                if (nomRes.ok) {
-                                    const nData = await nomRes.json();
-                                    if (nData && nData.address) {
-                                        const road = nData.address.road || nData.address.pedestrian || "";
-                                        const suburb = nData.address.suburb || nData.address.neighbourhood || "";
-                                        addressText = addressText || [road, suburb].filter(Boolean).join(", ") || nData.name || "";
-                                        cityText = cityText || nData.address.city || nData.address.town || nData.address.village || nData.address.county || "";
-                                        stateText = stateText || nData.address.state || "";
-                                        pincodeText = pincodeText || nData.address.postcode || "";
-                                    }
-                                }
-                            } catch (ne) {
-                                console.warn("Nominatim reverse warning:", ne);
-                            }
-                        }
-
-                        if (!addressText && !cityText) {
-                            throw new Error("Could not determine exact address from GPS coordinates");
-                        }
-
-                        if (!isBangaloreLocation({ city: cityText, state: stateText, pincode: pincodeText })) {
-                            if (typeof showToast === 'function') {
-                                showToast(`⚠️ Detected ${cityText || stateText || 'location'} is outside Bangalore. We deliver only in Bangalore.`);
-                            } else {
-                                alert('We currently deliver only in Bangalore (Bengaluru).');
-                            }
-                            return;
-                        }
-
-                        if (targetElements.addressInput) targetElements.addressInput.value = addressText || "My Location";
-                        if (targetElements.cityInput && cityText) targetElements.cityInput.value = cityText;
-                        if (targetElements.stateSelect && stateText) smartSetStateSelect(targetElements.stateSelect, stateText);
-                        if (targetElements.pinCodeInput && pincodeText) targetElements.pinCodeInput.value = pincodeText;
-
-                        // Trigger change/input events
-                        [targetElements.addressInput, targetElements.cityInput, targetElements.stateSelect, targetElements.pinCodeInput].forEach(el => {
-                            if (el) {
-                                el.dispatchEvent(new Event('input', { bubbles: true }));
-                                el.dispatchEvent(new Event('change', { bubbles: true }));
-                            }
-                        });
-
-                        applyAutofillGlow([targetElements.addressInput, targetElements.cityInput, targetElements.stateSelect, targetElements.pinCodeInput]);
-
-                        if (typeof showToast === 'function') {
-                            showToast(`Located: ${addressText ? addressText + ", " : ""}${cityText}`);
-                        }
-                    } catch (err) {
-                        console.error("Locate address error:", err);
-                        if (typeof showToast === 'function') showToast("⚠️ Could not detect address. Please pick from suggestions.");
-                    } finally {
-                        if (locateBtn) locateBtn.classList.remove("locating");
-                    }
-                },
-                (err) => {
-                    console.warn("Geolocation permission error:", err);
-                    if (locateBtn) locateBtn.classList.remove("locating");
-                    const msg = err.code === 1 ? "Location access denied. Please select from suggestions." : "Could not acquire GPS signal. Please type your area.";
-                    if (typeof showToast === 'function') showToast(`⚠️ ${msg}`);
-                    else alert(msg);
-                },
-                { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
-            );
-        }
-
-        function highlightMatch(text, query) {
-            if (!query || !text) return text || "";
-            const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const regex = new RegExp(`(${escaped})`, 'gi');
-            return text.replace(regex, '<mark>$1</mark>');
-        }
-
-        function setupAddressAutocomplete(config) {
-            const input = document.getElementById(config.inputId);
-            const dropdown = document.getElementById(config.dropdownId);
-            const locateBtn = document.getElementById(config.locateBtnId);
-            const cityInput = document.getElementById(config.cityId);
-            const stateSelect = document.getElementById(config.stateId);
-            const pinCodeInput = document.getElementById(config.pinCodeId);
-            const wrap = document.getElementById(config.wrapId);
-
-            if (!input || !dropdown) return;
-
-            let debounceTimer = null;
-            let activeIndex = -1;
-            let currentItems = [];
-
-            const targetEls = {
-                addressInput: input,
-                cityInput: cityInput,
-                stateSelect: stateSelect,
-                pinCodeInput: pinCodeInput
-            };
-
-            if (locateBtn) {
-                locateBtn.addEventListener("click", (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    detectAndFillAddress(targetEls, locateBtn);
-                });
-            }
-
-            function selectItem(item) {
-                input.value = item.name || item.address || "";
-                if (cityInput && item.city) cityInput.value = item.city;
-                if (stateSelect && item.state) smartSetStateSelect(stateSelect, item.state);
-                if (pinCodeInput && item.pincode) pinCodeInput.value = item.pincode;
-
-                [input, cityInput, stateSelect, pinCodeInput].forEach(el => {
-                    if (el) {
-                        el.dispatchEvent(new Event('input', { bubbles: true }));
-                        el.dispatchEvent(new Event('change', { bubbles: true }));
-                    }
-                });
-
-                applyAutofillGlow([input, cityInput, stateSelect, pinCodeInput]);
-                closeDropdown();
-                input.focus();
-            }
-
-            function renderDropdown(items, query) {
-                currentItems = items || [];
-                activeIndex = -1;
-                dropdown.innerHTML = "";
-
-                // Top "Use my current location" Action
-                const locateAction = document.createElement("div");
-                locateAction.className = "address-locate-action";
-                locateAction.innerHTML = `
-                    <span class="locate-pulse-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span>
-                    <div>
-                        <div style="font-size: 13px; font-weight: 700;">Use my current location</div>
-                        <div style="font-size: 11px; font-weight: 500; opacity: 1;">Auto-detect address via GPS</div>
-                    </div>
-                `;
-                locateAction.addEventListener("mousedown", (e) => {
-                    e.preventDefault();
-                    detectAndFillAddress(targetEls, locateBtn);
-                    closeDropdown();
-                });
-                dropdown.appendChild(locateAction);
-
-                if (!items || items.length === 0) {
-                    if (query && query.length > 0) {
-                        const fallbackItem = {
-                            name: query,
-                            city: (cityInput && cityInput.value.trim()) || "Bengaluru",
-                            state: (stateSelect && stateSelect.value) || "Karnataka",
-                            pincode: (pinCodeInput && pinCodeInput.value.trim()) || "560076",
-                            isExactChoice: true
-                        };
-                        items = [fallbackItem];
-                        currentItems = items;
-                    } else {
-                        dropdown.style.display = "block";
-                        return;
-                    }
-                }
-
-                items.forEach((item, idx) => {
-                    const row = document.createElement("div");
-                    row.className = "address-dropdown-item";
-                    row.dataset.index = idx;
-
-                    const titleHtml = highlightMatch(item.name, query);
-                    const subText = `${item.city || ""}, ${item.state || ""}${item.pincode ? " • " + item.pincode : ""}${item.isExactChoice ? " • Click to auto-fill details" : ""}`;
-
-                    row.innerHTML = `
-                        <div class="address-item-icon">${item.isExactChoice ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>'}</div>
-                        <div class="address-item-content">
-                            <div class="address-item-title">${titleHtml} ${item.isExactChoice ? '<span style="font-size: 10.5px; background: var(--brand-cream); color: var(--brand-teal); font-weight: 700; padding: 2px 7px; border-radius: 4px; margin-left: 6px;">Use Address</span>' : ''}</div>
-                            <div class="address-item-sub">${subText}</div>
-                        </div>
-                    `;
-
-                    row.addEventListener("mousedown", (e) => {
-                        e.preventDefault();
-                        selectItem(item);
-                    });
-
-                    dropdown.appendChild(row);
-                });
-
-                dropdown.style.display = "block";
-            }
-
-            function closeDropdown() {
-                dropdown.style.display = "none";
-                activeIndex = -1;
-                currentItems = [];
-            }
-
-            function smartGetAddressMatches(rawQuery) {
-                const query = (rawQuery || "").trim().toLowerCase();
-                if (!query) {
-                    return POPULAR_INDIAN_ADDRESSES.slice(0, 8);
-                }
-
-                const words = query.split(/\s+/).filter(w => w.length > 0);
-                const results = [];
-                const seen = new Set();
-
-                function addRes(item, score = 0) {
-                    if (!item || !item.name) return;
-                    const key = (item.name + '|' + (item.city || "")).toLowerCase();
-                    if (!seen.has(key)) {
-                        seen.add(key);
-                        results.push({ ...item, score });
-                    }
-                }
-
-                // 1. Single letter query (e.g. 'a' or 'b' or 'c') - Strict prefix start
-                if (query.length === 1) {
-                    POPULAR_INDIAN_ADDRESSES.forEach(item => {
-                        const nameLower = item.name.toLowerCase();
-                        const firstChar = nameLower.charAt(0);
-                        const wordStarts = nameLower.split(/\s+/).some(w => w.startsWith(query));
-
-                        if (firstChar === query) {
-                            addRes(item, 100);
-                        } else if (wordStarts) {
-                            addRes(item, 50);
-                        }
-                    });
-
-                    results.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
-                    return results.slice(0, 10);
-                }
-
-                // 2. Multi-letter / Multi-word query matching against dataset
-                POPULAR_INDIAN_ADDRESSES.forEach(item => {
-                    const nameLower = item.name.toLowerCase();
-                    let score = 0;
-
-                    // Exact match
-                    if (nameLower === query) {
-                        score += 300;
-                    }
-                    // Starts with query
-                    else if (nameLower.startsWith(query)) {
-                        score += 150;
-                    }
-                    // Contains whole query
-                    else if (nameLower.includes(query)) {
-                        score += 90;
-                    }
-
-                    // Word tokens overlap
-                    let tokenMatches = 0;
-                    words.forEach(w => {
-                        if (nameLower.includes(w)) tokenMatches++;
-                    });
-
-                    if (tokenMatches > 0) {
-                        score += (tokenMatches / words.length) * 70;
-                    }
-
-                    // Pincode match
-                    if (item.pincode && item.pincode.startsWith(query)) {
-                        score += 120;
-                    }
-
-                    if (score > 0) {
-                        addRes(item, score);
-                    }
-                });
-
-                // 3. Dynamic custom options for ANY typed address (e.g. "balaji comforts for gents")
-                if (rawQuery.trim().length >= 2) {
-                    const cleanName = rawQuery.trim();
-                    const curCity = (cityInput && cityInput.value.trim()) || "Bengaluru";
-                    const curState = (stateSelect && stateSelect.value) || "Karnataka";
-                    const curPin = (pinCodeInput && pinCodeInput.value.trim()) || "560076";
-
-                    // Option A: Direct exact typed address
-                    addRes({
-                        name: cleanName,
-                        city: curCity,
-                        state: curState,
-                        pincode: curPin,
-                        isCustom: true,
-                        isExactChoice: true
-                    }, 110);
-
-                    // Option B: Contextual delivery hub variations if not already in query
-                    const hubs = [
-                        { hub: "BTM Layout", pin: "560076" },
-                        { hub: "HSR Layout", pin: "560102" },
-                        { hub: "Bellandur", pin: "560103" },
-                        { hub: "Electronic City", pin: "560100" },
-                        { hub: "Marathahalli", pin: "560037" },
-                        { hub: "Whitefield", pin: "560066" },
-                        { hub: "Koramangala", pin: "560095" },
-                        { hub: "Indiranagar", pin: "560038" }
-                    ];
-
-                    const queryHasHub = hubs.some(h => query.includes(h.hub.toLowerCase()));
-                    if (!queryHasHub) {
-                        hubs.forEach((h, idx) => {
-                            addRes({
-                                name: `${cleanName}, ${h.hub}`,
-                                city: "Bengaluru",
-                                state: "Karnataka",
-                                pincode: h.pin,
-                                isCustom: true
-                            }, 45 - idx);
-                        });
-                    }
-                }
-
-                results.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
-                return results.slice(0, 10);
-            }
-
-            async function fetchLiveSuggestions(query) {
-                if (!query || query.trim().length < 2) return;
-                try {
-                    const cleanQ = query.trim();
-                    const urlsToTry = [
-                        `https://photon.komoot.io/api/?q=${encodeURIComponent(cleanQ)}&lat=12.9716&lon=77.5946&limit=6`
-                    ];
-                    
-                    const words = cleanQ.split(/\s+/).filter(w => w.length > 2);
-                    if (words.length > 2) {
-                        urlsToTry.push(`https://photon.komoot.io/api/?q=${encodeURIComponent(words.slice(0, 2).join(' '))}&lat=12.9716&lon=77.5946&limit=6`);
-                    }
-
-                    for (const url of urlsToTry) {
-                        try {
-                            const res = await fetch(url);
-                            if (!res.ok) continue;
-                            const data = await res.json();
-                            if (!data || !data.features || data.features.length === 0) continue;
-
-                            const liveItems = [];
-                            data.features.forEach(f => {
-                                const p = f.properties;
-                                const name = p.name || p.street || p.locality || "";
-                                if (!name) return;
-                                const locality = p.locality || p.district || p.suburb || "";
-                                const fullName = locality && !name.includes(locality) ? `${name}, ${locality}` : name;
-                                const city = p.city || p.county || p.district || "";
-                                const state = p.state || "";
-                                const pincode = p.postcode || "";
-
-                                if (!isBangaloreLocation({ city, state, pincode })) return;
-
-                                const isDuplicate = currentItems.some(existing => 
-                                    existing.name.toLowerCase() === fullName.toLowerCase() ||
-                                    existing.name.toLowerCase().includes(fullName.toLowerCase())
-                                );
-
-                                if (!isDuplicate) {
-                                    liveItems.push({
-                                        name: fullName,
-                                        city: "Bengaluru",
-                                        state: "Karnataka",
-                                        pincode: pincode,
-                                        isLive: true
-                                    });
-                                }
-                            });
-
-                            if (liveItems.length > 0 && input === document.activeElement && input.value.trim().toLowerCase() === query.toLowerCase()) {
-                                const combined = [...currentItems, ...liveItems].slice(0, 10);
-                                renderDropdown(combined, query);
-                                break;
-                            }
-                        } catch (errInner) {}
-                    }
-                } catch (e) {
-                    console.warn("Live photon search warning:", e);
-                }
-            }
-
-            input.addEventListener("input", () => {
-                const val = input.value.trim();
-                const localMatches = smartGetAddressMatches(val);
-                renderDropdown(localMatches, val);
-
-                clearTimeout(debounceTimer);
-                if (val.length >= 2) {
-                    debounceTimer = setTimeout(() => {
-                        fetchLiveSuggestions(val);
-                    }, 240);
-                }
-            });
-
-            input.addEventListener("focus", () => {
-                const val = input.value.trim();
-                const matches = smartGetAddressMatches(val);
-                renderDropdown(matches, val);
-            });
-
-            input.addEventListener("keydown", (e) => {
-                if (dropdown.style.display === "none") return;
-
-                const items = dropdown.querySelectorAll(".address-dropdown-item");
-                if (!items || items.length === 0) return;
-
-                if (e.key === "ArrowDown") {
-                    e.preventDefault();
-                    activeIndex++;
-                    if (activeIndex >= items.length) activeIndex = 0;
-                    items.forEach((item, idx) => item.classList.toggle("active", idx === activeIndex));
-                    if (items[activeIndex]) items[activeIndex].scrollIntoView({ block: "nearest" });
-                } else if (e.key === "ArrowUp") {
-                    e.preventDefault();
-                    activeIndex--;
-                    if (activeIndex < 0) activeIndex = items.length - 1;
-                    items.forEach((item, idx) => item.classList.toggle("active", idx === activeIndex));
-                    if (items[activeIndex]) items[activeIndex].scrollIntoView({ block: "nearest" });
-                } else if (e.key === "Enter") {
-                    if (activeIndex >= 0 && currentItems[activeIndex]) {
-                        e.preventDefault();
-                        selectItem(currentItems[activeIndex]);
-                    }
-                } else if (e.key === "Escape") {
-                    closeDropdown();
-                }
-            });
-
-            document.addEventListener("click", (e) => {
-                if (wrap && !wrap.contains(e.target)) {
-                    closeDropdown();
-                }
-            });
-        }
-
-
         function initAddressAutocomplete() {
-            // Shipping Address Autocomplete
-            setupAddressAutocomplete({
-                inputId: "addressInput",
-                dropdownId: "addressDropdown",
-                locateBtnId: "locateAddressBtn",
-                cityId: "cityInput",
-                stateId: "stateSelect",
-                pinCodeId: "pinCodeInput",
-                wrapId: "shippingAddressWrap"
-            });
-
-            // Billing Address Autocomplete
-            setupAddressAutocomplete({
-                inputId: "billingAddressInput",
-                dropdownId: "billingAddressDropdown",
-                locateBtnId: "locateBillingAddressBtn",
-                cityId: "billingCityInput",
-                stateId: "billingStateSelect",
-                pinCodeId: "billingPinCodeInput",
-                wrapId: "billingAddressWrap"
-            });
+            const shared = { api: API_BASE, serves: isBangaloreLocation };
+            setupAddressField({ ...shared, inputId: "addressInput", dropdownId: "addressDropdown", locateBtnId: "locateAddressBtn", noteId: "addressNote", cityId: "cityInput", stateId: "stateSelect", pinCodeId: "pinCodeInput", wrapId: "shippingAddressWrap" });
+            setupAddressField({ ...shared, inputId: "billingAddressInput", dropdownId: "billingAddressDropdown", locateBtnId: "locateBillingAddressBtn", noteId: "billingAddressNote", cityId: "billingCityInput", stateId: "billingStateSelect", pinCodeId: "billingPinCodeInput", wrapId: "billingAddressWrap" });
         }
 
         document.addEventListener("DOMContentLoaded", () => {
@@ -5008,6 +4071,7 @@
             renderAvailableCoupons();
             setupAddonsCarouselInteractions();
             initAddressAutocomplete();
+            setupPaymentMethod();
             setupPhoneInputsWithPrefix();
             
             window.earlierPaymentCheck = checkPendingRazorpayOrder().catch(err => console.warn(err));

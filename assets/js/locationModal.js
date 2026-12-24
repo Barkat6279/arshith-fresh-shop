@@ -312,7 +312,7 @@
                                 <div class="arshith-loc-est-tag" id="locEstTag">Delivery in 1–2 days</div>
                                 <div class="arshith-loc-est-sub" id="locEstSub">Direct local dispatch from Bengaluru Hub</div>
                             </div>
-                            <div id="locEstHubBadge" style="font-size: 11px; background: #d1fae5; color: #065f46; padding: 4px 8px; border-radius: 6px; font-weight: 700;">
+                            <div id="locEstHubBadge" style="font-size: 11px; border: 1px solid var(--brand-teal); color: var(--brand-teal); padding: 4px 8px; border-radius: 6px; font-weight: 700;">
                                 Arshith Fresh
                             </div>
                         </div>
@@ -580,9 +580,9 @@
         if (!tagEl || !subEl || !boxEl) return;
 
         if (est.isServiceable) {
-            boxEl.style.background = '#ecfdf5';
-            boxEl.style.borderColor = '#6ee7b7';
-            tagEl.style.color = '#065f46';
+            boxEl.style.background = 'var(--brand-cream)';
+            boxEl.style.borderColor = 'var(--brand-teal)';
+            tagEl.style.color = 'var(--brand-teal)';
             tagEl.innerHTML = est.estimateText || 'Delivery in 1–2 days';
             subEl.textContent = est.message || 'Direct express delivery available from ArshithFresh Hub.';
             if (confirmBtn) {
@@ -591,10 +591,10 @@
                 confirmBtn.style.pointerEvents = 'auto';
             }
         } else {
-            boxEl.style.background = '#fef2f2';
-            boxEl.style.borderColor = '#fecaca';
-            tagEl.style.color = '#991b1b';
-            tagEl.innerHTML = '⚠️ Currently Not Serviceable';
+            boxEl.style.background = 'var(--brand-cream)';
+            boxEl.style.borderColor = '#b42318';
+            tagEl.style.color = '#b42318';
+            tagEl.innerHTML = 'We do not deliver here yet';
             subEl.textContent = est.message || 'Delivery is currently not available for this location.';
             if (confirmBtn) {
                 confirmBtn.setAttribute('disabled', 'true');
@@ -618,6 +618,7 @@
                 body: JSON.stringify({ pincode: pin, state, city })
             });
             const data = await res.json();
+            if (document.getElementById('locPinInput').value !== pin) return; // the PIN code was changed meanwhile
             if (data && data.success && data.estimate) {
                 updateEstimateBadge(data.estimate);
                 if (currentTempAddress) {
@@ -743,8 +744,11 @@
     }
 
     /**
-     * Handle Manual Address Search
+     * Handle Manual Address Search. Only the newest search may show its answer.
      */
+    let searchRun = 0;
+    const SUGGESTION_PIN = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+
     async function handleLocationSearch(query) {
         const suggestionsBox = document.getElementById('locSuggestionsList');
         if (!suggestionsBox) return;
@@ -754,36 +758,34 @@
             return;
         }
 
-        try {
-            suggestionsBox.style.display = 'flex';
-            suggestionsBox.innerHTML = `
-                <div style="padding: 14px; text-align: center; color: #64748b; font-size: 13px;">
-                    <span class="arshith-loc-spinner" style="border-top-color: #0f7139; border-color: rgba(15,113,57,0.2);"></span> Searching locations...
-                </div>
-            `;
+        const mine = ++searchRun;
+        const manual = (message, area, pincode) => {
+            suggestionsBox.innerHTML = '<div class="dd-note"><span></span><button type="button">Enter address manually</button></div>';
+            suggestionsBox.querySelector('span').textContent = message;
+            suggestionsBox.querySelector('button').addEventListener('click', () => {
+                hideSuggestions();
+                showConfirmStep({ house: '', street: '', landmark: '', area, city: 'Bengaluru', state: 'Karnataka', pincode });
+            });
+        };
 
+        suggestionsBox.style.display = 'block';
+        suggestionsBox.innerHTML = '<div class="dd-note"><span class="dd-spin"></span><span>Searching…</span></div>';
+
+        try {
             const res = await fetch(`${getApiBase()}/api/location/search?q=${encodeURIComponent(query)}`);
             const data = await res.json();
+            if (mine !== searchRun) return;
 
             if (data && data.success && Array.isArray(data.results) && data.results.length > 0) {
-                suggestionsBox.innerHTML = data.results.map((item, idx) => {
-                    const badgeText = item.deliveryDays ? `${item.deliveryDays}` : '2–4 days';
-                    const icon = item.type === 'home' ? '🏠' : (item.type === 'pincode' ? '📮' : '📍');
-                    return `
-                        <div class="arshith-loc-suggestion-item" data-index="${idx}" role="button" tabindex="0">
-                            <span class="arshith-loc-sugg-icon">${icon}</span>
-                            <div class="arshith-loc-sugg-info">
-                                <div class="arshith-loc-sugg-title">${escapeHtml(item.title)}</div>
-                                <div class="arshith-loc-sugg-sub">${escapeHtml(item.subtitle)}</div>
-                            </div>
-                            <span class="arshith-loc-sugg-badge">${badgeText}</span>
-                        </div>
-                    `;
-                }).join('');
+                suggestionsBox.innerHTML = data.results.map(item => `
+                    <div class="dd-row dd-row--two" role="button" tabindex="0">
+                        <span class="dd-icon">${SUGGESTION_PIN}</span>
+                        <span class="dd-words"><b>${escapeHtml(item.title)}</b><small>${escapeHtml([item.subtitle, item.deliveryDays && `Delivery in ${item.deliveryDays}`].filter(Boolean).join(' · '))}</small></span>
+                    </div>
+                `).join('');
 
                 // Attach click listeners to suggestions
-                const items = suggestionsBox.querySelectorAll('.arshith-loc-suggestion-item');
-                items.forEach((itemEl, idx) => {
+                suggestionsBox.querySelectorAll('.dd-row').forEach((itemEl, idx) => {
                     itemEl.addEventListener('click', () => {
                         const selected = data.results[idx];
                         hideSuggestions();
@@ -805,60 +807,20 @@
                             recalculateEstimateForPin(selected.pincode);
                         }
                     });
+                    itemEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') itemEl.click(); });
                 });
             } else {
-                suggestionsBox.innerHTML = `
-                    <div style="padding: 14px; text-align: center; color: #64748b; font-size: 13px;">
-                        No matching locations found for "${escapeHtml(query)}".
-                        <div style="margin-top: 6px;">
-                            <a href="javascript:void(0)" id="manualEntryFallbackLink" style="color: #0f7139; font-weight: 700;">Enter address manually &rarr;</a>
-                        </div>
-                    </div>
-                `;
-
-                const fallbackLink = document.getElementById('manualEntryFallbackLink');
-                if (fallbackLink) {
-                    fallbackLink.addEventListener('click', () => {
-                        hideSuggestions();
-                        showConfirmStep({
-                            house: '',
-                            street: '',
-                            landmark: '',
-                            area: query,
-                            city: 'Bengaluru',
-                            state: 'Karnataka',
-                            pincode: /^\d{6}$/.test(query) ? query : ''
-                        });
-                    });
-                }
+                manual(`No matching place found for "${query}".`, query, /^\d{6}$/.test(query) ? query : '');
             }
         } catch (e) {
+            if (mine !== searchRun) return;
             console.error('[Location] Search error:', e);
-            suggestionsBox.innerHTML = `
-                <div style="padding: 12px; text-align: center; color: #dc2626; font-size: 13px;">
-                    Search service temporarily unavailable.
-                    <a href="javascript:void(0)" id="manualEntryFallbackLink2" style="color: #0f7139; font-weight: 700; display: block; margin-top: 4px;">Enter address manually &rarr;</a>
-                </div>
-            `;
-            const fallbackLink2 = document.getElementById('manualEntryFallbackLink2');
-            if (fallbackLink2) {
-                fallbackLink2.addEventListener('click', () => {
-                    hideSuggestions();
-                    showConfirmStep({
-                        house: '',
-                        street: '',
-                        landmark: '',
-                        area: '',
-                        city: 'Bengaluru',
-                        state: 'Karnataka',
-                        pincode: ''
-                    });
-                });
-            }
+            manual('Search is not working right now. Please check your internet.', '', '');
         }
     }
 
     function hideSuggestions() {
+        searchRun++;
         const suggestionsBox = document.getElementById('locSuggestionsList');
         if (suggestionsBox) {
             suggestionsBox.style.display = 'none';
@@ -1159,15 +1121,6 @@
     function init() {
         injectHeaderBadge();
         injectModalDOM();
-
-        // Connect checkout page GPS button if present
-        const checkoutLocateBtn = document.getElementById('locateAddressBtn');
-        if (checkoutLocateBtn) {
-            checkoutLocateBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                openModal();
-            });
-        }
 
         // Listen for storage changes across tabs/windows
         window.addEventListener('storage', (e) => {

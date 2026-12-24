@@ -1119,7 +1119,7 @@
         canvas.width = Math.round(img.naturalWidth * scale);
         canvas.height = Math.round(img.naturalHeight * scale);
         const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#FDF3E4'; // the app's cream, behind any see-through part
+        ctx.fillStyle = '#F3EBDD'; // the app's cream, behind any see-through part
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         URL.revokeObjectURL(url);

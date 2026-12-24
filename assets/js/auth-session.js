@@ -174,13 +174,13 @@
       const status = document.createElement('div');
       status.id = 'session-status';
       status.setAttribute('role',retry ? 'alert' : 'status');
-      status.style.cssText = 'background:#FDF3E4;color:#013230;padding:16px;text-align:center;';
+      status.style.cssText = 'background:#F3EBDD;color:#013230;padding:16px;text-align:center;';
       status.textContent = message;
       if (retry) {
         const button = document.createElement('button');
         button.type = 'button';
         button.textContent = 'Retry';
-        button.style.cssText = 'margin:8px;padding:10px 18px;border-radius:12px;background:#013230;color:#FDF3E4;';
+        button.style.cssText = 'margin:8px;padding:10px 18px;border-radius:12px;background:#013230;color:#F3EBDD;';
         button.onclick = () => { button.disabled = true; location.reload(); };
         status.append(button);
       }

@@ -1,0 +1,53 @@
+/* Every dropdown list in the store: one field, one list, one row. */
+.dd { position:relative; width:100%; min-width:0; }
+.dd-native { position:absolute !important; inset:auto auto 0 0 !important; width:100% !important; height:1px !important; min-height:0 !important; padding:0 !important; border:0 !important; margin:0 !important; opacity:0 !important; pointer-events:none !important; }
+body .dd-field {
+  display:flex; align-items:center; gap:10px; width:100%; min-height:56px; padding:8px 14px; margin:0; box-sizing:border-box;
+  border:1.5px solid var(--brand-teal); border-radius:14px; background:var(--brand-cream); color:var(--brand-teal);
+  font:500 16px/1.35 "Plus Jakarta Sans",system-ui,sans-serif; text-align:left; cursor:pointer; box-shadow:none;
+}
+.dd-text { flex:1; min-width:0; overflow-wrap:break-word; }
+.dd-field.is-empty .dd-text { opacity:.72; }
+.dd-arrow { flex:none; transition:transform .2s ease; }
+.dd-field[aria-expanded="true"] .dd-arrow { transform:rotate(180deg); }
+body .dd-field:focus-visible, body .dd-field[aria-expanded="true"] { outline:2px solid var(--brand-orange); outline-offset:1px; }
+body .dd-field.is-wrong { border-color:#b42318; }
+body .dd-field:disabled { opacity:.6 !important; cursor:not-allowed; }
+.dd.is-small { width:auto; }
+body .dd.is-small .dd-field { min-height:48px; padding:6px 12px; font-size:15px; border-radius:12px; }
+body .dd-field.is-set { font-weight:700; }
+
+/* The list */
+.dd-list {
+  position:absolute; z-index:60; left:0; right:0; top:calc(100% + 8px); max-height:300px; overflow:hidden auto; overscroll-behavior:contain;
+  box-sizing:border-box; border:1px solid var(--brand-teal); border-radius:14px; background:var(--brand-cream); color:var(--brand-teal);
+  box-shadow:0 6px 18px rgba(1,50,48,.12); opacity:0; transform:translateY(-6px); transition:opacity .16s ease,transform .16s ease; pointer-events:none;
+  font:500 15px/1.4 "Plus Jakarta Sans",system-ui,sans-serif; text-align:left;
+}
+.dd-list[hidden] { display:none; }
+.dd-list.is-up { top:auto; bottom:calc(100% + 8px); transform:translateY(6px); }
+.dd-list.is-open { opacity:1; transform:none; transition-duration:.2s; pointer-events:auto; }
+.dd-list.is-floating { position:fixed; z-index:200000; right:auto; }
+.dd-row { position:relative; display:flex; align-items:center; gap:12px; min-height:48px; padding:10px 14px; box-sizing:border-box; cursor:pointer; overflow-wrap:anywhere; }
+.dd-row + .dd-row, .dd-note + .dd-row, .dd-row + .dd-note { border-top:1px solid rgba(1,50,48,.16); }
+.dd-row.is-marked { background:rgba(1,50,48,.07); }
+.dd-row[aria-selected="true"] { font-weight:700; }
+.dd-row[aria-selected="true"]:not(.dd-row--two)::after { content:""; margin-left:auto; flex:none; width:6px; height:11px; border:solid var(--brand-orange); border-width:0 2.5px 2.5px 0; transform:rotate(45deg) translate(-2px,-2px); }
+.dd-row[aria-disabled="true"] { opacity:.6; cursor:not-allowed; }
+@media (hover:hover) { .dd-row:not([aria-disabled="true"]):hover { background:rgba(1,50,48,.07); } }
+.dd-row--two { min-height:60px; }
+.dd-icon { flex:none; display:grid; place-items:center; width:24px; height:24px; }
+.dd-row.is-action .dd-icon { color:var(--brand-orange); }
+.dd-words { flex:1; min-width:0; }
+.dd-words b { display:block; font-size:15px; line-height:1.35; font-weight:600; }
+.dd-words small { display:block; margin-top:2px; font-size:13px; line-height:1.4; font-weight:500; opacity:.85; }
+.dd-words small:empty { display:none; }
+.dd-words mark { background:none; color:inherit; font-weight:800; }
+.dd-note { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; padding:14px; font-size:14px; line-height:1.45; }
+.dd-note > span:not(.dd-spin) { flex:1; min-width:0; }
+.dd-note button { flex-basis:100%; min-height:44px; padding:0; border:0; background:none; color:var(--brand-teal); font:inherit; font-weight:700; text-align:left; text-decoration:underline; cursor:pointer; }
+.dd-spin { flex:none; width:18px; height:18px; box-sizing:border-box; border:2px solid rgba(1,50,48,.2); border-top-color:var(--brand-orange); border-radius:50%; animation:dd-spin .8s linear infinite; }
+@keyframes dd-spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .dd-list,.dd-arrow { transition:none; } .dd-spin { animation-duration:2s; } }
+.dd-list { scrollbar-width:thin; scrollbar-color:rgba(1,50,48,.35) transparent; }
+@media (max-width:345px) { body .dd-field { padding-inline:10px; gap:4px; } }

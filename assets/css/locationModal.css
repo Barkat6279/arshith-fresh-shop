@@ -324,74 +324,13 @@
 
 /* Live Search Suggestions Dropdown */
 .arshith-loc-suggestions {
-    display: flex;
-    flex-direction: column;
     background: var(--brand-cream);
     border: 1px solid var(--brand-teal);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: none;
-    max-height: 240px;
-    overflow-y: auto;
-}
-
-.arshith-loc-suggestion-item {
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    border-bottom: 1px solid var(--brand-teal);
-    transition: background 0.15s ease;
-}
-
-.arshith-loc-suggestion-item:last-child {
-    border-bottom: none;
-}
-
-.arshith-loc-suggestion-item:hover,
-.arshith-loc-suggestion-item.active {
-    background: var(--brand-cream);
-}
-
-.arshith-loc-sugg-icon {
+    border-radius: 14px;
     color: var(--brand-teal);
-    font-size: 16px;
-    flex-shrink: 0;
-}
-
-.arshith-loc-sugg-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.arshith-loc-sugg-title {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--brand-teal);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.arshith-loc-sugg-sub {
-    font-size: 12px;
-    color: var(--brand-teal);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    margin-top: 2px;
-}
-
-.arshith-loc-sugg-badge {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--brand-teal);
-    background: var(--brand-cream);
-    padding: 3px 8px;
-    border-radius: 6px;
-    white-space: nowrap;
-    flex-shrink: 0;
+    max-height: 280px;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
 }
 
 /* "Use Current Location" Card */

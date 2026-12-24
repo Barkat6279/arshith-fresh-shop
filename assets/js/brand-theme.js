@@ -4,7 +4,7 @@
  */
 (() => {
   "use strict";
-  const colors = { teal: "#013230", cream: "#FDF3E4", orange: "#FB7A0C" };
+  const colors = { teal: "#013230", cream: "#F3EBDD", orange: "#FF6A1F" };
   const tokens = Object.fromEntries(Object.entries(colors).map(([name, color]) => [color.toLowerCase(), name]));
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d");

@@ -6,10 +6,26 @@
   if (window.Capacitor?.getPlatform?.() === 'android') {
     document.documentElement.classList.add('android-native-insets');
     // Tells the customer when a newer version of the app can be installed.
-    window.addEventListener('load', () => {
+    window.addEventListener('load', async () => {
+      await window.ArshithOpening;
       const script = document.createElement('script');
       script.src = '/assets/js/app-update.js';
       document.head.append(script);
+    });
+    // The opening video lies over the first page. Tell it when this page is drawn; the answer comes
+    // when the video is gone, so offers and other messages wait for that.
+    const opening = window.Capacitor.Plugins?.Opening || window.Capacitor.registerPlugin?.('Opening');
+    window.ArshithOpening = new Promise(resolve => {
+      const drawn = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (!opening?.ready) return resolve();
+        opening.ready().then(resolve, resolve);
+      }));
+      document.addEventListener('DOMContentLoaded', () => {
+        // A slow picture must not hold the page back.
+        const late = setTimeout(drawn, 1500);
+        window.addEventListener('load', () => { clearTimeout(late); drawn(); }, { once: true });
+      }, { once: true });
+      setTimeout(resolve, 12000);
     });
   }
   const remote = 'https://arshith-fresh-app.onrender.com';

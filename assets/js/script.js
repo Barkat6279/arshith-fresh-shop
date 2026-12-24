@@ -4176,7 +4176,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <div class="product-image-container ${hasSecondImage ? "has-second-img" : ""}">
                             <span class="card-discount-tag">${discount}% OFF</span>
                             <button type="button" class="product-card-wishlist-btn ${isWishlisted ? "active" : ""}" onclick="event.preventDefault(); event.stopPropagation(); toggleWishlistFromCard('${baseId}', '${safeDisplayNameForJs}', ${discPrice}, '${safeImgForJs}', this)" title="${isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}" aria-label="Wishlist">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="${isWishlisted ? "#FB7A0C" : "none"}" stroke="${isWishlisted ? "#FB7A0C" : "currentColor"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="${isWishlisted ? "#FF6A1F" : "none"}" stroke="${isWishlisted ? "#FF6A1F" : "currentColor"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
                                 </svg>
                             </button>
@@ -6101,6 +6101,7 @@ async function initStoreBanner() {
   try {
     if (sessionStorage.getItem("arshith_banner_seen") === seen) return;
   } catch (_) { /* Shown again next time. */ }
+  await window.ArshithOpening; // in the app: after the opening video
   setTimeout(() => {
     // Never on top of something the customer has already opened or is typing in.
     const busy = document.body.style.overflow === "hidden" ||

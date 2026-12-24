@@ -1,14 +1,14 @@
 /* ARSHITH customer storefront design system */
 :root {
   --brand-teal: #013230;
-  --brand-cream: #FDF3E4;
+  --brand-cream: #F3EBDD;
   --brand-card: #FFF8EC;
   --brand-peach: #FAE6CB;
   --brand-sage: #EEE9D2;
   --brand-line: #EEDCC1;
   --brand-line-strong: #D9C09A;
-  --brand-orange: #FB7A0C;
-  --brand-orange-text: #C65300;
+  --brand-orange: #FF6A1F;
+  --brand-orange-text: #B34800;
   --brand-surface: var(--brand-cream);
   --brand-soft: var(--brand-cream);
   --brand-border: var(--brand-teal);

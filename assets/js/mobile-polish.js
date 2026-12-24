@@ -224,6 +224,7 @@
     getComputedStyle(element).visibility !== "hidden" &&
     element.getClientRects().length;
   window.ArshithAndroidBack = function () {
+    if (window.ArshithDropdown?.closeOpen()) return true;
     // Invoke existing close handlers, keeping their focus, scroll and state cleanup.
     if (document.querySelector("#arshithAiPanel.open")) {
       document.getElementById("arshithAiCloseBtn")?.click();

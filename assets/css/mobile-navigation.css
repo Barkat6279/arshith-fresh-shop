@@ -208,3 +208,8 @@ body.phase2-fullscreen .mobile-bottom-nav {
     transition: none !important;
   }
 }
+
+/* This tag sat on top of the Home button on wide phones and tablets. */
+@media (max-width: 991px) {
+  .bottom-left-popup { display: none !important; }
+}

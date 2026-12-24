@@ -1831,7 +1831,10 @@ body :is(.circle-img-wrap,.category-img-container) { background:transparent !imp
 .store-offer-overlay.show { opacity:1; }
 .store-offer-card { position:relative; box-sizing:border-box; width:100%; max-width:420px; max-height:calc(100dvh - 40px); overflow-y:auto; overscroll-behavior:contain; border-radius:18px; background:var(--brand-cream); color:var(--brand-teal); }
 .store-offer-close { position:absolute; z-index:1; top:10px; right:10px; width:44px; height:44px; padding:0; border:1px solid var(--brand-teal); border-radius:50%; background:var(--brand-cream); color:var(--brand-teal); font-size:24px; line-height:1; cursor:pointer; }
-.store-offer-photo { display:block; width:100%; height:180px; object-fit:cover; }
+/* The whole offer picture is always shown, whatever its shape. The close button has its own strip. */
+.store-offer-card.has-offer-photo { padding-top:60px; }
+.store-offer-card.has-offer-photo .store-offer-close { top:8px; right:8px; }
+.store-offer-photo { display:block; width:100%; height:auto; max-height:45dvh; object-fit:contain; }
 .store-offer-body { padding:20px; }
 .store-offer-body > p { margin:0 0 8px; }
 .store-offer-badge { padding-right:48px; font-size:12px; font-weight:700; color:var(--brand-teal); }
@@ -2192,3 +2195,14 @@ body .seller-banner:focus-visible { outline:3px solid var(--brand-orange); outli
   .header-phase1-drawer .drawer-signout { display:block; flex:none; padding:6px 14px calc(6px + env(safe-area-inset-bottom)); border-top:1px solid rgba(1,50,48,.18); }
   .header-phase1-drawer .drawer-signout button { display:flex; align-items:center; gap:12px; width:100%; min-height:48px; padding:0; border:0; background:none; color:#a3261c; font:700 15px/24px "Plus Jakarta Sans",sans-serif; text-align:left; }
 }
+
+/* Home slide with the owner's offer picture: the full picture above, words and button below. */
+body[data-mobile-page="home"] .instamart-banner-card.store-banner-slide.has-offer-photo { display:grid !important; grid-template-columns:minmax(0,1fr) !important; grid-template-rows:auto minmax(52px,1fr) !important; align-items:stretch !important; justify-items:stretch !important; align-content:stretch !important; gap:0 !important; padding:0 !important; overflow:hidden; }
+body[data-mobile-page="home"] .has-offer-photo .store-banner-photo { width:100%; background:var(--brand-cream); }
+body[data-mobile-page="home"] .has-offer-photo .store-banner-photo img { display:block; width:100% !important; height:auto !important; max-width:none !important; max-height:min(41vw,300px) !important; margin:0 !important; padding:0 !important; object-fit:contain !important; border-radius:0 !important; }
+body[data-mobile-page="home"] .has-offer-photo .instamart-card-badge { display:none !important; }
+body[data-mobile-page="home"] .instamart-banner-card.has-offer-photo .instamart-card-content { display:grid !important; grid-template-columns:minmax(0,1fr) auto !important; align-content:center !important; align-items:center; column-gap:10px; width:100% !important; max-width:none !important; min-height:52px !important; margin:0 !important; padding:5px 10px 5px 14px !important; box-sizing:border-box; text-align:left !important; }
+body[data-mobile-page="home"] .has-offer-photo .instamart-card-title { grid-column:1; max-width:none !important; margin:0 !important; font-size:16px !important; line-height:1.15 !important; -webkit-line-clamp:1; }
+body[data-mobile-page="home"] .has-offer-photo .instamart-card-subtitle { grid-column:1; max-width:none !important; margin:1px 0 0 !important; font-size:12px !important; -webkit-line-clamp:1; }
+body[data-mobile-page="home"] .has-offer-photo .instamart-card-subtitle:not(.store-banner-line), body[data-mobile-page="home"] :not(.has-offer-photo) > .instamart-card-content > .store-banner-line { display:none !important; }
+body[data-mobile-page="home"] .instamart-banner-card.has-offer-photo .instamart-cta-btn { grid-column:2; grid-row:1 / span 2; margin:0 !important; }

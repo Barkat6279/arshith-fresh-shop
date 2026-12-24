@@ -169,6 +169,14 @@
             outline: none !important;
         }
 
+        .email-code-box { margin-top: 10px; padding: 14px; border: 1px solid var(--brand-teal); border-radius: 10px; background: var(--brand-cream); color: var(--brand-teal); }
+        .email-code-box[hidden], .email-code-error[hidden] { display: none; }
+        .email-code-box p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
+        .email-code-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+        .email-code-row button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--brand-teal); color: var(--brand-cream); font: inherit; font-weight: 700; cursor: pointer; }
+        .email-code-row button:disabled { opacity: .6; }
+        .email-code-box .email-code-error { margin: 10px 0 0; color: #b42318; font-weight: 600; }
+        .email-code-again { min-height: 44px; padding: 0; border: 0; background: none; color: var(--brand-teal); font: inherit; font-size: 13.5px; font-weight: 600; text-decoration: underline; cursor: pointer; }
         .form-input-control:focus, .form-select-control:focus {
             border-color: var(--brand-teal) !important;
             background: var(--brand-cream) !important;
@@ -1470,6 +1478,15 @@
                     <input type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="254" placeholder="Email address *" aria-label="Email address" required class="form-input-control" id="contactInput">
                     <span class="input-icon-right">ⓘ</span>
                 </div>
+                <div class="email-code-box" id="emailCodeBox" hidden>
+                    <p id="emailCodeText" role="status"></p>
+                    <div class="email-code-row">
+                        <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" aria-label="Code from your email" class="form-input-control" id="emailCodeInput">
+                        <button type="button" id="emailCodeConfirm" onclick="confirmEmailCode()">Confirm</button>
+                    </div>
+                    <p class="email-code-error" id="emailCodeError" role="alert" hidden></p>
+                    <button type="button" class="email-code-again" id="emailCodeAgain" onclick="sendEmailCode(true)">Send a new code</button>
+                </div>
 
                 <label class="checkbox-row">
                     <input type="checkbox" style="accent-color: var(--brand-teal);" id="newsCheckbox">
@@ -1491,12 +1508,12 @@
                 </div>
 
                 <div class="dual-inputs-grid">
-                    <input type="text" placeholder="First name" required class="form-input-control" id="firstNameInput">
-                    <input type="text" placeholder="Last name" required class="form-input-control" id="lastNameInput">
+                    <input type="text" placeholder="First name *" aria-label="First name" autocomplete="given-name" maxlength="70" required class="form-input-control" id="firstNameInput">
+                    <input type="text" placeholder="Last name *" aria-label="Last name" autocomplete="family-name" maxlength="70" required class="form-input-control" id="lastNameInput">
                 </div>
 
                 <div class="input-icon-wrap address-autocomplete-wrapper" style="margin-top: 12px;" id="shippingAddressWrap">
-                    <input type="text" placeholder="House no., building, street, area" aria-label="Delivery address" required class="form-input-control" id="addressInput" autocomplete="off" style="padding-right: 42px !important;">
+                    <input type="text" placeholder="House no., building, street, area *" aria-label="Delivery address" required class="form-input-control" id="addressInput" autocomplete="off" style="padding-right: 42px !important;">
                     <span class="input-icon-right locate-btn" id="locateAddressBtn" title="Auto-detect current location (GPS)" style="cursor: pointer; pointer-events: auto;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span>
                     <div class="address-dropdown" id="addressDropdown" style="display: none;"></div>
                 </div>
@@ -1506,11 +1523,11 @@
                 </div>
 
                 <div class="triple-inputs-grid">
-                    <input type="text" placeholder="City (Bengaluru)" value="Bengaluru" required class="form-input-control" id="cityInput">
+                    <input type="text" placeholder="City (Bengaluru) *" aria-label="City" value="Bengaluru" required class="form-input-control" id="cityInput">
                     <select class="form-select-control" id="stateSelect">
                         <option value="Karnataka" selected>Karnataka</option>
                     </select>
-                    <input type="text" placeholder="PIN code (starts with 560)" required class="form-input-control" id="pinCodeInput">
+                    <input type="text" placeholder="PIN code (starts with 560) *" aria-label="PIN code" inputmode="numeric" autocomplete="postal-code" required class="form-input-control" id="pinCodeInput">
                 </div>
 
                 <div class="input-icon-wrap" style="margin-top: 12px;">
@@ -2813,6 +2830,22 @@
             if (countEl) countEl.textContent = totalCount;
             if (btnText) btnText.textContent = payButtonLabel();
 
+            // What this customer saved with an earlier order comes first.
+            try {
+                const saved = readSavedDetails();
+                if (saved) {
+                    // A saved address keeps its own PIN code, not the one of the area shown on the home page.
+                    if (!document.getElementById('addressInput').value.trim() && saved.fields.addressInput && saved.fields.pinCodeInput) {
+                        document.getElementById('pinCodeInput').value = saved.fields.pinCodeInput;
+                    }
+                    for (const [id, value] of Object.entries(saved.fields)) {
+                        const field = document.getElementById(id);
+                        if (!field || !value) continue;
+                        if (id === 'phoneInput' ? field.value.replace(/\D/g, '').length <= 2 : !field.value.trim()) field.value = value;
+                    }
+                }
+            } catch(e) {}
+
             // Autofill user profile if logged in
             try {
                 const currentUser = JSON.parse(localStorage.getItem('arshith_user'));
@@ -2833,6 +2866,7 @@
                     }
                     if (currentUser.street && !document.getElementById('addressInput').value && isBangaloreLocation({ city: currentUser.city, state: currentUser.state, pincode: currentUser.postalCode })) {
                         document.getElementById('addressInput').value = currentUser.street;
+                        if (currentUser.postalCode) document.getElementById('pinCodeInput').value = currentUser.postalCode;
                     }
                     if (currentUser.city && isBangaloreLocation({ city: currentUser.city })) {
                         document.getElementById('cityInput').value = currentUser.city;
@@ -3010,6 +3044,119 @@
             }
         }
 
+        // "Save this information for next time". Kept on this phone for this customer only, and in
+        // their account when they are signed in. Signing out removes it from the phone.
+        const SAVED_FIELDS = ["contactInput", "firstNameInput", "lastNameInput", "addressInput", "apartmentInput", "cityInput", "pinCodeInput", "phoneInput"];
+        function currentCustomer() {
+            try { return JSON.parse(localStorage.getItem("arshith_user")); } catch(e) { return null; }
+        }
+        function readStored(key) {
+            try { return JSON.parse(localStorage.getItem(key)); } catch(e) { return null; }
+        }
+        function readSavedDetails() {
+            const saved = readStored("arshith_checkout_details");
+            return saved?.fields && saved.owner === (currentCustomer()?._id || "guest") ? saved : null;
+        }
+        function saveDetails(phoneDigits) {
+            const user = currentCustomer();
+            try {
+                if (!document.getElementById("saveInfoCheckbox").checked) {
+                    localStorage.removeItem("arshith_checkout_details");
+                    return;
+                }
+                const fields = Object.fromEntries(SAVED_FIELDS.map(id => [id, document.getElementById(id).value.trim()]));
+                localStorage.setItem("arshith_checkout_details", JSON.stringify({ owner: user?._id || "guest", fields }));
+                if (!user?._id) return;
+                const profile = {
+                    phone: phoneDigits,
+                    street: [fields.addressInput, fields.apartmentInput].filter(Boolean).join(", "),
+                    city: fields.cityInput,
+                    postalCode: fields.pinCodeInput
+                };
+                fetch(`${API_BASE}/api/users/profile/${user._id}`, {
+                    method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(profile), signal: AbortSignal.timeout(20000)
+                }).then(res => {
+                    const now = currentCustomer();
+                    if (res.ok && now?._id === user._id) localStorage.setItem("arshith_user", JSON.stringify({ ...now, ...profile }));
+                }).catch(() => console.warn("The address could not be saved to the account."));
+            } catch(e) { console.warn("The details could not be saved."); }
+        }
+
+        // The email must be a mailbox the customer can open: the store sends a code and the customer types it.
+        let emailCodeFor = "";
+        const EMAIL_NOTES = "arshith_confirmed_emails";
+        const emailNoteFor = email => (readStored(EMAIL_NOTES) || {})[CustomerValidation.normalizeEmail(email)];
+        function showEmailCodeError(message) {
+            const box = document.getElementById("emailCodeError");
+            box.textContent = message || "";
+            box.hidden = !message;
+        }
+        async function sendEmailCode(again) {
+            const input = document.getElementById("contactInput");
+            const email = CustomerValidation.normalizeEmail(input.value);
+            const link = document.getElementById("emailCodeAgain");
+            const box = document.getElementById("emailCodeBox");
+            showEmailCodeError("");
+            link.disabled = true;
+            try {
+                const { res, data } = await paymentRequest("/api/payment/email-code", { email }, 60000);
+                if (!res.ok) throw new Error(data.message || "The code could not be sent. Please try again.");
+                if (CustomerValidation.normalizeEmail(input.value) !== email) return;
+                if (emailCodeFor !== email) document.getElementById("emailCodeInput").value = "";
+                emailCodeFor = email;
+                document.getElementById("emailCodeText").textContent = again && data.alreadySent
+                    ? `A code was sent to ${email} less than a minute ago. Please use that one, or wait a minute for a new one.`
+                    : `We sent a 6-digit code to ${email}. Enter it to confirm your email. Check the spam folder too.`;
+                box.hidden = false;
+                document.getElementById("emailCodeInput").focus({ preventScroll: true });
+                box.scrollIntoView({ behavior: "smooth", block: "center" });
+            } catch (error) {
+                const message = error.name === "TimeoutError" || error.name === "TypeError" ? "No connection to the store. Please check your internet and try again." : error.message;
+                if (box.hidden) alert(message); else showEmailCodeError(message);
+            } finally { link.disabled = false; }
+        }
+        async function confirmEmailCode() {
+            const code = document.getElementById("emailCodeInput").value;
+            const button = document.getElementById("emailCodeConfirm");
+            if (button.disabled) return;
+            if (!/^\d{6}$/.test(code)) return showEmailCodeError("Enter the 6-digit code from your email.");
+            showEmailCodeError("");
+            button.disabled = true;
+            const email = emailCodeFor;
+            try {
+                const { res, data } = await paymentRequest("/api/payment/email-confirm", { email, code }, 60000);
+                if (!res.ok || !data.emailNote) return showEmailCodeError(data.message || "The code could not be checked. Please try again.");
+                try {
+                    const notes = Object.entries({ ...readStored(EMAIL_NOTES), [email]: data.emailNote }).slice(-5);
+                    localStorage.setItem(EMAIL_NOTES, JSON.stringify(Object.fromEntries(notes)));
+                } catch(e) {}
+                if (CustomerValidation.normalizeEmail(document.getElementById("contactInput").value) !== email) return;
+                document.getElementById("emailCodeBox").hidden = true;
+                document.getElementById("emailCodeInput").value = "";
+                emailCodeFor = "";
+                showToast("Your email is confirmed.");
+                handlePlaceOrder();
+            } catch (error) {
+                showEmailCodeError("No connection to the store. Please check your internet and try again.");
+            } finally { button.disabled = false; }
+        }
+        document.getElementById("emailCodeInput").addEventListener("input", event => {
+            event.target.value = event.target.value.replace(/\D/g, "").slice(0, 6);
+            showEmailCodeError("");
+        });
+        document.getElementById("emailCodeInput").addEventListener("keydown", event => {
+            if (event.key !== "Enter") return;
+            event.preventDefault();
+            confirmEmailCode();
+        });
+        // A different address needs its own code.
+        document.getElementById("contactInput").addEventListener("input", event => {
+            if (emailCodeFor && CustomerValidation.normalizeEmail(event.target.value) !== emailCodeFor) {
+                document.getElementById("emailCodeBox").hidden = true;
+                emailCodeFor = "";
+            }
+        });
+
         async function handlePlaceOrder(e) {
             if (e && typeof e.preventDefault === 'function') e.preventDefault();
             if (isPaymentMaintenanceHold) {
@@ -3060,6 +3207,10 @@
             // 2. Validate First Name
             if (!firstName) {
                 markInvalidField(document.getElementById("firstNameInput"), "Please enter your first name in the Delivery section.");
+                return;
+            }
+            if (!lastName) {
+                markInvalidField(document.getElementById("lastNameInput"), "Please enter your last name in the Delivery section.");
                 return;
             }
 
@@ -3160,6 +3311,13 @@
 
             let billingAddress = shippingAddress;
             if (selectedBillingOption === "different") {
+                const needed = [["billingFirstNameInput", "first name"], ["billingLastNameInput", "last name"], ["billingAddressInput", "address"], ["billingCityInput", "city"], ["billingPinCodeInput", "PIN code"]];
+                for (const [id, label] of needed) {
+                    const field = document.getElementById(id);
+                    if (field.value.trim() && (id !== "billingPinCodeInput" || /^\d{6}$/.test(field.value.trim()))) continue;
+                    markInvalidField(field, field.value.trim() ? "Please enter a valid 6-digit billing PIN code." : `Please enter your billing ${label}.`);
+                    return;
+                }
                 const bFirstName = (document.getElementById("billingFirstNameInput") ? document.getElementById("billingFirstNameInput").value : "").trim() || firstName;
                 const bLastName = (document.getElementById("billingLastNameInput") ? document.getElementById("billingLastNameInput").value : "").trim() || lastName;
                 const bFullName = `${bFirstName} ${bLastName}`.trim() || fullName;
@@ -3208,6 +3366,8 @@
                 const { res: createRes, data: createData } = await paymentRequest("/api/payment/create-order", {
                     customerName: fullName,
                     customerEmail: contact,
+                    emailCodes: true,
+                    emailNote: emailNoteFor(contact),
                     customerPhone: phone,
                     orderItems,
                     shippingAddress,
@@ -3228,6 +3388,16 @@
                         resetButton();
                         return;
                     }
+                    if (createData.code === "EMAIL_NOT_CONFIRMED") {
+                        await sendEmailCode();
+                        resetButton();
+                        return;
+                    }
+                    if (createData.code === "EMAIL_NOT_REAL") {
+                        resetButton();
+                        markInvalidField(document.getElementById("contactInput"), createData.message);
+                        return;
+                    }
                     throw new Error(createData.message || "Could not initialize Razorpay checkout");
                 }
 
@@ -3239,6 +3409,7 @@
                     if (dbOrderId) localStorage.setItem("pending_arshith_order_id", dbOrderId);
                 } catch(e) {}
                 saveNewsChoice(contact);
+                saveDetails(phoneDigits);
 
                 let rzpInstance = null;
                 let confirming = false;

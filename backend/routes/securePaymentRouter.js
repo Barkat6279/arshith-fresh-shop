@@ -2,6 +2,8 @@ const express = require('express');
 const crypto = require('node:crypto');
 const { fail, verifyHmac } = require('../utils/securePayment');
 const { normalizeEmail, validEmail, normalizePhone } = require('../utils/customerValidation');
+const emailDomain = require('../utils/emailDomain');
+const { isConfirmed } = require('../utils/orderEmail');
 const { GUEST_ORDER_DAYS, authenticate, ownsOrder, errorResponse } = require('../utils/sessionAuth');
 const safeOrder = order => {
   const value = order.toObject ? order.toObject() : { ...order };
@@ -38,11 +40,18 @@ function createPaymentRouter({ Order, mongoose, quote, reconcile, gateway, maint
     const customerPhone = String(req.body.customerPhone || '').trim() || user?.phone || '';
     if (!validEmail(customerEmail)) return res.status(400).json({ success: false, code: 'EMAIL_REQUIRED', message: 'Please enter a valid email address.' });
     if (!normalizePhone(customerPhone)) return res.status(400).json({ success: false, code: 'PHONE_REQUIRED', message: 'Please enter a valid 10-digit mobile number.' });
+    const customerName = String(req.body.customerName || user?.name || '').trim().slice(0, 150);
+    if (!customerName) return res.status(400).json({ success: false, code: 'NAME_REQUIRED', message: 'Please enter your full name.' });
+    if (!isConfirmed(customerEmail, user, req.body.emailNote)) {
+      if (!await emailDomain.canReceiveMail(customerEmail)) return res.status(400).json({ success: false, code: 'EMAIL_NOT_REAL', message: 'This email address does not exist. Check the spelling after the @.' });
+      // App version 1.1 and older has no place to type the code, so only newer versions are asked for it.
+      if (req.body.emailCodes === true) return res.status(403).json({ success: false, code: 'EMAIL_NOT_CONFIRMED', message: 'Please confirm your email address with the code we send.' });
+    }
     const pricing = await quote(req.body, user);
     const provider = gateway();
     const token = user ? null : crypto.randomBytes(32).toString('hex');
     const order = await Order.create({ ...pricing, user: user?._id,
-      customerName: String(req.body.customerName || user?.name || 'Customer').slice(0, 150),
+      customerName,
       customerEmail,
       customerPhone,
       status: 'Pending', paymentStatus: 'pending', paymentSchemaVersion: 2,

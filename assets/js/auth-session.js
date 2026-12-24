@@ -22,6 +22,7 @@
     for (const item of [key, 'arshith_user_orders', 'arshith_wishlist', 'arshith_cart', 'arshith_product_ratings',
       'arshith_admin_session', 'arshith_admin_email', 'arshith_admin_logged_in']) localStorage.removeItem(item);
     localStorage.removeItem('arshith_user_coins');
+    localStorage.removeItem('arshith_checkout_details');
   }
   const native = window.Capacitor?.getPlatform?.() === 'android';
   const invalid = () => Object.assign(Error('Sign in again.'), {status:401});

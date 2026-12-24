@@ -5940,6 +5940,7 @@ function storeBannerPart(tag, className, text) {
 function addStoreBannerSlide(banner) {
   if (!window.addHeroSlide || document.querySelector(".store-banner-slide")) return;
   const slide = storeBannerPart("div", "instamart-banner-card store-banner-slide");
+  const source = storeBannerImage(banner.image);
   const label = banner.discountText || banner.badgeText;
   if (label) {
     const badge = storeBannerPart("div", "instamart-card-badge");
@@ -5955,19 +5956,26 @@ function addStoreBannerSlide(banner) {
   content.append(storeBannerPart("h2", "instamart-card-title", banner.title));
   if (banner.subtitle) content.append(storeBannerPart("p", "instamart-card-subtitle", banner.subtitle));
   if (banner.couponCode) content.append(storeBannerPart("p", "instamart-card-subtitle store-banner-code", `Use code ${banner.couponCode}`));
+  // Below a picture there is room for one line only.
+  const line = [label, banner.couponCode && `Use code ${banner.couponCode}`].filter(Boolean).join(" · ") || banner.subtitle;
+  if (source && line) content.append(storeBannerPart("p", "instamart-card-subtitle store-banner-line", line));
   const link = storeBannerPart("a", "instamart-cta-btn", "Shop Now");
   link.href = storeBannerUrl(banner.buttonLink) || "pages/collections.html?category=all";
   content.append(link);
   slide.append(content);
-  const source = storeBannerImage(banner.image);
   if (source) {
-    const frame = storeBannerPart("div", "instamart-card-img-wrap");
+    // The owner's picture usually has its own words, so all of it stays visible.
+    slide.classList.add("has-offer-photo");
+    const frame = storeBannerPart("div", "store-banner-photo");
     const photo = document.createElement("img");
     photo.alt = "";
-    photo.onerror = () => frame.remove();
+    photo.onerror = () => {
+      frame.remove();
+      slide.classList.remove("has-offer-photo");
+    };
     photo.src = source;
     frame.append(photo);
-    slide.append(frame);
+    slide.prepend(frame);
   }
   window.addHeroSlide(slide);
 }
@@ -5991,8 +5999,12 @@ function showFestiveOfferModal(banner) {
   if (source) {
     const photo = storeBannerPart("img", "store-offer-photo");
     photo.alt = "";
-    photo.onerror = () => photo.remove();
+    photo.onerror = () => {
+      photo.remove();
+      card.classList.remove("has-offer-photo");
+    };
     photo.src = source;
+    card.classList.add("has-offer-photo");
     card.append(photo);
   }
   const body = storeBannerPart("div", "store-offer-body");

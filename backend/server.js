@@ -55,6 +55,7 @@ app.use('/api/collections', collectionRoutes);
 app.use('/api/coupons',     couponRoutes);
 app.use('/api/reviews',     reviewRoutes);
 app.use('/api/analytics',   analyticsRoutes);
+app.use('/api/payment',     require('./routes/orderEmailRoutes'));
 app.use('/api/payment',     paymentRoutes);
 app.use('/api/shiprocket',  shiprocketRoutes);
 app.use('/api/banners',     bannerRoutes);

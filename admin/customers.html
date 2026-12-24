@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Customers & Users - Arshith Fresh Admin</title>
+  
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="../assets/js/security-transport.js"></script>
+    <script src="../assets/js/app-dialog.js"></script>
+    <script src="../assets/js/auth-session.js"></script>
+  <link rel="stylesheet" href="../assets/css/admin-responsive.css">
+  <link rel="stylesheet" href="../assets/css/admin-mobile.css">
+  <script src="../assets/js/admin-layout.js" defer></script>
+  <script src="../assets/js/admin-mobile.js" defer></script>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="global-topbar">
+    <div class="topbar-left">
+      <div class="shopify-logo">
+        <svg viewBox="0 0 109.5 124.5"><path d="M74.7 14.1c-.2 0-.4.1-.5.1-.2-.8-.6-1.5-1.1-2.2-2.1-2.9-5.7-4.4-10.7-4.4-1.2 0-2.5.1-3.7.4-4.8 1.1-9.4 3.9-13.6 8.3-3 3.1-6.1 7.6-7.8 11.2-.8 1.7-1.5 3.3-2.1 4.7l-15.6 4.8c-4.8 1.5-5 1.9-5.6 6.9L.1 113.1c-.5 4.3 2.5 8 6.8 8.4.4 0 .9 0 1.3-.1l74-15.3c4.5-.9 7.7-4.9 7.4-9.5l-14.9-82.5z"/></svg>
+        <span>admin</span>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <div class="search-box-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" class="global-search-input" placeholder="Search customers...">
+        <span class="kbd-shortcut">CTRL K</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <a href="../index.html" target="_blank" class="btn-view-as" style="text-decoration:none; color:inherit;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span>View Store</span>
+      </a>
+      <div class="store-profile-dropdown">
+        <div class="store-avatar">AF</div>
+        <span class="store-name-text">Arshith Fresh</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- App Layout -->
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-house"></i><span>Dashboard</span></div></a>
+        <a href="orders.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-bag-shopping"></i><span>Orders</span></div></a>
+        <a href="products.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-tag"></i><span>Products</span></div></a>
+        <div class="submenu-list">
+          <a href="collections.html" class="submenu-item">Collections / Categories</a>
+          <a href="inventory.html" class="submenu-item">Inventory</a>
+        </div>
+        <a href="customers.html" class="menu-item active"><div class="menu-item-left"><i class="fa-solid fa-users"></i><span>Customers</span></div></a>
+        <a href="discounts.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-percent"></i><span>Discounts</span></div></a>
+        
+        <!-- Delivery Charges -->
+        <a href="delivery-settings.html" class="menu-item">
+          <div class="menu-item-left">
+            <i class="fa-solid fa-truck-fast" style="font-size:15px; color:#0f7139;"></i>
+            <span>Delivery Charges</span>
+          </div>
+        </a>
+
+        <a href="banners.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-image"></i><span>Home Page Banners</span></div></a>
+        <a href="reviews.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-star"></i><span>Reviews</span></div></a>
+      </div>
+    </aside>
+
+    <main class="main-viewport">
+      <div class="page-top-header">
+        <div class="page-title-row">
+          <h1>Customers & Users <span id="customerCount" style="font-size: 16px; font-weight: normal; color: #6d7175;"></span></h1>
+        </div>
+        <div class="page-action-buttons">
+          <button class="btn-pill" onclick="fetchCustomers()"><i class="fa-solid fa-rotate"></i> Refresh</button>
+        </div>
+      </div>
+
+      <div class="data-card">
+        <div class="card-filter-bar">
+          <span class="tab-all-pill" style="font-weight: 600;">All Registered Users</span>
+          <div class="table-search-input-box" style="max-width: 400px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="customerSearchInput" placeholder="Search by name, email, or phone...">
+          </div>
+        </div>
+
+        <!-- Sticky / Floating Bulk Actions Toolbar -->
+        <div id="bulkActionsBar" class="bulk-actions-bar">
+          <div class="bulk-selection-info">
+            <span class="bulk-selection-badge"><i class="fa-solid fa-check"></i> <span id="bulkSelectedCount">0</span> selected</span>
+          </div>
+          <div class="bulk-action-buttons">
+            <button type="button" class="btn-bulk-action" onclick="copySelectedEmails()"><i class="fa-solid fa-envelope"></i> Copy Emails</button>
+            <button type="button" class="btn-bulk-action" onclick="exportSelectedUsers()"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+            
+            <div class="bulk-dropdown">
+              <button type="button" class="btn-bulk-action bulk-dropdown-toggle"><i class="fa-solid fa-user-gear"></i> Change Role <i class="fa-solid fa-chevron-down" style="font-size: 10px; margin-left: 2px;"></i></button>
+              <div class="bulk-dropdown-menu">
+                <button type="button" class="bulk-dropdown-item" onclick="bulkSetRole('customer')"><i class="fa-solid fa-user"></i> Set as Customer</button>
+                <button type="button" class="bulk-dropdown-item" onclick="bulkSetRole('admin')"><i class="fa-solid fa-shield"></i> Set as Admin</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn-bulk-action btn-bulk-danger" onclick="bulkDeleteUsers()"><i class="fa-solid fa-trash"></i> Delete Selected</button>
+            <button type="button" class="btn-bulk-close" onclick="deselectAll()" title="Deselect All"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+
+        <div class="table-scroll-container">
+          <table class="shopify-table">
+            <thead>
+              <tr>
+                <th style="width: 36px;"><input type="checkbox" class="custom-checkbox" id="selectAllCheckbox" title="Select All"></th>
+                <th>Customer / User</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Role</th>
+                <th>City / Location</th>
+                <th>Joined Date</th>
+                <th style="text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="customersTableBody">
+              <tr><td colspan="8" style="text-align: center; padding: 25px;"><i class="fa-solid fa-spinner fa-spin"></i> Loading users...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/admin-bulk.js"></script>
+  <script>
+    const API_BASE = window.storeApiOrigin + '/api';
+    const tbody = document.getElementById('customersTableBody');
+    const searchInput = document.getElementById('customerSearchInput');
+    const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+    const bulkBar = document.getElementById('bulkActionsBar');
+    const bulkCountSpan = document.getElementById('bulkSelectedCount');
+
+    let allUsers = [];
+    let displayedUsers = [];
+
+    let tableLoaded = false;
+    async function fetchCustomers() {
+      try {
+        if (!tableLoaded) tbody.innerHTML = '<tr><td colspan="8">Loading accounts…</td></tr>';
+        
+        const res = await fetch(`${API_BASE}/users`);
+        if (!res.ok) throw new Error();
+        const accounts = await res.json();
+        if (!Array.isArray(accounts)) throw Error('Invalid account response');
+        allUsers = accounts;
+
+        document.getElementById('customerCount').textContent = `(${allUsers.length})`;
+        displayedUsers = allUsers;
+        renderUsers(allUsers);
+        updateSelectionState();
+        tableLoaded = true;
+      } catch (err) {
+
+        AdminMobile.tableError(tbody,8, 'Could not load accounts.', fetchCustomers, tableLoaded);
+      }
+    }
+
+    tbody.addEventListener('click', event => {
+      const button = event.target.closest('[data-delete-user]');
+      if (!button) return;
+      const row = button.closest('tr');
+      deleteSingleUser(row.dataset.id,row.dataset.name);
+    });
+    function renderUsers(users) {
+      displayedUsers = users || [];
+      tbody.innerHTML = '';
+      if (!users || users.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 25px; color: #6d7175;">No registered users found.</td></tr>';
+        updateSelectionState();
+        return;
+      }
+
+      users.forEach(u => {
+        const name = u.name || 'User';
+        const date = AdminMobile.formatDate(u.createdAt);
+        const isAdm = u.role === 'admin';
+
+        const tr = document.createElement('tr');
+        tr.dataset.id = u._id;
+        tr.dataset.name = name;
+        tr.dataset.email = u.email || '';
+        tr.dataset.phone = u.phone || '';
+        tr.dataset.role = u.role || 'customer';
+        tr.dataset.location = u.city || u.street || 'India';
+        tr.dataset.date = date;
+
+        tr.innerHTML = `
+          <td><input type="checkbox" class="custom-checkbox row-checkbox" value="${AdminMobile.escapeHtml(u._id)}"></td>
+          <td>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="am-avatar">
+                ${AdminMobile.escapeHtml(name.trim().split(/\s+/).slice(0,2).map(part => part[0]).join('').toUpperCase())}
+              </div>
+              <div>
+                <strong style="color: #1a1a1a;">${AdminMobile.escapeHtml(name)}</strong>
+              </div>
+            </div>
+          </td>
+          <td><a href="mailto:${encodeURIComponent(u.email || '')}" style="color:#0f7139; font-weight:500;">${AdminMobile.escapeHtml(u.email || AdminMobile.unavailable)}</a></td>
+          <td>${u.phone ? `<a href="tel:${String(u.phone).replace(/[^\d+]/g,'')}">${AdminMobile.escapeHtml(u.phone)}</a>` : AdminMobile.unavailable}</td>
+          <td>
+            <span class="status-pill ${isAdm ? 'active' : 'draft'}">${isAdm ? 'Admin' : 'Customer'}</span>
+          </td>
+          <td>${AdminMobile.escapeHtml(u.city || u.street || 'India')}</td>
+          <td><span style="font-size: 12px; color: #64748b;">${date}</span></td>
+          <td style="text-align: right;">
+            <button class="action-btn-sm action-btn-danger" title="Delete user" data-delete-user>
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      attachRowCheckboxListeners();
+    }
+
+    // Selection Tracking
+    function attachRowCheckboxListeners() {
+      const rowCheckboxes = tbody.querySelectorAll('.row-checkbox');
+      rowCheckboxes.forEach(cb => {
+        cb.addEventListener('change', () => {
+          const row = cb.closest('tr');
+          if (cb.checked) {
+            row.classList.add('row-selected');
+          } else {
+            row.classList.remove('row-selected');
+          }
+          updateSelectionState();
+        });
+      });
+    }
+
+    function getSelectedRows() {
+      const selected = [];
+      tbody.querySelectorAll('.row-checkbox:checked').forEach(cb => {
+        const row = cb.closest('tr');
+        selected.push({
+          id: cb.value,
+          name: row.dataset.name,
+          email: row.dataset.email,
+          phone: row.dataset.phone,
+          role: row.dataset.role,
+          location: row.dataset.location,
+          date: row.dataset.date
+        });
+      });
+      return selected;
+    }
+
+    function updateSelectionState() {
+      const selected = getSelectedRows();
+      const count = selected.length;
+      const allCheckboxes = tbody.querySelectorAll('.row-checkbox');
+
+      if (count > 0) {
+        bulkCountSpan.textContent = count;
+        bulkBar.classList.add('active');
+      } else {
+        bulkBar.classList.remove('active');
+      }
+
+      if (selectAllCheckbox) {
+        if (allCheckboxes.length > 0 && count === allCheckboxes.length) {
+          selectAllCheckbox.checked = true;
+          selectAllCheckbox.indeterminate = false;
+        } else if (count > 0) {
+          selectAllCheckbox.checked = false;
+          selectAllCheckbox.indeterminate = true;
+        } else {
+          selectAllCheckbox.checked = false;
+          selectAllCheckbox.indeterminate = false;
+        }
+      }
+    }
+
+    if (selectAllCheckbox) {
+      selectAllCheckbox.addEventListener('change', function() {
+        const isChecked = this.checked;
+        const allCheckboxes = tbody.querySelectorAll('.row-checkbox');
+        allCheckboxes.forEach(cb => {
+          cb.checked = isChecked;
+          const row = cb.closest('tr');
+          if (isChecked) row.classList.add('row-selected');
+          else row.classList.remove('row-selected');
+        });
+        updateSelectionState();
+      });
+    }
+
+    function deselectAll() {
+      if (selectAllCheckbox) {
+        selectAllCheckbox.checked = false;
+        selectAllCheckbox.indeterminate = false;
+      }
+      tbody.querySelectorAll('.row-checkbox').forEach(cb => {
+        cb.checked = false;
+        cb.closest('tr').classList.remove('row-selected');
+      });
+      updateSelectionState();
+    }
+
+    // Bulk Action: Copy Emails
+    function copySelectedEmails() {
+      const selected = getSelectedRows();
+      if (selected.length === 0) return;
+
+      const emails = selected.map(u => u.email).filter(Boolean);
+      if (emails.length === 0) {
+        AdminToast.show('No emails available for selected users', 'error');
+        return;
+      }
+
+      const emailStr = emails.join(', ');
+      navigator.clipboard.writeText(emailStr).then(() => {
+        AdminToast.show(`Copied ${emails.length} email(s) to clipboard!`, 'success');
+      }).catch(() => {
+        AdminToast.show(`Emails: ${emailStr}`, 'info');
+      });
+    }
+
+    // Bulk Action: Export to CSV
+    function exportSelectedUsers() {
+      const selected = getSelectedRows();
+      if (selected.length === 0) return;
+
+      const headers = ['User ID', 'Name', 'Email', 'Phone', 'Role', 'City / Location', 'Joined Date'];
+      const rows = selected.map(u => [u.id, u.name, u.email, u.phone || '-', u.role, u.location, u.date]);
+      AdminExport.downloadCSV('customers_export', headers, rows);
+    }
+
+    // Bulk Action: Update Role
+    async function bulkSetRole(newRole) {
+      const selected = getSelectedRows();
+      if (selected.length === 0) return;
+
+      const ids = selected.map(u => u.id);
+      if (!(await appConfirm(`Are you sure you want to set role "${newRole}" for ${ids.length} selected user(s)?`))) {
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/users/bulk-role`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', 'x-admin-dev': 'true' },
+          body: JSON.stringify({ ids, role: newRole })
+        });
+
+        if (res.ok) {
+          AdminToast.show(`Successfully updated role to "${newRole}" for ${ids.length} user(s)!`, 'success');
+          deselectAll();
+          fetchCustomers();
+        } else {
+          const err = await res.json().catch(() => ({}));
+          AdminToast.show('Failed to update roles: ' + (err.message || 'Error'), 'error');
+        }
+      } catch (e) {
+        AdminToast.show('Network error updating roles', 'error');
+      }
+    }
+
+    // Bulk Action: Delete Selected Users
+    async function bulkDeleteUsers() {
+      const selected = getSelectedRows();
+      if (selected.length === 0) return;
+
+      const ids = selected.map(u => u.id);
+      if (!(await appConfirm(`⚠️ Are you sure you want to permanently delete ${ids.length} selected customer account(s)? This action cannot be undone.`))) {
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/users/bulk-delete`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-admin-dev': 'true' },
+          body: JSON.stringify({ ids })
+        });
+
+        if (res.ok) {
+          AdminToast.show(`Successfully deleted ${ids.length} user(s)!`, 'success');
+          deselectAll();
+          fetchCustomers();
+        } else {
+          const err = await res.json().catch(() => ({}));
+          AdminToast.show('Failed to delete users: ' + (err.message || 'Error'), 'error');
+        }
+      } catch (e) {
+        AdminToast.show('Network error deleting users', 'error');
+      }
+    }
+
+    // Delete single user
+    async function deleteSingleUser(id, name) {
+      if (!(await appConfirm(`Delete customer account for "${AdminMobile.escapeHtml(name)}"?`))) return;
+
+      try {
+        const res = await fetch(`${API_BASE}/users/${id}`, {
+          method: 'DELETE',
+          headers: { 'x-admin-dev': 'true' }
+        });
+
+        if (res.ok) {
+          AdminToast.show(`User "${AdminMobile.escapeHtml(name)}" deleted!`, 'success');
+          fetchCustomers();
+        } else {
+          AdminToast.show('Failed to delete user', 'error');
+        }
+      } catch (e) {
+        AdminToast.show('Network error deleting user', 'error');
+      }
+    }
+
+    // Search filter
+    if (searchInput) {
+      searchInput.addEventListener('input', function(e) {
+        const q = e.target.value.toLowerCase().trim();
+        if (!q) {
+          renderUsers(allUsers);
+          return;
+        }
+        const filtered = allUsers.filter(u => {
+          const name = (u.name || '').toLowerCase();
+          const email = (u.email || '').toLowerCase();
+          const phone = (u.phone || '').toLowerCase();
+          return name.includes(q) || email.includes(q) || phone.includes(q);
+        });
+        renderUsers(filtered);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', fetchCustomers);
+  </script>
+</body>
+</html>

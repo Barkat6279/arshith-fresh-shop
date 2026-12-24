@@ -1,0 +1,258 @@
+/* Shared admin theme and responsive shell. Page-specific data and actions stay in place. */
+:root {
+  --admin-teal: #013230;
+  --admin-cream: #fdf3e4;
+  --admin-orange: #fb7a0c;
+  --admin-line: #d6cdbc;
+  --admin-surface: #fffaf2;
+  --topbar-bg: var(--admin-teal);
+  --topbar-text: var(--admin-cream);
+  --topbar-search-bg: #164441;
+  --sidebar-bg: var(--admin-teal);
+  --sidebar-text: var(--admin-cream);
+  --sidebar-text-muted: var(--admin-cream);
+  --brand-green: var(--admin-teal);
+  --brand-green-dark: var(--admin-teal);
+  --brand-green-light: var(--admin-cream);
+  --brand-green-hover: #18514c;
+  --bg-page: var(--admin-cream);
+  --bg-card: var(--admin-surface);
+  --border-color: var(--admin-line);
+  --border-subtle: #e9e0d2;
+  --text-primary: var(--admin-teal);
+  --text-secondary: #37534d;
+  --text-subdued: #49635b;
+}
+
+.global-topbar { border-color: rgba(243, 235, 221, .22); }
+.global-topbar > *, .search-box-wrapper > *, .main-viewport, .main-viewport > *,
+.page-top-header > *, .form-row > *, .form-grid-2 > *,
+:is(.chart-section-grid, .chart-grid-2-1, .chart-grid-1-1, .chart-grid-3, .settings-grid,
+    .product-detail-grid, .live-banner-box, .kpi-row, .kpi-grid, .support-kpis) > * {
+  min-width: 0;
+}
+.app-container { height: auto; width: auto; }
+.main-viewport { width: auto; overscroll-behavior-y: contain; }
+.app-sidebar { border-color: rgba(243, 235, 221, .22); }
+.shopify-logo img { display: block; width: 92px; height: 36px; object-fit: contain; }
+.shopify-logo span { color: var(--admin-cream); }
+.search-box-wrapper { border-color: rgba(243, 235, 221, .34); }
+.search-box-wrapper:focus-within { background: var(--topbar-search-bg); border-color: var(--admin-orange); box-shadow: none; }
+.global-search-input::placeholder, .search-icon { color: #ddd6c9; }
+.menu-item, .menu-item :is(svg,i) { color: var(--admin-cream) !important; }
+.menu-item.active, .menu-item.active :is(svg,i) { color: var(--admin-teal) !important; }
+.menu-item.active { background: var(--admin-orange); font-weight: 700; }
+.sidebar-menu .badge-count { background: var(--admin-cream); color: var(--admin-teal); }
+:is(.data-card,.detail-card,.analytics-card,.chart-card,.kpi-card,.modal-box,.admin-modal) {
+  background-color: var(--admin-surface);
+  border-color: var(--admin-line);
+}
+:is(.shopify-table,.admin-table-scroll table) thead th,
+.modal-footer { background-color: var(--admin-cream); color: var(--admin-teal); }
+:is(.btn-pill-primary,.btn-primary) {
+  background-color: var(--admin-orange);
+  color: var(--admin-teal);
+  border-color: transparent;
+}
+:is(.btn-pill-primary,.btn-primary):hover { background-color: #e95b17; color: var(--admin-teal); }
+:where(button,a,input,select,textarea,[tabindex]):focus-visible {
+  outline: 2px solid var(--admin-orange);
+  outline-offset: 2px;
+}
+.login-page-body {
+  height: 100%;
+  overflow-y: auto;
+  min-height: 0;
+  background: var(--admin-cream);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px;
+}
+.login-page-body .login-card {
+  margin: auto;
+  min-width: 0;
+  width: min(100%, 420px);
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-line);
+}
+.login-brand-logo { background: transparent; }
+.login-brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+.login-card .form-control { min-height: 44px; font-size: 16px; }
+.admin-layout-control, .admin-drawer { display: none; }
+.admin-table-scroll { width: 100%; max-width: 100%; min-width: 0; overflow: auto; }
+.admin-table-scroll:focus-visible { outline-offset: -2px; }
+.admin-table-scroll table { margin-inline: 0; }
+.admin-table-scroll[data-scrollable="true"] { scrollbar-width: auto; }
+.page-action-buttons, .detail-actions-group, .bulk-action-buttons, .modal-footer {
+  flex-wrap: wrap;
+}
+.page-title-row { flex-wrap: wrap; }
+.page-title-row h1 { overflow-wrap: anywhere; }
+.delivery-settings .rule-input-group { min-width: min(200px, 100%); }
+.delivery-settings .input-with-symbol > input { min-width: 0; }
+.delivery-settings .btn-save {
+  min-height: 44px;
+  background: var(--admin-orange);
+  color: var(--admin-teal);
+}
+.delivery-settings .btn-reset { min-height: 44px; }
+
+
+@media (max-width: 900px) {
+  :root { --topbar-height: 56px; }
+  .global-topbar { padding: 0 10px; gap: 8px; }
+  .topbar-left, .global-topbar .topbar-right { gap: 6px; margin: 0; width: auto; }
+  .global-topbar .topbar-right > * { flex-shrink: 0; }
+  .shopify-logo { gap: 5px; font-size: 13px; }
+  .shopify-logo img { width: 78px; height: 34px; }
+  .store-profile-dropdown { padding: 0; }
+  .global-topbar .store-name-text, .store-profile-dropdown > svg { display: none; }
+  .global-topbar .topbar-center { display: none; }
+  .global-topbar.admin-search-open .topbar-center {
+    display: block;
+    position: absolute;
+    inset: 100% 0 auto;
+    max-width: none;
+    margin: 0;
+    padding: 8px 10px;
+    background: var(--admin-teal);
+  }
+  .search-box-wrapper { min-height: 44px; }
+  .global-search-input { font-size: 16px; }
+  .kbd-shortcut { display: none; }
+  .admin-layout-control, .global-topbar .notification-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: 1px solid rgba(243, 235, 221, .3);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--admin-cream);
+    cursor: pointer;
+  }
+  .admin-layout-control svg { width: 22px; height: 22px; }
+  .app-container > .app-sidebar { display: none; }
+  .main-viewport {
+    margin: 0;
+    width: 100%;
+    padding: 14px clamp(10px, 3vw, 24px) 28px;
+    scroll-behavior: auto;
+  }
+  .admin-drawer[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    position: fixed;
+    inset: 0 auto 0 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    width: min(88vw, 320px);
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    background: var(--admin-teal);
+    color: var(--admin-cream);
+    overflow: hidden;
+  }
+  .admin-drawer::backdrop { background: rgba(1, 28, 26, .56); }
+  .admin-drawer-header, .admin-drawer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border-block-end: 1px solid rgba(243, 235, 221, .22);
+  }
+  .admin-drawer-actions { border-block-start: 1px solid rgba(243, 235, 221, .22); border-block-end: 0; flex-wrap: wrap; }
+  .admin-drawer-actions:empty { display: none; }
+  .admin-drawer-actions > * { min-height: 44px; }
+  .admin-drawer-actions .view-store-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1px solid rgba(243, 235, 221, .3);
+    border-radius: 8px;
+    color: var(--admin-cream);
+  }
+  .admin-drawer .app-sidebar { width: 100%; height: auto; border: 0; overscroll-behavior: contain; }
+  .admin-drawer .menu-item { min-height: 44px; }
+  .page-top-header { margin-bottom: 12px; }
+  .page-action-buttons, .detail-actions-group, .bulk-action-buttons { min-width: 0; max-width: 100%; }
+  :is(.btn-pill,.btn-secondary-pill,.btn-bulk-action,.modal-footer button,.detail-actions-group button,
+      .admin-table-scroll button,.admin-table-scroll a,.modal-header button) { min-height: 44px; }
+  .admin-table-scroll :is(button,a) { vertical-align: middle; }
+  .admin-table-scroll .shopify-table { min-width: 630px; }
+  .admin-table-scroll :is(th,td) { padding-inline: 10px; }
+  .admin-table-scroll[data-scrollable="true"] { box-shadow: inset -2px 0 var(--admin-line); }
+  :is(.card-filter-bar,.collection-filter-bar,.filter-bar,.table-toolbar,.bulk-actions-bar,.admin-bulk-toolbar) {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  :is(.card-filter-bar,.filter-bar,.table-toolbar) > * { min-width: 0; max-width: 100%; }
+  :is(.card-filter-bar,.table-toolbar,.modal-body,.detail-card,.settings-grid) :is(input,select,textarea) { max-width: 100%; }
+  :is(.card-filter-bar,.table-toolbar,.modal-body,.detail-card,.settings-grid) :is(input:not([type="checkbox"],[type="radio"],[type="hidden"],[type="file"],[type="color"]),select) {
+    min-height: 44px;
+  }
+  .table-search-input-box input { min-width: 0; }
+  .modal-overlay, .admin-modal-overlay, .modal-backdrop { padding: 8px; }
+  :is(.modal-box,.admin-modal,.modal-content) {
+    min-width: 0;
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    max-width: 100%;
+    overscroll-behavior: contain;
+  }
+  .modal-header, .modal-body, .modal-footer { padding: 12px; }
+  .modal-header h3 { min-width: 0; overflow-wrap: anywhere; }
+  .admin-toast-container { max-width: calc(100% - 20px); }
+  .asset-preview img, .banner-preview img { max-width: 100%; }
+}
+
+@media (max-width: 520px) {
+  .form-row, .form-grid-2 { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .detail-card { padding: 14px; }
+  .card-filter-bar .table-search-input-box { min-width: 0 !important; width: 100%; max-width: none !important; }
+  .page-top-header .page-action-buttons { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .main-viewport { scroll-behavior: auto; }
+}
+
+/* Admin sign-in */
+.login-page-body { min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); background: #FDF3E4 !important; }
+.login-page-body .login-card { box-sizing: border-box; padding: 28px 22px 24px; border-radius: 20px; background: #FFF8EC !important; border: 1px solid #EEDCC1 !important; }
+.login-brand-header { text-align: center; margin-bottom: 22px; }
+.login-brand-logo { width: 150px !important; height: 68px !important; margin: 0 auto 14px; }
+.login-brand-header h1 { margin: 0 0 6px; font-size: 23px; color: #013230; }
+.login-brand-header p { margin: 0; font-size: 14px; color: #37534D; }
+.login-card .form-group { margin-bottom: 16px; }
+.login-card .form-label { display: block; margin-bottom: 6px; font-size: 13.5px; font-weight: 600; color: #013230; }
+.login-page-body .login-card .form-control { width: 100%; box-sizing: border-box; min-height: 50px; padding: 0 14px; border: 1.5px solid #D9C09A; border-radius: 12px; background: #fff; }
+.login-card .am-password { position: relative; display: block; }
+.login-page-body .login-card .am-password .form-control { padding-right: 52px; }
+.login-card .am-password button { position: absolute; right: 3px; top: 3px; width: 44px; height: 44px; margin: 0; border: 0; background: transparent; }
+.login-page-body .login-card .btn-primary { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border-radius: 12px; background: #013230; color: #fff; font-size: 15.5px; font-weight: 700; }
+.login-card .btn-primary:disabled { opacity: .75; }
+.login-card .error-banner { padding: 11px 13px; margin-bottom: 16px; border: 1px solid #B3261E; border-radius: 12px; background: #FBE9E7; color: #8C1D18; font-size: 13.5px; line-height: 1.45; }
+
+/* Buttons that had no base style (FAQ page and pop-ups) */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 0 16px; border: 1px solid transparent; border-radius: 10px; font: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.2; cursor: pointer; white-space: nowrap; }
+.btn-secondary { background: #fff; border-color: var(--admin-line); color: var(--admin-teal); }
+.main-viewport td .btn { padding: 0 11px; }
+.btn-icon { display: inline-grid; place-items: center; min-width: 38px; min-height: 38px; border: 0; border-radius: 10px; background: transparent; }
+.photo-remove { width: 32px !important; height: 32px !important; min-width: 32px !important; min-height: 32px !important; padding: 0 !important; border: 1px solid #B3261E !important; background: #fff !important; color: #B3261E !important; }
+.rule-live-hint { line-height: 1.45; }
+.rule-live-hint > span { flex: 1; min-width: 0; }
+.rule-badge { white-space: nowrap; flex: none; }
+@media (min-width: 901px) {
+  /* Let long product names wrap so the action buttons always stay on screen. */
+  :is(#productsTable,#inventoryTable,.admin-table-scroll .shopify-table) :is(td,th) { padding-left: 10px; padding-right: 10px; }
+  .admin-table-scroll .shopify-table td { white-space: normal; }
+  .admin-table-scroll .shopify-table td:last-child { white-space: nowrap; }
+}
+/* The login script shows it only when there is a message. */
+.login-card .error-banner { display:none; }

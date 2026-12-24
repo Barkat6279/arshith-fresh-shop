@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Orders Management - Arshith Fresh Admin</title>
+  
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .tab-pill-btn {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .tab-pill-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    .tab-pill-btn.active {
+      background: #0f7139;
+      color: #ffffff;
+      border-color: #0f7139;
+      box-shadow: 0 2px 6px rgba(15, 113, 57, 0.25);
+    }
+    .btn-stage {
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn-stage-confirm {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+    .btn-stage-confirm:hover {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .btn-stage-dispatch {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+    .btn-stage-dispatch:hover {
+      background: #d97706;
+      color: #ffffff;
+    }
+    .btn-stage-deliver {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+    }
+    .btn-stage-deliver:hover {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .badge-delivered-done {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #16a34a;
+      font-weight: 700;
+      font-size: 12px;
+      background: #f0fdf4;
+      padding: 4px 8px;
+      border-radius: 12px;
+    }
+    .badge-cancelled-done {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #dc2626;
+      font-weight: 600;
+      font-size: 12px;
+      background: #fef2f2;
+      padding: 4px 8px;
+      border-radius: 12px;
+    }
+    .btn-stage-cancel {
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+    .btn-stage-cancel:hover {
+      background: #fee2e2;
+      border-color: #f87171;
+      color: #b91c1c;
+      transform: translateY(-1px);
+    }
+    .shopify-table td.customer-cell,
+    .shopify-table th.customer-th {
+      white-space: normal !important;
+      vertical-align: top !important;
+      min-width: 210px !important;
+      max-width: 280px !important;
+      word-break: break-word !important;
+      overflow-wrap: anywhere !important;
+    }
+    .order-address-box {
+      font-size: 11px;
+      color: #334155;
+      margin-top: 6px;
+      padding: 6px 9px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      line-height: 1.45;
+      white-space: normal !important;
+      word-break: break-word !important;
+      overflow-wrap: anywhere !important;
+      box-sizing: border-box !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow: hidden;
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+    <script src="../assets/js/security-transport.js"></script>
+    <script src="../assets/js/app-dialog.js"></script>
+    <script src="../assets/js/auth-session.js"></script>
+  <link rel="stylesheet" href="../assets/css/admin-responsive.css">
+  <link rel="stylesheet" href="../assets/css/admin-mobile.css">
+  <script src="../assets/js/admin-layout.js" defer></script>
+  <script src="../assets/js/admin-mobile.js" defer></script>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="global-topbar">
+    <div class="topbar-left">
+      <div class="shopify-logo">
+        <svg viewBox="0 0 109.5 124.5"><path d="M74.7 14.1c-.2 0-.4.1-.5.1-.2-.8-.6-1.5-1.1-2.2-2.1-2.9-5.7-4.4-10.7-4.4-1.2 0-2.5.1-3.7.4-4.8 1.1-9.4 3.9-13.6 8.3-3 3.1-6.1 7.6-7.8 11.2-.8 1.7-1.5 3.3-2.1 4.7l-15.6 4.8c-4.8 1.5-5 1.9-5.6 6.9L.1 113.1c-.5 4.3 2.5 8 6.8 8.4.4 0 .9 0 1.3-.1l74-15.3c4.5-.9 7.7-4.9 7.4-9.5l-14.9-82.5z"/></svg>
+        <span>admin</span>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <div class="search-box-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="topGlobalSearch" class="global-search-input" placeholder="Search orders or customers...">
+        <span class="kbd-shortcut">CTRL K</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <a href="../index.html" target="_blank" class="btn-view-as" style="text-decoration:none; color:inherit;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span>View Store</span>
+      </a>
+      <div class="store-profile-dropdown">
+        <div class="store-avatar">AF</div>
+        <span class="store-name-text">Arshith Fresh</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- App Layout -->
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-house"></i><span>Dashboard</span></div></a>
+        <a href="orders.html" class="menu-item active"><div class="menu-item-left"><i class="fa-solid fa-bag-shopping"></i><span>Orders</span></div></a>
+        <a href="products.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-tag"></i><span>Products</span></div></a>
+        <div class="submenu-list">
+          <a href="collections.html" class="submenu-item">Collections / Categories</a>
+          <a href="inventory.html" class="submenu-item">Inventory</a>
+        </div>
+        <a href="customers.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-users"></i><span>Customers</span></div></a>
+        <a href="discounts.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-percent"></i><span>Discounts</span></div></a>
+        <a href="banners.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-image"></i><span>Home Page Banners</span></div></a>
+        <a href="reviews.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-star"></i><span>Reviews</span></div></a>
+        
+        <!-- Delivery Charges -->
+        <a href="delivery-settings.html" class="menu-item">
+          <div class="menu-item-left">
+            <i class="fa-solid fa-truck-fast" style="font-size:15px; color:#0f7139;"></i>
+            <span>Delivery Charges</span>
+          </div>
+        </a>
+
+        <a href="support-chat.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-robot" style="color:#16a34a;"></i><span>AI Support & Chatbot</span></div><span class="badge-count" style="background:#16a34a; color:#fff;" hidden></span></a>
+      </div>
+    </aside>
+
+    <main class="main-viewport">
+      <div class="page-top-header">
+        <div class="page-title-row">
+          <h1 id="pageHeadingTitle">Orders Management <span id="ordersTotalCount" style="font-size: 16px; font-weight: normal; color: #6d7175;"></span></h1>
+        </div>
+        <div class="page-action-buttons">
+          <button class="btn-pill" onclick="fetchOrders()"><i class="fa-solid fa-rotate"></i> Refresh</button>
+        </div>
+      </div>
+
+      <div class="data-card">
+        <!-- Sub-Module Tabs Bar -->
+        <div class="card-filter-bar" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 14px 18px; border-bottom: 1px solid #e1e3e5; background: #ffffff;">
+          <div class="filter-tabs-wrapper" style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="tab-pill-btn active" data-filter="all" onclick="switchFilterTab('all')">All <span id="cntAll"></span></button>
+            <button type="button" class="tab-pill-btn" data-filter="todo" onclick="switchFilterTab('todo')">To do <span id="cntPlaced"></span></button>
+            <button type="button" class="tab-pill-btn" data-filter="unpaid" onclick="switchFilterTab('unpaid')">Unpaid <span id="cntConfirmed"></span></button>
+            <button type="button" class="tab-pill-btn" data-filter="dispatched" onclick="switchFilterTab('dispatched')">Dispatched <span id="cntDispatched"></span></button>
+            <button type="button" class="tab-pill-btn" data-filter="delivered" onclick="switchFilterTab('delivered')">Delivered <span id="cntDelivered"></span></button>
+            <button type="button" class="tab-pill-btn" data-filter="cancelled" onclick="switchFilterTab('cancelled')">Cancelled <span id="cntCancelled"></span></button>
+          </div>
+
+          <div class="table-search-input-box" style="max-width: 320px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="orderSearchInput" placeholder="Order number, name or phone">
+          </div>
+        </div>
+
+        <!-- Sticky / Floating Bulk Actions Toolbar -->
+        <div id="bulkActionsBar" class="bulk-actions-bar">
+          <div class="bulk-selection-info">
+            <span class="bulk-selection-badge"><i class="fa-solid fa-check"></i> <span id="bulkSelectedCount">0</span> selected</span>
+          </div>
+          <div class="bulk-action-buttons">
+            <div class="bulk-dropdown">
+              <button type="button" class="btn-bulk-action btn-bulk-primary bulk-dropdown-toggle"><i class="fa-solid fa-truck-ramp-box"></i> Update Status <i class="fa-solid fa-chevron-down" style="font-size: 10px; margin-left: 2px;"></i></button>
+              <div class="bulk-dropdown-menu">
+                <button type="button" class="bulk-dropdown-item" onclick="bulkSetOrderStatus('Confirmed')"><i class="fa-solid fa-clipboard-check" style="color: #0284c7;"></i> Mark Confirmed</button>
+                <button type="button" class="bulk-dropdown-item" onclick="bulkSetOrderStatus('Dispatched')"><i class="fa-solid fa-truck" style="color: #d97706;"></i> Mark Dispatched</button>
+                <button type="button" class="bulk-dropdown-item" onclick="bulkSetOrderStatus('Delivered')"><i class="fa-solid fa-circle-check" style="color: #16a34a;"></i> Mark Delivered</button>
+                <button type="button" class="bulk-dropdown-item danger-text" onclick="bulkSetOrderStatus('Cancelled')"><i class="fa-solid fa-ban"></i> Mark Cancelled (Restock)</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn-bulk-action" onclick="exportOrdersCSV()"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+            <button type="button" class="btn-bulk-action" onclick="printSelectedOrders()"><i class="fa-solid fa-print"></i> Print Invoices</button>
+            <button type="button" class="btn-bulk-action btn-bulk-danger" onclick="bulkDeleteOrders()"><i class="fa-solid fa-trash"></i> Delete Selected</button>
+            <button type="button" class="btn-bulk-close" onclick="deselectAll()" title="Deselect All"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+
+        <div class="table-scroll-container">
+          <table class="shopify-table">
+            <thead>
+              <tr>
+                <th style="width: 36px;"><input type="checkbox" class="custom-checkbox" id="selectAllCheckbox" title="Select All"></th>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th class="customer-th" style="min-width: 210px; max-width: 280px; white-space: normal;">Customer Details</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Fulfillment Status</th>
+                <th style="text-align:right;">Action / Stage Transition</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <tr><td colspan="9" style="text-align: center; padding: 25px;"><i class="fa-solid fa-spinner fa-spin"></i> Loading orders from database...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- CANCEL ORDER MODAL -->
+  <div id="cancelOrderModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(4px); z-index:99999; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#ffffff; border-radius:12px; max-width:480px; width:100%; box-shadow:0 25px 50px -12px rgba(0,0,0,0.25); overflow:hidden; border:1px solid #e2e8f0; animation:modalFadeIn 0.2s ease-out;">
+      <div style="background:#fef2f2; border-bottom:1px solid #fee2e2; padding:16px 20px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div style="width:34px; height:34px; border-radius:50%; background:#fee2e2; color:#dc2626; display:flex; align-items:center; justify-content:center; font-size:15px;">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <div>
+            <h3 id="am-cancel-heading" style="margin:0; font-size:16px; font-weight:700; color:#991b1b;">Cancel Order</h3>
+            <span id="cancelOrderSubtitle" style="font-size:12px; color:#b91c1c;">Order #AF-XXXXXX</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeCancelOrderModal()" style="background:none; border:none; color:#94a3b8; font-size:22px; cursor:pointer; line-height:1;">&times;</button>
+      </div>
+
+      <form id="cancelOrderForm" onsubmit="submitCancelOrder(event)" style="padding:20px;">
+        <input type="hidden" id="cancelOrderId" value="">
+        
+        <p style="margin:0 0 16px 0; font-size:13px; color:#475569; line-height:1.5;">
+          This will cancel the order, restore all reserved items back into store inventory, and <strong style="color:#0f7139;">send an email directly to the customer</strong> detailing the reason for cancellation.
+        </p>
+
+        <div style="margin-bottom:14px;">
+          <label for="cancelReasonPreset" style="display:block; font-size:12px; font-weight:700; color:#1e293b; margin-bottom:6px;">Select Reason for Cancellation <span style="color:#dc2626;">*</span></label>
+          <select id="cancelReasonPreset" onchange="onCancelReasonPresetChange()" style="width:100%; padding:9px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px; color:#0f172a; outline:none; background:#ffffff;">
+            <option value="Item(s) out of stock or unavailable">Item(s) out of stock or unavailable</option>
+            <option value="Customer requested cancellation">Customer requested cancellation</option>
+            <option value="Incomplete or unserviceable delivery address">Incomplete or unserviceable delivery address</option>
+            <option value="Customer unreachable on phone/email">Customer unreachable on phone/email</option>
+            <option value="Payment verification failed / Unpaid order">Payment verification failed / Unpaid order</option>
+            <option value="Logistics/Courier partner delivery unavailable in pincode">Logistics/Courier partner delivery unavailable in pincode</option>
+            <option value="Custom">Custom / Other Reason...</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <label for="cancelReasonDetails" style="display:block; font-size:12px; font-weight:700; color:#1e293b; margin-bottom:6px;">Reason Details (Sent in email to customer) <span style="color:#dc2626;">*</span></label>
+          <textarea id="cancelReasonDetails" rows="3" required style="width:100%; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:13px; color:#0f172a; outline:none; resize:vertical; box-sizing:border-box; font-family:inherit;" placeholder="Explain why the order is being cancelled..."></textarea>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" onclick="closeCancelOrderModal()" style="padding:9px 16px; border:1px solid #cbd5e1; background:#ffffff; color:#475569; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">
+            Nevermind
+          </button>
+          <button type="submit" id="cancelOrderSubmitBtn" style="padding:9px 18px; border:none; background:#dc2626; color:#ffffff; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 6px rgba(220,38,38,0.25);">
+            <i class="fa-solid fa-ban"></i> <span id="cancelSubmitBtnText">Confirm & Email Customer</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../assets/js/admin-bulk.js"></script>
+  <script src="../assets/js/admin-orders.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Delivery Charges Settings - Arshith Fresh Admin</title>
+  
+  <!-- Shared Admin Theme Stylesheet -->
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      transition: all 0.2s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .kpi-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .kpi-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .kpi-icon-green { background: #dcfce7; color: #15803d; }
+    .kpi-icon-blue { background: #e0f2fe; color: #0284c7; }
+    .kpi-icon-amber { background: #fef3c7; color: #d97706; }
+    .kpi-icon-purple { background: #f3e8ff; color: #7e22ce; }
+
+    /* Layout */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.25fr;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+    @media (max-width: 960px) {
+      .settings-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      margin-bottom: 24px;
+    }
+    .card:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: #64748b;
+      margin: 0 0 20px 0;
+    }
+
+    /* Preset Banner */
+    .preset-banner {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .preset-btn {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      color: #334155;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .preset-btn:hover {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+      color: #0f172a;
+      transform: translateY(-1px);
+    }
+    .preset-btn.highlight-user {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.15);
+    }
+    .preset-btn.highlight-user:hover {
+      background: #d1fae5;
+    }
+    .preset-btn.highlight-green {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #166534;
+    }
+    .preset-btn.highlight-green:hover {
+      background: #dcfce7;
+    }
+
+    /* Master Switch */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 10px;
+    }
+    .toggle-row.active {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+    .toggle-label-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 80%;
+    }
+    .toggle-label {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .toggle-subtext {
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #cbd5e1;
+      transition: .25s;
+      border-radius: 34px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .25s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #16a34a;
+    }
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    /* Distinct Rule Cards */
+    .rule-card {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      background: #ffffff;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .rule-card:hover {
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+    .rule-card.rule-green {
+      border-left: 5px solid #16a34a;
+      background: #fafdfa;
+    }
+    .rule-card.rule-emerald {
+      border-left: 5px solid #0f7139;
+      background: #f7fdf9;
+    }
+    .rule-card.rule-blue {
+      border-left: 5px solid #0284c7;
+      background: #f8fbff;
+    }
+    .rule-card.rule-amber {
+      border-left: 5px solid #d97706;
+      background: #fffdf9;
+    }
+
+    .rule-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .rule-badge {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rule-badge.green { background: #dcfce7; color: #15803d; }
+    .rule-badge.emerald { background: #e6f4ea; color: #0f7139; }
+    .rule-badge.blue { background: #e0f2fe; color: #0369a1; }
+    .rule-badge.amber { background: #fef3c7; color: #b45309; }
+
+    .rule-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .rule-desc {
+      font-size: 12.5px;
+      color: #64748b;
+      margin-bottom: 14px;
+    }
+
+    .rule-inputs-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .rule-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 200px;
+    }
+    .rule-input-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .input-with-symbol {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-symbol {
+      position: absolute;
+      left: 12px;
+      font-weight: 700;
+      color: #64748b;
+      font-size: 14px;
+      pointer-events: none;
+    }
+    .form-control {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 14px;
+      font-size: 14.5px;
+      font-weight: 600;
+      font-family: inherit;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .form-control.has-symbol {
+      padding-left: 28px;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+    }
+
+    .rule-live-hint {
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .rule-live-hint.green { color: #15803d; border-color: #86efac; background: #f0fdf4; }
+    .rule-live-hint.emerald { color: #0f7139; border-color: #a7f3d0; background: #ecfdf5; }
+    .rule-live-hint.blue { color: #0369a1; border-color: #7dd3fc; background: #f0f9ff; }
+    .rule-live-hint.amber { color: #b45309; border-color: #fcd34d; background: #fffbeb; }
+
+    /* Summary Matrix Table */
+    .summary-table-wrap {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 16px;
+    }
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    .summary-table th {
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .summary-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #1e293b;
+    }
+    .summary-table tr:last-child td {
+      border-bottom: none;
+    }
+    .summary-table tr:hover td {
+      background: #f8fafc;
+    }
+
+    /* Action Buttons in Header */
+    .btn-save {
+      background: #0f7139;
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s, transform 0.15s;
+      box-shadow: 0 2px 6px rgba(15, 113, 57, 0.25);
+    }
+    .btn-save:hover {
+      background: #0a5228;
+      transform: translateY(-1px);
+    }
+    .btn-reset {
+      background: #ffffff;
+      color: #475569;
+      border: 1.5px solid #cbd5e1;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-reset:hover {
+      background: #f1f5f9;
+      color: #1e293b;
+      border-color: #94a3b8;
+    }
+
+    /* Live Preview Simulator Box */
+    .simulator-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .sim-result-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .sim-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 13.5px;
+      color: #475569;
+    }
+    .sim-row.total-row {
+      border-top: 2px solid #e2e8f0;
+      margin-top: 8px;
+      padding-top: 12px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .sim-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .sim-badge.free {
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .sim-badge.tier {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .sim-badge.charged {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    /* Toast Notification */
+    .toast-popup {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 14px 22px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 9999;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+    }
+    .toast-popup.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .toast-icon {
+      color: #22c55e;
+      font-size: 18px;
+    }
+  </style>
+    <script src="../assets/js/security-transport.js"></script>
+    <script src="../assets/js/app-dialog.js"></script>
+    <script src="../assets/js/auth-session.js"></script>
+  <link rel="stylesheet" href="../assets/css/admin-responsive.css">
+  <link rel="stylesheet" href="../assets/css/admin-mobile.css">
+  <script src="../assets/js/admin-layout.js" defer></script>
+  <script src="../assets/js/admin-mobile.js" defer></script>
+</head>
+<body>
+
+  <!-- 1. GLOBAL TOP HEADER -->
+  <header class="global-topbar">
+    <div class="topbar-left">
+      <div class="shopify-logo">
+        <svg viewBox="0 0 109.5 124.5">
+          <path d="M74.7 14.1c-.2 0-.4.1-.5.1-.2-.8-.6-1.5-1.1-2.2-2.1-2.9-5.7-4.4-10.7-4.4-1.2 0-2.5.1-3.7.4-4.8 1.1-9.4 3.9-13.6 8.3-3 3.1-6.1 7.6-7.8 11.2-.8 1.7-1.5 3.3-2.1 4.7l-15.6 4.8c-4.8 1.5-5 1.9-5.6 6.9L.1 113.1c-.5 4.3 2.5 8 6.8 8.4.4 0 .9 0 1.3-.1l74-15.3c4.5-.9 7.7-4.9 7.4-9.5l-14.9-82.5z"/>
+        </svg>
+        <span>admin</span>
+      </div>
+    </div>
+
+    <!-- Center Search -->
+    <div class="topbar-center">
+      <div class="search-box-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" class="global-search-input" placeholder="Search products, orders, settings...">
+        <span class="kbd-shortcut">CTRL K</span>
+      </div>
+    </div>
+
+    <!-- Right Header Actions -->
+    <div class="topbar-right">
+      <a href="../index.html" target="_blank" class="btn-view-as" style="text-decoration:none; color:inherit;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span>View Store</span>
+      </a>
+      <div class="store-profile-dropdown">
+        <div class="store-avatar">AF</div>
+        <span class="store-name-text">Arshith Fresh</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. APP LAYOUT -->
+  <div class="app-container">
+
+    <!-- Left Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item">
+          <div class="menu-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+            <span>Dashboard</span>
+          </div>
+        </a>
+
+        <a href="orders.html" class="menu-item">
+          <div class="menu-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span>Orders</span>
+          </div>
+        </a>
+
+        <a href="products.html" class="menu-item">
+          <div class="menu-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16.5 9.4 7.55 4.24a1.78 1.78 0 0 0-2.5 1.55v12.42a1.78 1.78 0 0 0 2.5 1.55L16.5 14.6a1.78 1.78 0 0 0 0-3.2z"></path></svg>
+            <span>Products</span>
+          </div>
+        </a>
+
+        <div class="submenu-list">
+          <a href="collections.html" class="submenu-item">Collections / Categories</a>
+          <a href="inventory.html" class="submenu-item">Inventory</a>
+        </div>
+
+        <a href="customers.html" class="menu-item">
+          <div class="menu-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+            <span>Customers</span>
+          </div>
+        </a>
+
+        <a href="discounts.html" class="menu-item">
+          <div class="menu-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+            <span>Discounts</span>
+          </div>
+        </a>
+
+        <!-- Delivery Charges (ACTIVE) -->
+        <a href="delivery-settings.html" class="menu-item active">
+          <div class="menu-item-left">
+            <i class="fa-solid fa-truck-fast" style="font-size:15px; color:#0f7139;"></i>
+            <span style="font-weight: 700;">Delivery Charges</span>
+          </div>
+          <span class="badge-count" style="background:#dcfce7; color:#15803d;">Active</span>
+        </a>
+
+        <a href="banners.html" class="menu-item">
+          <div class="menu-item-left">
+            <i class="fa-solid fa-image" style="font-size:16px;"></i>
+            <span>Home Page Banners</span>
+          </div>
+        </a>
+
+        <a href="reviews.html" class="menu-item">
+          <div class="menu-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <span>Reviews</span>
+          </div>
+        </a>
+
+        <a href="support-chat.html" class="menu-item">
+          <div class="menu-item-left">
+            <i class="fa-solid fa-robot" style="font-size:16px; color:#16a34a;"></i>
+            <span>AI Support & Chatbot</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="delivery-settings.html" class="menu-item active">
+          <div class="menu-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <span>Settings</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- 3. MAIN DELIVERY SETTINGS VIEWPORT -->
+    <main class="main-viewport delivery-settings">
+      
+      <!-- Top Action Bar -->
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <h1 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 4px 0;">Delivery Charges &amp; Bangalore Shipping Configuration</h1>
+          <p style="font-size: 13.5px; color: #64748b; margin: 0;">Configure Bangalore-only delivery rates and free delivery thresholds. Changes apply to checkout as soon as you save.</p>
+        </div>
+
+        <div class="page-action-buttons">
+          <button type="button" class="btn-reset" onclick="resetToDefaults()">
+            <i class="fa-solid fa-rotate-left"></i> Reset Defaults
+          </button>
+          <button type="button" class="btn-save" id="btnSaveSettings" onclick="saveDeliverySettings()">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Save &amp; Apply Live
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick 1-Click Preset Bar -->
+      <div class="preset-banner">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <span style="font-size: 13px; font-weight: 700; color: #334155;">
+            <i class="fa-solid fa-wand-magic-sparkles" style="color: #0f7139;"></i> Quick Presets:
+          </span>
+          <span style="font-size: 12px; color: #64748b;">Click any preset to auto-populate the rules below</span>
+        </div>
+        <div class="preset-chips">
+          <button type="button" class="preset-btn highlight-user" onclick="applyPreset('regionalRule')">
+            ⭐ <strong>Active Store Policy:</strong> Bangalore Only | Free ₹2,000+ | Under ₹2,000: ₹50
+          </button>
+          <button type="button" class="preset-btn highlight-green" onclick="applyPreset('allFree')">
+            <strong>100% Free Shipping:</strong> ₹0 Delivery in Bangalore on ALL Orders
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-title">Free Delivery Above</div>
+            <div class="kpi-value" id="kpiFreeThreshold" style="color: #15803d;">₹2,000</div>
+          </div>
+          <div class="kpi-icon-box kpi-icon-green"><i class="fa-solid fa-gift"></i></div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-title">Bangalore Local</div>
+            <div class="kpi-value" id="kpiBangaloreFee" style="color: #0f7139;">₹50</div>
+          </div>
+          <div class="kpi-icon-box kpi-icon-green"><i class="fa-solid fa-motorcycle"></i></div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-title">Delivery Coverage</div>
+            <div class="kpi-value" style="color: #0f7139; font-size: 17px;">Bangalore Only</div>
+          </div>
+          <div class="kpi-icon-box kpi-icon-green"><i class="fa-solid fa-location-dot"></i></div>
+        </div>
+      </div>
+
+      <!-- Main Layout Grid -->
+      <div class="settings-grid">
+        
+        <!-- Left Column: Delivery Rules Form -->
+        <div>
+
+          <!-- Master 100% Free Shipping Switch -->
+          <div class="card" style="padding: 16px 20px;">
+            <div class="toggle-row" id="freeAllToggleRow">
+              <div class="toggle-label-wrap">
+                <span class="toggle-label">Make 100% Delivery FREE for ALL Orders</span>
+                <span class="toggle-subtext">Turn this ON to give ₹0 free delivery on every order regardless of location or cart amount (useful for festive promotions).</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="inputIsFreeShippingForAll" onchange="handleFreeAllToggle()">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Regional Delivery Rules Container -->
+          <div class="card" id="rulesCard">
+            <h3 class="card-title">
+              <i class="fa-solid fa-sliders" style="color:#0f7139;"></i>
+              Location &amp; Order Value Delivery Rules
+            </h3>
+            <p class="card-desc">Edit thresholds and delivery charges for each region. These values determine the exact shipping fee calculated at checkout.</p>
+
+            <!-- RULE 1: UNIVERSAL FREE DELIVERY -->
+            <div class="rule-card rule-green">
+              <div class="rule-header">
+                <span class="rule-title">
+                  <i class="fa-solid fa-circle-check" style="color:#16a34a;"></i> Rule 1: Free Delivery Threshold (Bangalore)
+                </span>
+                <span class="rule-badge green">FREE (₹0)</span>
+              </div>
+              <div class="rule-desc">When a customer's product subtotal reaches this amount, they get <strong>100% FREE Delivery</strong> in Bangalore.</div>
+
+              <div class="rule-inputs-row">
+                <div class="rule-input-group">
+                  <label class="rule-input-label" for="inputFreeShippingThreshold">Free Delivery on purchase of (and above):</label>
+                  <div class="input-with-symbol">
+                    <span class="input-symbol">₹</span>
+                    <input type="number" id="inputFreeShippingThreshold" class="form-control has-symbol" min="0" step="1" value="2000" oninput="runLiveSimulator()">
+                  </div>
+                </div>
+              </div>
+
+              <div class="rule-live-hint green" id="rule1Hint">
+                <i class="fa-solid fa-tag"></i>
+                <span>Orders of <strong>₹2,000 or more</strong> get free delivery.</span>
+              </div>
+            </div>
+
+            <!-- RULE 2: BANGALORE LOCATION -->
+            <div class="rule-card rule-emerald">
+              <div class="rule-header">
+                <span class="rule-title">
+                  <i class="fa-solid fa-motorcycle" style="color:#0f7139;"></i> Rule 2: Bangalore Location (Only Serviceable City)
+                </span>
+                <span class="rule-badge emerald">₹50 Delivery</span>
+              </div>
+              <div class="rule-desc">Orders are accepted exclusively in Bangalore / Bengaluru (PIN codes starting with 560).</div>
+
+              <div class="rule-inputs-row">
+                <div class="rule-input-group">
+                  <label class="rule-input-label" for="inputBangaloreCharge">Bangalore Delivery Charge (orders under ₹2,000):</label>
+                  <div class="input-with-symbol">
+                    <span class="input-symbol">₹</span>
+                    <input type="number" id="inputBangaloreCharge" class="form-control has-symbol" min="0" step="1" value="50" oninput="runLiveSimulator()">
+                  </div>
+                </div>
+                <div class="rule-input-group">
+                  <label class="rule-input-label" for="inputBangalorePincodes">Bangalore PIN code prefixes:</label>
+                  <input type="text" id="inputBangalorePincodes" class="form-control" value="560" oninput="runLiveSimulator()">
+                </div>
+              </div>
+
+              <div class="rule-live-hint emerald" id="rule2Hint">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Orders under ₹2,000 pay <strong>₹50</strong> for delivery.</span>
+              </div>
+            </div>
+
+            <!-- LIVE SUMMARY MATRIX TABLE -->
+            <div style="margin-top: 24px;">
+              <h4 style="font-size: 14px; font-weight: 700; color: #0f172a; margin: 0 0 8px 0;">
+                <i class="fa-solid fa-table" style="color: #64748b;"></i> Active Delivery Charges Matrix:
+              </h4>
+              <div class="summary-table-wrap">
+                <table class="summary-table">
+                  <thead>
+                    <tr>
+                      <th>Location / Region</th>
+                      <th>Orders &lt; ₹1,000</th>
+                      <th>Orders ₹1,000 – ₹1,999</th>
+                      <th>Orders ₹2,000 &amp; Above</th>
+                    </tr>
+                  </thead>
+                  <tbody id="summaryTableBody">
+                    <!-- Populated dynamically via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Storefront Announcement Messages -->
+          <div class="card">
+            <h3 class="card-title">
+              <i class="fa-solid fa-bullhorn" style="color:#d97706;"></i>
+              Storefront Delivery Banners &amp; Timelines
+            </h3>
+            <p class="card-desc">Messages displayed to customers across the store, checkout pages, and tracking screens.</p>
+
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="rule-input-group">
+                <label class="rule-input-label" for="inputBannerMessage">Storefront Top Promotion Announcement:</label>
+                <input type="text" id="inputBannerMessage" class="form-control" value="FREE Delivery on all orders above ₹2,000 | Bangalore ₹50">
+                <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Displayed in the top promotion bar across all store pages.</div>
+              </div>
+
+              <div class="rule-input-group">
+                <label class="rule-input-label" for="inputEstimatedDeliveryDays">Estimated Delivery Timeline:</label>
+                <input type="text" id="inputEstimatedDeliveryDays" class="form-control" value="2 to 4 business days">
+                <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Shown on checkout summary and order status screens.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Live Customer Bill Simulator -->
+        <div>
+          <div class="card" style="position: sticky; top: 80px;">
+            <h3 class="card-title">
+              <i class="fa-solid fa-calculator" style="color:#7e22ce;"></i>
+              Live Bill Calculator &amp; Simulator
+            </h3>
+            <p class="card-desc">Test any cart amount and location to see the exact delivery charge calculated for the customer at checkout.</p>
+
+            <div class="simulator-box">
+              
+              <!-- 1. Location Select -->
+              <div class="rule-input-group" style="margin-bottom: 14px;">
+                <label class="rule-input-label" for="simLocationSelect">Customer Location:</label>
+                <select id="simLocationSelect" class="form-control" onchange="runLiveSimulator()">
+                  <option value="bangalore" selected>Bangalore Local (Pincode: 560xxx)</option>
+                </select>
+              </div>
+
+              <!-- 2. Subtotal Input -->
+              <div class="rule-input-group" style="margin-bottom: 12px;">
+                <label class="rule-input-label" for="simSubtotalInput">Enter Test Cart Amount:</label>
+                <div class="input-with-symbol">
+                  <span class="input-symbol">₹</span>
+                  <input type="number" id="simSubtotalInput" class="form-control has-symbol" min="0" value="800" oninput="runLiveSimulator()">
+                </div>
+              </div>
+
+              <!-- Quick subtotal test buttons -->
+              <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px;">
+                <button type="button" class="preset-btn" style="padding: 4px 9px; font-size: 11.5px;" onclick="setSimSubtotal(500)">₹500</button>
+                <button type="button" class="preset-btn" style="padding: 4px 9px; font-size: 11.5px;" onclick="setSimSubtotal(800)">₹800</button>
+                <button type="button" class="preset-btn" style="padding: 4px 9px; font-size: 11.5px;" onclick="setSimSubtotal(1000)">₹1,000</button>
+                <button type="button" class="preset-btn" style="padding: 4px 9px; font-size: 11.5px;" onclick="setSimSubtotal(1500)">₹1,500</button>
+                <button type="button" class="preset-btn" style="padding: 4px 9px; font-size: 11.5px;" onclick="setSimSubtotal(2000)">₹2,000</button>
+                <button type="button" class="preset-btn" style="padding: 4px 9px; font-size: 11.5px;" onclick="setSimSubtotal(2500)">₹2,500</button>
+              </div>
+
+              <!-- Simulated Bill Breakdown -->
+              <div class="sim-result-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                  <span style="font-weight: 700; font-size: 14px; color: #1e293b;">Checkout Preview</span>
+                  <span id="simStatusBadge" class="sim-badge tier">₹50 Fee</span>
+                </div>
+
+                <div class="sim-row">
+                  <span>Detected Region</span>
+                  <strong id="simRegionText" style="color: #0f7139;">Bangalore</strong>
+                </div>
+
+                <div class="sim-row">
+                  <span>Product Subtotal</span>
+                  <strong id="simSubtotalText">₹800</strong>
+                </div>
+
+                <div class="sim-row">
+                  <span>Delivery Charge</span>
+                  <strong id="simDeliveryFeeText" style="color: #0284c7;">+ ₹50</strong>
+                </div>
+
+                <div class="sim-row total-row">
+                  <span>Customer Pays</span>
+                  <span id="simGrandTotalText" style="color: #0f7139; font-size: 18px; font-weight: 800;">₹850</span>
+                </div>
+
+                <div id="simSavingsTip" style="font-size: 12px; color: #475569; margin-top: 12px; background: #f1f5f9; padding: 10px 12px; border-radius: 6px; border-left: 3px solid #0284c7;">
+                  Add ₹1,200 more to unlock FREE Delivery!
+                </div>
+              </div>
+
+              <div style="margin-top: 18px; padding-top: 14px; border-top: 1px dashed #cbd5e1; font-size: 12px; color: #64748b;">
+                <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 5px;">
+                  <span style="color: #16a34a;">●</span>
+                  <span>Connected to your live store</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <span style="color: #16a34a;">●</span>
+                  <span>Instant reflection in <code>pages/checkout.html</code></span>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 16px;">
+              <button type="button" class="btn-save" style="width: 100%; justify-content: center; padding: 12px;" onclick="saveDeliverySettings()">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Save &amp; Apply Rules Live
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastPopup" class="toast-popup">
+    <i class="fa-solid fa-circle-check toast-icon"></i>
+    <span id="toastMessage">Settings saved successfully!</span>
+  </div>
+
+  <script>
+    const API_BASE = window.storeApiOrigin;
+
+    let currentSettings = {
+      isFreeShippingForAll: false,
+      freeShippingThreshold: 2000,
+      bangaloreCharge: 50,
+      southIndiaStates: ['Karnataka'],
+      bangalorePincodes: ['560'],
+      estimatedDeliveryDays: '1 to 2 business days',
+      bannerMessage: 'FREE Delivery in Bangalore on all orders above ₹2,000 | Bangalore ₹50'
+    };
+
+    // Load live settings from MongoDB
+    async function loadDeliverySettings() {
+      const main = document.querySelector('main');
+      let status = document.getElementById('deliveryLoadStatus');
+      if (!status) {
+        status = document.createElement('div');
+        status.id = 'deliveryLoadStatus';
+        main.prepend(status);
+      }
+      const stop = AdminMobile.startLoading(status,'Loading delivery rules', !main.classList.contains('am-loaded'));
+      try {
+        const res = await fetch(`${API_BASE}/api/settings/delivery`);
+        const data = await res.json();
+        if (!res.ok || !data?.success || !data.settings) throw Error('Delivery rules unavailable');
+        currentSettings = { ...currentSettings, ...data.settings };
+        populateForm(currentSettings);
+        updateKPICards(currentSettings);
+        runLiveSimulator();
+        main.classList.add('am-loaded');
+        status.replaceChildren();
+      } catch {
+        AdminMobile.showError(status,'Could not load delivery rules.',loadDeliverySettings);
+      } finally { stop(); }
+    }
+
+    function populateForm(s) {
+      document.getElementById('inputIsFreeShippingForAll').checked = Boolean(s.isFreeShippingForAll);
+      document.getElementById('inputFreeShippingThreshold').value = s.freeShippingThreshold !== undefined ? s.freeShippingThreshold : 2000;
+      
+      // Bangalore
+      document.getElementById('inputBangaloreCharge').value = s.bangaloreCharge !== undefined ? s.bangaloreCharge : 50;
+      document.getElementById('inputBangalorePincodes').value = Array.isArray(s.bangalorePincodes) ? s.bangalorePincodes.join(', ') : (s.bangalorePincodes || '560');
+
+      // Announcement & timeline
+      document.getElementById('inputEstimatedDeliveryDays').value = s.estimatedDeliveryDays || '1 to 2 business days';
+      document.getElementById('inputBannerMessage').value = s.bannerMessage || 'FREE Delivery in Bangalore on all orders above ₹2,000 | Bangalore ₹50';
+
+      handleFreeAllToggle();
+    }
+
+    function updateKPICards(s) {
+      if (s.isFreeShippingForAll) {
+        document.getElementById('kpiFreeThreshold').textContent = 'All Orders';
+        document.getElementById('kpiBangaloreFee').textContent = '₹0';
+      } else {
+        document.getElementById('kpiFreeThreshold').textContent = `₹${(s.freeShippingThreshold || 2000).toLocaleString('en-IN')}`;
+        document.getElementById('kpiBangaloreFee').textContent = `₹${s.bangaloreCharge !== undefined ? s.bangaloreCharge : 50}`;
+      }
+    }
+
+    function handleFreeAllToggle() {
+      const isFree = document.getElementById('inputIsFreeShippingForAll').checked;
+      const toggleRow = document.getElementById('freeAllToggleRow');
+      const rulesCard = document.getElementById('rulesCard');
+
+      if (isFree) {
+        toggleRow.classList.add('active');
+        if (rulesCard) {
+          rulesCard.style.opacity = '0.45';
+          rulesCard.style.pointerEvents = 'none';
+        }
+      } else {
+        toggleRow.classList.remove('active');
+        if (rulesCard) {
+          rulesCard.style.opacity = '1';
+          rulesCard.style.pointerEvents = 'auto';
+        }
+      }
+      runLiveSimulator();
+    }
+
+    function applyPreset(type) {
+      if (type === 'regionalRule') {
+        document.getElementById('inputIsFreeShippingForAll').checked = false;
+        document.getElementById('inputFreeShippingThreshold').value = 2000;
+        document.getElementById('inputBangaloreCharge').value = 50;
+        document.getElementById('inputBangalorePincodes').value = '560';
+        document.getElementById('inputBannerMessage').value = 'FREE Delivery in Bangalore on all orders above ₹2,000 | Bangalore ₹50';
+        showToast('⭐ Preset Applied: Bangalore Only | Free ₹2,000+ | Under ₹2,000: ₹50');
+      } else if (type === 'allFree') {
+        document.getElementById('inputIsFreeShippingForAll').checked = true;
+        document.getElementById('inputBannerMessage').value = '🎉 Festive Offer: 100% FREE Delivery in Bangalore on ALL Orders!';
+        showToast('🎉 Preset Applied: 100% Free Delivery in Bangalore!');
+      }
+
+      handleFreeAllToggle();
+      runLiveSimulator();
+    }
+
+    function setSimSubtotal(val) {
+      document.getElementById('simSubtotalInput').value = val;
+      runLiveSimulator();
+    }
+
+    function runLiveSimulator() {
+      const subtotal = Math.max(0, parseFloat(document.getElementById('simSubtotalInput').value) || 0);
+      const isFreeAll = document.getElementById('inputIsFreeShippingForAll').checked;
+
+      const freeThreshold = Math.max(0, parseFloat(document.getElementById('inputFreeShippingThreshold').value) || 2000);
+      const bangaloreCharge = Math.max(0, parseFloat(document.getElementById('inputBangaloreCharge').value) || 50);
+
+      // Update live hints in cards
+      const r1Hint = document.getElementById('rule1Hint');
+      if (r1Hint) {
+        r1Hint.innerHTML = `<i class="fa-solid fa-tag"></i> <span>Orders of <strong>₹${freeThreshold.toLocaleString('en-IN')} or more</strong> get free delivery.</span>`;
+      }
+      const r2Hint = document.getElementById('rule2Hint');
+      if (r2Hint) {
+        r2Hint.innerHTML = `<i class="fa-solid fa-location-dot"></i> <span>Orders under ₹${freeThreshold.toLocaleString('en-IN')} pay <strong>₹${bangaloreCharge}</strong> for delivery.</span>`;
+      }
+
+      // Update Summary Matrix Table
+      updateSummaryTable(freeThreshold, bangaloreCharge, isFreeAll);
+
+      // Calculate for Simulator (Bangalore Only)
+      let deliveryCharge = 0;
+      const regionName = "Bangalore";
+      let badgeText = "FREE Delivery";
+      let badgeClass = "sim-badge free";
+      let tipHtml = "🎉 This order qualifies for 100% FREE Delivery!";
+
+      if (subtotal <= 0) {
+        deliveryCharge = 0;
+        badgeText = "Cart Empty";
+        badgeClass = "sim-badge";
+        tipHtml = "Enter an amount above to see delivery charges.";
+      } else if (isFreeAll) {
+        deliveryCharge = 0;
+        badgeText = "100% FREE (All Orders)";
+        badgeClass = "sim-badge free";
+        tipHtml = "🎉 Storewide Promotion Active: FREE Delivery in Bangalore on all orders!";
+      } else if (subtotal >= freeThreshold) {
+        deliveryCharge = 0;
+        badgeText = "FREE Delivery (₹0)";
+        badgeClass = "sim-badge free";
+        tipHtml = `🎉 Free delivery unlocked! (Cart reached ₹${freeThreshold.toLocaleString('en-IN')})`;
+      } else {
+        const remainingForFree = Math.max(0, freeThreshold - subtotal);
+        deliveryCharge = bangaloreCharge;
+        badgeText = `Bangalore: ₹${bangaloreCharge}`;
+        badgeClass = "sim-badge tier";
+        tipHtml = `🛵 Bangalore local delivery fee ₹${bangaloreCharge} applied. Add <strong>₹${remainingForFree.toLocaleString('en-IN')}</strong> more to unlock <strong>FREE Delivery</strong>!`;
+      }
+
+      const grandTotal = subtotal + deliveryCharge;
+
+      document.getElementById('simRegionText').textContent = regionName;
+      document.getElementById('simSubtotalText').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+      document.getElementById('simDeliveryFeeText').textContent = deliveryCharge === 0 ? 'FREE' : `+ ₹${deliveryCharge}`;
+      document.getElementById('simGrandTotalText').textContent = `₹${grandTotal.toLocaleString('en-IN')}`;
+      
+      const badgeEl = document.getElementById('simStatusBadge');
+      badgeEl.className = badgeClass;
+      badgeEl.textContent = badgeText;
+
+      document.getElementById('simSavingsTip').innerHTML = tipHtml;
+    }
+
+    function updateSummaryTable(freeThreshold, bangaloreCharge, isFreeAll) {
+      const tbody = document.getElementById('summaryTableBody');
+      if (!tbody) return;
+
+      if (isFreeAll) {
+        tbody.innerHTML = `
+          <tr style="background: #f0fdf4;">
+            <td><strong>Bangalore (All PINs 560xxx)</strong></td>
+            <td colspan="3" style="text-align: center;"><span class="sim-badge free">100% FREE DELIVERY IN BANGALORE</span></td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = `
+        <tr style="background: #f7fdf9;">
+          <td><strong style="color: #0f7139;"><i class="fa-solid fa-motorcycle"></i> Bangalore Local (Only Serviceable Location)</strong></td>
+          <td><span class="sim-badge tier">₹${bangaloreCharge}</span></td>
+          <td><span class="sim-badge tier">₹${bangaloreCharge}</span></td>
+          <td><span class="sim-badge free">FREE (₹0)</span></td>
+        </tr>
+      `;
+    }
+
+    async function saveDeliverySettings() {
+      const btn = document.getElementById('btnSaveSettings');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving...`;
+      btn.disabled = true;
+
+      const bangalorePincodesRaw = document.getElementById('inputBangalorePincodes').value;
+      const blrCharge = Number(document.getElementById('inputBangaloreCharge').value);
+
+      const payload = {
+        isFreeShippingForAll: document.getElementById('inputIsFreeShippingForAll').checked,
+        freeShippingThreshold: Number(document.getElementById('inputFreeShippingThreshold').value),
+        bangaloreCharge: blrCharge,
+        bangalorePincodes: bangalorePincodesRaw.split(',').map(s => s.trim()).filter(Boolean),
+        southIndiaTier1Charge: blrCharge,
+        southIndiaTier2Threshold: 1000,
+        southIndiaTier2Charge: blrCharge,
+        southIndiaStates: ['Karnataka'],
+        restOfIndiaCharge: blrCharge,
+        estimatedDeliveryDays: document.getElementById('inputEstimatedDeliveryDays').value.trim(),
+        bannerMessage: document.getElementById('inputBannerMessage').value.trim()
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/api/settings/delivery`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (data.success && data.settings) {
+          currentSettings = data.settings;
+          updateKPICards(currentSettings);
+          // Sync with localStorage so storefront checkout picks it up immediately
+          try {
+            localStorage.setItem('arshith_delivery_settings', JSON.stringify(currentSettings));
+          } catch(e) {}
+          showToast('✅ Saved! Regional delivery rules are now LIVE across checkout.');
+        } else {
+          showToast(`❌ Error: ${data.message || 'Failed to save'}`);
+        }
+      } catch (err) {
+        showToast('❌ Network error while saving delivery settings');
+        console.error(err);
+      } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }
+    }
+
+    async function resetToDefaults() {
+      if (!(await appConfirm('Are you sure you want to reset delivery settings to default values?'))) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/settings/delivery/reset`, { method: 'POST' });
+        const data = await res.json();
+        if (data.success && data.settings) {
+          currentSettings = data.settings;
+          populateForm(currentSettings);
+          updateKPICards(currentSettings);
+          runLiveSimulator();
+          try {
+            localStorage.setItem('arshith_delivery_settings', JSON.stringify(currentSettings));
+          } catch(e) {}
+          showToast('↺ Delivery settings have been reset to defaults.');
+        }
+      } catch (err) {
+        showToast('❌ Failed to reset settings');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastPopup');
+      const text = document.getElementById('toastMessage');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDeliverySettings();
+    });
+  </script>
+</body>
+</html>

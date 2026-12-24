@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Blog articles - Arshith Fresh Admin</title>
+  
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="../assets/js/security-transport.js"></script>
+    <script src="../assets/js/app-dialog.js"></script>
+    <script src="../assets/js/auth-session.js"></script>
+  <link rel="stylesheet" href="../assets/css/admin-responsive.css">
+  <link rel="stylesheet" href="../assets/css/admin-mobile.css">
+  <link rel="stylesheet" href="../assets/css/admin-enquiries.css">
+  <script src="../assets/js/admin-layout.js" defer></script>
+  <script src="../assets/js/admin-mobile.js" defer></script>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="global-topbar">
+    <div class="topbar-left">
+      <div class="shopify-logo">
+        <svg viewBox="0 0 109.5 124.5"><path d="M74.7 14.1c-.2 0-.4.1-.5.1-.2-.8-.6-1.5-1.1-2.2-2.1-2.9-5.7-4.4-10.7-4.4-1.2 0-2.5.1-3.7.4-4.8 1.1-9.4 3.9-13.6 8.3-3 3.1-6.1 7.6-7.8 11.2-.8 1.7-1.5 3.3-2.1 4.7l-15.6 4.8c-4.8 1.5-5 1.9-5.6 6.9L.1 113.1c-.5 4.3 2.5 8 6.8 8.4.4 0 .9 0 1.3-.1l74-15.3c4.5-.9 7.7-4.9 7.4-9.5l-14.9-82.5z"/></svg>
+        <span>admin</span>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+    </div>
+
+    <div class="topbar-right">
+      <a href="../index.html" target="_blank" class="btn-view-as" style="text-decoration:none; color:inherit;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span>View Store</span>
+      </a>
+      <div class="store-profile-dropdown">
+        <div class="store-avatar">AF</div>
+        <span class="store-name-text">Arshith Fresh</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- App Layout -->
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-house"></i><span>Dashboard</span></div></a>
+        <a href="orders.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-bag-shopping"></i><span>Orders</span></div></a>
+        <a href="products.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-tag"></i><span>Products</span></div></a>
+        <div class="submenu-list">
+          <a href="collections.html" class="submenu-item">Collections / Categories</a>
+          <a href="inventory.html" class="submenu-item">Inventory</a>
+        </div>
+        <a href="customers.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-users"></i><span>Customers</span></div></a>
+        <a href="discounts.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-percent"></i><span>Discounts</span></div></a>
+        
+        <!-- Delivery Charges -->
+        <a href="delivery-settings.html" class="menu-item">
+          <div class="menu-item-left">
+            <i class="fa-solid fa-truck-fast" style="font-size:15px; color:#0f7139;"></i>
+            <span>Delivery Charges</span>
+          </div>
+        </a>
+
+        <a href="banners.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-image"></i><span>Home Page Banners</span></div></a>
+        <a href="reviews.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-star"></i><span>Reviews</span></div></a>
+      </div>
+    </aside>
+
+    <main class="main-viewport">
+      <div class="page-top-header">
+        <div class="page-title-row"><h1>Blog articles</h1></div>
+        <div class="page-action-buttons">
+          <button type="button" class="btn-pill" id="newPostBtn"><i class="fa-solid fa-plus"></i> New article</button>
+        </div>
+      </div>
+
+      <p class="eq-count" id="postCount" role="status">Loading…</p>
+      <div class="eq-list" id="postList"></div>
+    </main>
+  </div>
+
+  <script>
+    const API_BASE = window.storeApiOrigin + '/api';
+    const list = document.getElementById('postList'), count = document.getElementById('postCount');
+    const make = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text != null) node.textContent = text; return node; };
+    async function load() {
+      try {
+        const posts = await AdminMobile.getList('blog/manage/all');
+        count.textContent = posts.length + (posts.length === 1 ? ' article' : ' articles') + ', ' + posts.filter(post => post.published).length + ' shown to customers';
+        list.replaceChildren(...posts.map(post => {
+          const card = make('button', 'eq-item'); card.type = 'button';
+          const top = make('span'); top.append(make('strong', '', post.title), make('i', 'eq-tag' + (post.published ? ' is-in-progress' : ' is-closed'), post.published ? 'Published' : 'Hidden'));
+          card.append(top, make('p', '', post.excerpt), make('small', '', [post.category, post.publishedAt && AdminMobile.formatDate(post.publishedAt)].filter(Boolean).join(' • ')));
+          card.addEventListener('click', () => edit(post));
+          return card;
+        }));
+        if (!posts.length) list.append(make('p', 'eq-empty', 'No articles yet.'));
+      } catch (_) { count.textContent = ''; AdminMobile.showError(list, 'Could not load the articles.', load); }
+    }
+    function edit(post) {
+      const form = make('div', 'eq-form'), fields = {};
+      for (const [name, text, tag, max, rows] of [['title', 'Title', 'input', 160], ['excerpt', 'Short description', 'textarea', 400, 3], ['category', 'Category (optional)', 'input', 40], ['author', 'Author (optional)', 'input', 80], ['image', 'Picture address (optional)', 'input', 600], ['body', 'Article text', 'textarea', 40000, 12]]) {
+        const label = make('label', '', text), input = make(tag); input.maxLength = max; if (rows) input.rows = rows; input.value = post?.[name] || '';
+        label.append(input); form.append(label); fields[name] = input;
+      }
+      fields.image.placeholder = 'https://';
+      form.append(make('p', '', 'Leave an empty line between paragraphs. Start a line with ## for a heading, - for a list, or > for a tip box. Put ** on both sides of a word to make it bold.'));
+      const check = make('label', 'eq-check'), box = make('input'); box.type = 'checkbox'; box.checked = !!post?.published;
+      check.append(box, 'Show this article to customers'); form.append(check);
+      AdminMobile.openSheet(post ? 'Edit article' : 'New article', form, { label: 'Save article', run: async () => {
+        const data = { published: box.checked }; for (const name in fields) data[name] = fields[name].value;
+        const response = await fetch(API_BASE + '/blog' + (post ? '/' + encodeURIComponent(post.slug) : ''), { method: post ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw Error(result.message || 'The article could not be saved. Please try again.');
+        return load;
+      } });
+    }
+    document.getElementById('newPostBtn').addEventListener('click', () => edit(null));
+    document.addEventListener('DOMContentLoaded', load);
+  </script>
+</body>
+</html>

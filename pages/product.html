@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="preconnect" href="https://cdn.shopify.com">
+    <script src="../assets/js/android-runtime.js"></script>
+    <script src="../assets/js/app-dialog.js"></script>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=auto">
+    <title>Product Details | Arshith Fresh</title>
+    <meta name="description" content="View product specifications, customer reviews, variant sizes, and order pure organic products directly from Arshith Fresh.">
+
+    <!-- Twitter Metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@ArshithFresh">
+    <meta name="twitter:creator" content="@ArshithFresh">
+
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../assets/css/style.css?v=5.0">
+
+    <style>
+        /* ==========================================================================
+           AMAZON-STYLE CUSTOMER RATINGS & REVIEWS SYSTEM STYLES
+           ========================================================================== */
+        .amazon-reviews-section {
+            background: var(--brand-cream) !important;
+            border: 1px solid var(--brand-teal) !important;
+            border-radius: 16px !important;
+            padding: 36px !important;
+            margin: 32px 0 40px 0 !important;
+            box-shadow: none !important;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            display: block !important;
+        }
+
+        .reviews-section-header {
+            margin-bottom: 28px !important;
+            border-bottom: 1px solid var(--brand-teal) !important;
+            padding-bottom: 16px !important;
+        }
+
+        .reviews-section-title {
+            font-family: 'Playfair Display', Georgia, serif !important;
+            font-size: 26px !important;
+            font-weight: 700 !important;
+            color: var(--brand-teal) !important;
+            margin: 0 0 6px 0 !important;
+        }
+
+        .reviews-section-subtitle {
+            font-size: 13.5px !important;
+            color: var(--brand-teal) !important;
+            margin: 0 !important;
+        }
+
+        .amazon-reviews-grid {
+            display: grid !important;
+            grid-template-columns: 360px 1fr !important;
+            gap: 36px !important;
+            align-items: start !important;
+        }
+
+        @media (max-width: 900px) {
+            .amazon-reviews-grid {
+                grid-template-columns: 1fr !important;
+                gap: 28px !important;
+            }
+            .amazon-reviews-section {
+                padding: 20px 16px !important;
+            }
+        }
+
+        /* Left Column: Rating Breakdown */
+        .reviews-summary-panel {
+            background: var(--brand-cream) !important;
+            border: 1px solid var(--brand-teal) !important;
+            border-radius: 14px !important;
+            padding: 24px !important;
+        }
+
+        .overall-score-box {
+            display: flex !important;
+            align-items: baseline !important;
+            gap: 10px !important;
+            margin-bottom: 8px !important;
+        }
+
+        .overall-score-num {
+            font-size: 40px !important;
+            font-weight: 800 !important;
+            color: var(--brand-teal) !important;
+            line-height: 1 !important;
+        }
+
+        .overall-score-max {
+            font-size: 16px !important;
+            color: var(--brand-teal) !important;
+            font-weight: 500 !important;
+        }
+
+        .overall-stars-row {
+            color: var(--brand-orange) !important;
+            font-size: 20px !important;
+            letter-spacing: 2px !important;
+            margin-bottom: 6px !important;
+        }
+
+        .total-ratings-label {
+            font-size: 13.5px !important;
+            color: var(--brand-teal) !important;
+            margin-bottom: 20px !important;
+            display: block !important;
+        }
+
+        /* Distribution Bars */
+        .distribution-list {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 10px !important;
+            margin-bottom: 24px !important;
+        }
+
+        .distribution-row {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            font-size: 13px !important;
+            cursor: pointer !important;
+            padding: 4px 8px !important;
+            border-radius: 6px !important;
+            transition: background 0.15s ease !important;
+        }
+
+        .distribution-row:hover, .distribution-row.active-filter-row {
+            background: var(--brand-cream) !important;
+        }
+
+        .dist-star-label {
+            width: 52px !important;
+            color: var(--brand-teal) !important;
+            font-weight: 600 !important;
+            white-space: nowrap !important;
+        }
+
+        .dist-bar-track {
+            flex: 1 !important;
+            height: 14px !important;
+            background: var(--brand-cream) !important;
+            border-radius: 8px !important;
+            overflow: hidden !important;
+            position: relative !important;
+        }
+
+        .dist-bar-fill {
+            height: 100% !important;
+            background: var(--brand-orange) !important;
+            border-radius: 8px !important;
+            transition: width 0.4s ease !important;
+        }
+
+        .dist-pct-label {
+            width: 42px !important;
+            text-align: right !important;
+            font-weight: 700 !important;
+            color: var(--brand-teal) !important;
+            font-size: 12.5px !important;
+        }
+
+        /* Write Review CTA Box */
+        .write-review-prompt-box {
+            border-top: 1px solid var(--brand-teal) !important;
+            padding-top: 20px !important;
+            text-align: left !important;
+        }
+
+        .write-review-prompt-box h4 {
+            margin: 0 0 4px 0 !important;
+            font-size: 15px !important;
+            color: var(--brand-teal) !important;
+            font-weight: 700 !important;
+        }
+
+        .write-review-prompt-box p {
+            margin: 0 0 14px 0 !important;
+            font-size: 13px !important;
+            color: var(--brand-teal) !important;
+        }
+
+        .write-review-main-btn {
+            width: 100% !important;
+            background: var(--brand-cream) !important;
+            color: var(--brand-teal) !important;
+            border: 1.5px solid var(--brand-teal) !important;
+            padding: 11px 20px !important;
+            border-radius: 8px !important;
+            font-size: 14px !important;
+            font-weight: 700 !important;
+            cursor: pointer !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 8px !important;
+            transition: all 0.2s ease !important;
+        }
+
+        .write-review-main-btn:hover {
+            background: var(--brand-teal) !important;
+            color: var(--brand-cream) !important;
+            box-shadow: none !important;
+        }
+
+        /* Right Column: Write Form & Reviews Feed */
+        .reviews-feed-panel {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 20px !important;
+        }
+
+        /* Write / Edit Review Card Form */
+        .review-form-card {
+            background: var(--brand-cream) !important;
+            border: 1.5px solid var(--brand-teal) !important;
+            border-radius: 14px !important;
+            padding: 26px !important;
+            box-shadow: none !important;
+            animation: fadeInForm 0.25s ease-out !important;
+        }
+
+        @keyframes fadeInForm {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .review-form-title {
+            font-size: 17px !important;
+            font-weight: 800 !important;
+            color: var(--brand-teal) !important;
+            margin: 0 0 4px 0 !important;
+        }
+
+        .review-form-desc {
+            font-size: 13px !important;
+            color: var(--brand-teal) !important;
+            margin: 0 0 18px 0 !important;
+        }
+
+        /* Interactive Star Picker */
+        .interactive-star-rating-box {
+            background: var(--brand-cream) !important;
+            border: 1.5px solid var(--brand-teal) !important;
+            border-radius: 10px !important;
+            padding: 14px 18px !important;
+            margin-bottom: 16px !important;
+        }
+
+        .star-picker-row {
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            font-size: 30px !important;
+            cursor: pointer !important;
+            margin-bottom: 4px !important;
+        }
+
+        .star-pick-btn {
+            color: var(--brand-cream) !important;
+            transition: transform 0.15s ease, color 0.15s ease !important;
+            user-select: none !important;
+        }
+
+        .star-pick-btn:hover,
+        .star-pick-btn.active {
+            color: var(--brand-orange) !important;
+            transform: scale(1.15) !important;
+        }
+
+        .star-feedback-text {
+            font-size: 13.5px !important;
+            font-weight: 700 !important;
+            color: var(--brand-teal) !important;
+        }
+
+        /* Toolbar: Filters & Sort */
+        .reviews-filter-toolbar {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            flex-wrap: wrap !important;
+            gap: 12px !important;
+            background: var(--brand-cream) !important;
+            border: 1px solid var(--brand-teal) !important;
+            border-radius: 10px !important;
+            padding: 12px 18px !important;
+        }
+
+        .filter-pills-row {
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            flex-wrap: wrap !important;
+        }
+
+        .filter-pill {
+            background: var(--brand-cream) !important;
+            border: 1px solid var(--brand-teal) !important;
+            padding: 5px 12px !important;
+            border-radius: 20px !important;
+            font-size: 12.5px !important;
+            font-weight: 600 !important;
+            color: var(--brand-teal) !important;
+            cursor: pointer !important;
+            transition: all 0.15s ease !important;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--brand-teal) !important;
+            color: var(--brand-teal) !important;
+        }
+
+        .filter-pill.active {
+            background: var(--brand-teal) !important;
+            color: var(--brand-cream) !important;
+            border-color: var(--brand-teal) !important;
+        }
+
+        .sort-select-box {
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+        }
+
+        .sort-dropdown {
+            padding: 6px 12px !important;
+            border: 1px solid var(--brand-teal) !important;
+            border-radius: 6px !important;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            color: var(--brand-teal) !important;
+            background: var(--brand-cream) !important;
+            cursor: pointer !important;
+            outline: none !important;
+        }
+
+        /* Reviews List Items */
+        .reviews-list-container {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 18px !important;
+        }
+
+        .review-item-card {
+            background: var(--brand-cream) !important;
+            border: 1px solid var(--brand-teal) !important;
+            border-radius: 12px !important;
+            padding: 22px !important;
+            box-shadow: none !important;
+            transition: box-shadow 0.2s ease !important;
+        }
+
+        .review-item-card:hover {
+            box-shadow: none !important;
+        }
+
+        .review-author-row {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            margin-bottom: 8px !important;
+        }
+
+        .author-avatar-circle {
+            width: 34px !important;
+            height: 34px !important;
+            border-radius: 50% !important;
+            background: var(--brand-cream) !important;
+            color: var(--brand-teal) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-weight: 700 !important;
+            font-size: 13px !important;
+        }
+
+        .author-name-text {
+            font-weight: 700 !important;
+            font-size: 14px !important;
+            color: var(--brand-teal) !important;
+        }
+
+        .review-rating-headline-row {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            margin-bottom: 6px !important;
+            flex-wrap: wrap !important;
+        }
+
+        .review-card-stars {
+            color: var(--brand-orange) !important;
+            font-size: 14px !important;
+            letter-spacing: 1px !important;
+        }
+
+        .review-card-title {
+            font-weight: 700 !important;
+            font-size: 14.5px !important;
+            color: var(--brand-teal) !important;
+        }
+
+        .review-date-verified-row {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            font-size: 12px !important;
+            color: var(--brand-teal) !important;
+            margin-bottom: 12px !important;
+            flex-wrap: wrap !important;
+        }
+
+        .verified-purchase-badge {
+            color: var(--brand-orange) !important;
+            font-weight: 700 !important;
+            font-size: 12px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 4px !important;
+        }
+
+        .review-card-comment {
+            font-size: 14px !important;
+            line-height: 1.6 !important;
+            color: var(--brand-teal) !important;
+            margin: 0 0 12px 0 !important;
+        }
+
+        .review-images-gallery {
+            display: flex !important;
+            gap: 10px !important;
+            margin-bottom: 14px !important;
+            flex-wrap: wrap !important;
+        }
+
+        .review-img-thumb {
+            width: 64px !important;
+            height: 64px !important;
+            border-radius: 6px !important;
+            object-fit: cover !important;
+            border: 1px solid var(--brand-teal) !important;
+            cursor: pointer !important;
+            transition: transform 0.15s ease !important;
+        }
+
+        .review-img-thumb:hover {
+            transform: scale(1.08) !important;
+        }
+
+        .review-actions-footer {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            border-top: 1px dashed var(--brand-teal) !important;
+            padding-top: 12px !important;
+            margin-top: 6px !important;
+            flex-wrap: wrap !important;
+            gap: 10px !important;
+        }
+
+        .own-review-actions {
+            display: flex !important;
+            gap: 8px !important;
+        }
+
+        .edit-review-btn-sm {
+            background: var(--brand-cream) !important;
+            border: 1px solid var(--brand-teal) !important;
+            color: var(--brand-teal) !important;
+            padding: 4px 10px !important;
+            border-radius: 6px !important;
+            font-size: 12px !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+        }
+
+        .delete-review-btn-sm {
+            background: var(--brand-cream) !important;
+            border: 1px solid var(--brand-orange) !important;
+            color: var(--brand-orange) !important;
+            padding: 4px 10px !important;
+            border-radius: 6px !important;
+            font-size: 12px !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+        }
+
+        .reviews-empty-box {
+            text-align: center !important;
+            padding: 48px 20px !important;
+            background: var(--brand-cream) !important;
+            border-radius: 12px !important;
+            border: 1px dashed var(--brand-teal) !important;
+        }
+
+        .reviews-empty-box h4 {
+            font-size: 16px !important;
+            color: var(--brand-teal) !important;
+            margin: 10px 0 4px 0 !important;
+        }
+
+        .reviews-empty-box p {
+            font-size: 13.5px !important;
+            color: var(--brand-teal) !important;
+            margin: 0 !important;
+        }
+    </style>
+    <link rel="stylesheet" href="../assets/css/mobile-header.css">
+    <script src="../assets/js/mobile-header.js" defer></script>
+    <link rel="stylesheet" href="../assets/css/mobile-navigation.css">
+    <script src="../assets/js/mobile-navigation.js" defer></script>
+    <link rel="stylesheet" href="../assets/css/mobile-polish.css">
+    <script src="../assets/js/mobile-polish.js" defer></script>
+    <script src="../assets/js/security-transport.js"></script>
+    <script src="../assets/js/newsletter.js" defer></script>
+    <script src="../assets/js/auth-session.js"></script>
+    <link rel="stylesheet" href="../assets/css/premium-theme.css">
+    <script src="../assets/js/product-gallery.js" defer></script>
+    <script src="../assets/js/brand-theme.js" defer blocking="render"></script>
+</head>
+
+<body class="mobile-polish" data-mobile-page="product">
+
+
+    <!-- Header / Navigation -->
+    <header class="main-header header-phase1">
+        <div class="header-container">
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <span class="menu-icon-bar"></span>
+                <span class="menu-icon-bar"></span>
+                <span class="menu-icon-bar"></span>
+            </button>
+
+            <div class="header-logo">
+                <a href="../index.html">
+                    <img src="../assets/images/Arshithlogo111_transparent.png"
+                        alt="Arshith Fresh Logo" class="logo-img"
+                        onerror="this.onerror=null; this.src='../assets/images/Arshithlogo111_transparent.png';">
+                </a>
+            </div>
+
+            <nav class="desktop-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="collections.html" class="dropdown-trigger">Collections <span class="arrow-down">▼</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="collections.html?category=oils-natural-extracts">Oils</a></li>
+                            <li><a href="collections.html?category=dry-fruits-nuts">Dry Fruits</a></li>
+                            <li><a href="collections.html?category=dry-seeds">Dry Seeds</a></li>
+                            <li><a href="collections.html?category=ghee-and-honey">Ghee and Honey</a></li>
+                            <li><a href="collections.html?category=cooking-essentials">Cooking Essentials</a></li>
+                            <li><a href="collections.html?category=spices">Spices</a></li>
+                            <li><a href="collections.html?category=spice-powders-podulu">Spice Powders</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="seller.html">Become a Seller</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-bar-container">
+                    <form class="search-form" action="collections.html" method="get">
+                        <input type="text" name="category" placeholder="Search..." aria-label="Search">
+                        <button type="submit" class="search-submit" aria-label="Submit search">
+                            <svg class="icon icon-search" width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <circle cx="9" cy="9" r="6" />
+                                <line x1="14" y1="14" x2="19" y2="19" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+                <a href="auth/login.html" class="action-btn login-btn" title="Log In">
+                    <svg class="icon icon-account" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </a>
+                <a href="javascript:void(0)" class="action-btn wishlist-btn" title="Wishlist" onclick="openWishlistModal()">
+                    <svg class="icon icon-heart" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                    <span class="wishlist-count" id="headerWishlistCount" style="display: none;">0</span>
+                </a>
+                <a href="cart.html" class="action-btn cart-btn" title="Cart">
+                    <svg class="icon icon-cart" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-drawer" id="mobileDrawer">
+        <div class="drawer-header">
+            <h3>Menu</h3>
+            <button class="drawer-close-btn" aria-label="Close Menu">&times;</button>
+        </div>
+        <div class="drawer-body">
+            <ul class="drawer-nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li class="drawer-has-submenu">
+                    <a href="#" class="submenu-toggle">Collections <span class="arrow-down">▼</span></a>
+                    <ul class="drawer-submenu">
+                        <li><a href="collections.html?category=oils-natural-extracts">Oils</a></li>
+                        <li><a href="collections.html?category=dry-fruits-nuts">Dry Fruits</a></li>
+                        <li><a href="collections.html?category=dry-seeds">Dry Seeds</a></li>
+                        <li><a href="collections.html?category=ghee-and-honey">Ghee and Honey</a></li>
+                        <li><a href="collections.html?category=cooking-essentials">Cooking Essentials</a></li>
+                        <li><a href="collections.html?category=spices">Spices</a></li>
+                        <li><a href="collections.html?category=spice-powders-podulu">Spice Powders</a></li>
+                    </ul>
+                </li>
+                <li><a href="seller.html">Become a Seller</a></li>
+                <li><a href="auth/login.html">Log In</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="product-detail-page-wrapper">
+        <div class="product-detail-container-box" id="productDetailView">
+            <!-- Rendered dynamically by script.js -->
+        </div>
+        <script>
+            // Shown until the live product arrives: the tapped name and photo, never a price or stock level.
+            window.showProductSkeleton = function (view) {
+                if (view.querySelector('.detail-skeleton')) return;
+                let seen = null;
+                try {
+                    seen = JSON.parse(sessionStorage.getItem('arshith_opening'));
+                    if (seen?.id !== new URLSearchParams(location.search).get('id')) seen = null;
+                } catch (_) { seen = null; }
+                const box = document.createElement('div');
+                box.className = 'detail-skeleton';
+                box.setAttribute('role', 'status');
+                box.innerHTML = '<div class="sk-photo"></div><p class="sk-name"></p><i class="sk-line"></i><i class="sk-line sk-short"></i><i class="sk-button"></i><p class="sk-note">Still loading. The store is waking up&hellip;</p>';
+                const name = box.querySelector('.sk-name');
+                name.textContent = seen?.name || 'Loading product...';
+                name.classList.toggle('sk-unknown', !seen?.name);
+                if (seen?.image) {
+                    const photo = document.createElement('img');
+                    photo.src = seen.image; photo.alt = '';
+                    photo.onerror = () => photo.remove();
+                    box.querySelector('.sk-photo').append(photo);
+                }
+                view.replaceChildren(box);
+            };
+            window.showProductSkeleton(document.getElementById('productDetailView'));
+        </script>
+
+        <!-- Amazon-Style Customer Reviews Section -->
+        <section class="amazon-reviews-section" id="amazonReviewsSection">
+            <!-- Rendered dynamically by script.js -->
+        </section>
+
+        <!-- Related Products Section -->
+        <section class="related-products-section">
+            <h2 class="related-title">You May Also Like</h2>
+            <div class="collections-grid" id="relatedProductsGrid">
+                <!-- Related products rendered dynamically -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Banner Image -->
+    <div class="footer-banner-wrapper">
+        <img src="../assets/images/footer-banner-transparent.png" alt="Traditional Farmland & Buffalo Cart" class="footer-banner-img">
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <!-- Column 1 -->
+            <div class="footer-col brand-info">
+                <a href="../index.html">
+                    <img src="../assets/images/arshith_footer_logo.png" alt="Arshith Fresh Logo" class="brand-logo">
+                </a>
+                <p class="office-text"><strong>Corporate Office</strong><span>Bengaluru, Karnataka, India - 560076</span></p>
+                <div class="footer-newsletter">
+                    <h3 class="newsletter-title">SUBSCRIBE TO OUR NEWSLETTER</h3>
+                    <form class="newsletter-form" novalidate>
+                        <input type="email" placeholder="Enter your email address" autocomplete="email" required aria-label="Email address for our newsletter" class="footer-newsletter-input">
+                        <button type="submit" class="newsletter-send" aria-label="Subscribe to our newsletter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="footer-col links-col">
+                <h3 class="footer-accordion-btn">SERVICES <span class="footer-arrow" aria-hidden="true">+</span></h3>
+                <ul class="footer-links-list">
+                    <li><a href="about-us.html">About Us</a></li>
+                    <li><a href="collections.html?category=all">Shop All</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="franchise.html">Franchise</a></li>
+                    <li><a href="http://suntechorganization.com/" target="_blank" rel="noopener noreferrer">Suntech Solutions</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3 -->
+            <div class="footer-col links-col">
+                <h3 class="footer-accordion-btn">POLICIES <span class="footer-arrow" aria-hidden="true">+</span></h3>
+                <ul class="footer-links-list">
+                    <li><a href="contact-us.html">Contact Us</a></li>
+                    <li><a href="policies/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="policies/shipping-policy.html">Shipping Info</a></li>
+                    <li><a href="policies/refund-policy.html">Returns & Refunds</a></li>
+                    <li><a href="track-order.html">Track Your Order</a></li>
+                    <li><a href="policies/terms-of-service.html">Terms of Service</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4 -->
+            <div class="footer-col help-col">
+                <h3 class="footer-accordion-btn">NEED HELP?</h3>
+                <div class="help-box">
+                    <p class="help-item">📍 <span>Bengaluru, Karnataka, India - 560076</span></p>
+                    <p class="help-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7l8.500 6 8.500-6"/></svg><a href="mailto:support@arshithfresh.com">support@arshithfresh.com</a></p>
+                </div>
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/arshith_fresh" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg></a>
+                    <a href="https://www.facebook.com/61594498851912/" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2.5h-3a4.5 4.5 0 0 0-4.500 4.500v3H6.500v4h3v7.500h4V14h3l1-4h-4V7a1 1 0 0 1 1-1H17z"/></svg></a>
+                    <a href="https://twitter.com/ArshithFresh" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.500 4.200a9.900 9.900 0 0 1-3 1.400 4.300 4.300 0 0 0-7.500 2.900v1A10.200 10.200 0 0 1 3.300 5s-3.900 8.700 4.800 12.600a11.200 11.200 0 0 1-6.600 1.900c8.700 4.800 19.300 0 19.300-11.100l-.1-.8a7.500 7.500 0 0 0 1.800-3.400z"/></svg></a>
+                    <a href="https://www.linkedin.com/company/arshith-fresh-india-pvt-ltd/posts/?feedView=all" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8.500a5.500 5.500 0 0 1 5.500 5.500v7h-4v-7a1.500 1.500 0 0 0-3 0v7h-4v-7A5.500 5.500 0 0 1 16 8.500z"/><rect x="2.500" y="9.500" width="4" height="11.500"/><circle cx="4.500" cy="4.500" r="2"/></svg></a>
+                    <a href="https://www.youtube.com/@ArshithFresh" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.200l5 2.800-5 2.800z"/></svg></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="copyright-text">© 2026 Arshith Fresh India Pvt. Ltd. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Arshith Fresh AI Shopping Assistant Floating Launcher & Panel -->
+    <div class="arshith-ai-widget-container" id="arshithAiWidgetContainer">
+        <!-- Floating Launcher Button -->
+        <button type="button" class="arshith-ai-launcher" id="arshithAiLauncherBtn" aria-label="Open Arshith Fresh AI Shopping Assistant" title="Chat with AI Shopping Assistant">
+            <div class="arshith-ai-icon-wrap">
+                <svg class="ai-open-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v2"></path>
+                    <rect x="4" y="6" width="16" height="12" rx="4" fill="rgba(255,255,255,0.15)"></rect>
+                    <circle cx="9" cy="11" r="1.5" fill="currentColor"></circle>
+                    <circle cx="15" cy="11" r="1.5" fill="currentColor"></circle>
+                    <path d="M9.5 15a3.5 3.5 0 0 0 5 0"></path>
+                    <path d="M2 12h2"></path>
+                    <path d="M20 12h2"></path>
+                </svg>
+                <svg class="ai-close-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </div>
+            <span class="arshith-ai-pill-badge">AI</span>
+            <span class="arshith-ai-tooltip">Ask Shopping Assistant 🌿</span>
+        </button>
+
+        <!-- Backdrop on Mobile -->
+        <div class="arshith-ai-backdrop" id="arshithAiBackdrop"></div>
+
+        <!-- Responsive Chat Panel -->
+        <div class="arshith-ai-panel" id="arshithAiPanel" role="dialog" aria-modal="true" aria-label="Arshith Fresh AI Shopping Assistant">
+            <!-- Panel Header -->
+            <div class="arshith-ai-header">
+                <div class="ai-header-left">
+                    <div class="ai-avatar-wrap">
+                        <span class="ai-avatar-icon">🌿</span>
+                        <span class="ai-status-dot" title="Online"></span>
+                    </div>
+                    <div class="ai-header-info">
+                        <div class="ai-header-title">Arshith Fresh AI</div>
+                        <div class="ai-header-status">
+                            <span class="ai-status-pulse"></span>
+                            Shopping Assistant • Online
+                        </div>
+                    </div>
+                </div>
+                <div class="ai-header-actions">
+                    <button type="button" class="ai-action-btn" id="arshithAiClearBtn" title="Clear chat history" aria-label="Clear chat">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="1 4 1 10 7 10"></polyline>
+                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                        </svg>
+                    </button>
+                    <button type="button" class="ai-action-btn ai-close-btn" id="arshithAiCloseBtn" title="Close chat" aria-label="Close chat">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel Body / Messages Container -->
+            <div class="arshith-ai-body" id="arshithAiMessages">
+                <!-- Messages and Quick Chips rendered dynamically -->
+            </div>
+
+            <!-- Panel Footer / Input Area -->
+            <form class="arshith-ai-footer" id="arshithAiForm">
+                <!-- Voice Recording Panel with Live Sound Waves, Controls & Multilingual Language Selector -->
+                <div class="ai-voice-panel" id="arshithAiVoicePanel">
+                    <div class="ai-voice-header">
+                        <div class="ai-voice-indicator-wrap">
+                            <div class="ai-sound-waves" aria-hidden="true">
+                                <span class="ai-wave-bar"></span>
+                                <span class="ai-wave-bar"></span>
+                                <span class="ai-wave-bar"></span>
+                                <span class="ai-wave-bar"></span>
+                            </div>
+                            <span class="ai-voice-status" id="arshithAiVoiceStatus">🎙️ Listening...</span>
+                        </div>
+                        <select class="ai-voice-lang-select" id="arshithAiVoiceLangSelect" title="Select Voice Language" aria-label="Speech Language">
+                            <option value="en-IN" selected>🌐 English (India)</option>
+                            <option value="kn-IN">🌐 ಕನ್ನಡ (Kannada)</option>
+                            <option value="hi-IN">🌐 हिन्दी (Hindi)</option>
+                            <option value="te-IN">🌐 తెలుగు (Telugu)</option>
+                            <option value="ta-IN">🌐 தமிழ் (Tamil)</option>
+                            <option value="mr-IN">🌐 मराठी (Marathi)</option>
+                            <option value="ml-IN">🌐 മലയാളം (Malayalam)</option>
+                            <option value="bn-IN">🌐 বাংলা (Bengali)</option>
+                            <option value="gu-IN">🌐 ગુજરાતી (Gujarati)</option>
+                        </select>
+                    </div>
+                    <div class="ai-voice-transcript-preview" id="arshithAiVoicePreview">Speak now, your words will appear here...</div>
+                    <div class="ai-voice-controls">
+                        <button type="button" class="ai-voice-btn stop" id="arshithAiVoiceStopBtn" title="Stop listening and keep text in box">⏹ Stop</button>
+                        <button type="button" class="ai-voice-btn cancel" id="arshithAiVoiceCancelBtn" title="Cancel voice recording">✕ Cancel</button>
+                        <button type="button" class="ai-voice-btn send" id="arshithAiVoiceSendBtn" title="Send message to AI">🚀 Send</button>
+                    </div>
+                </div>
+
+                <div class="ai-input-wrapper">
+                    <input type="text" class="ai-chat-input" id="arshithAiInput" placeholder="Ask about oils, ghee, spices, shipping..." autocomplete="off" aria-label="Type your message" />
+                    <button type="button" class="ai-mic-btn" id="arshithAiMicBtn" title="Voice search / Speak question" aria-label="Voice input">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="23"></line>
+                            <line x1="8" y1="23" x2="16" y2="23"></line>
+                        </svg>
+                    </button>
+                    <button type="submit" class="ai-send-btn" id="arshithAiSendBtn" aria-label="Send message">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+                <div class="ai-footer-note">
+                    <span>🌱 100% Pure Organic & Cold-Pressed Store Assistance</span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://api.whatsapp.com/send/?phone=918618471424&text=Hi%20Arshith%20Fresh!" class="whatsapp-float-btn" target="_blank" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.99c-.002 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c-.001 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <!-- Sticky Cart Status Bar -->
+    <a href="cart.html" class="sticky-cart-bar" id="stickyCartBar" aria-label="Open cart">
+        <div class="cart-bar-header" id="cartBarHeader">
+            FREE Delivery on all orders above ₹2,000
+        </div>
+        <div class="cart-bar-body">
+            <span class="cart-bar-icon">🛒</span>
+            <span id="cartBarCount" class="cart-bar-count">0 items</span>
+            <span id="cartBarTotal" class="cart-bar-price">₹0</span>
+            <span class="cart-bar-link">Cart</span>
+        </div>
+    </a>
+
+    <!-- Interactive Modals & Drawers -->
+    <div class="product-modal-backdrop" id="productDetailModal">
+        <div class="product-modal-dialog" id="productModalContent"></div>
+    </div>
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <h2 class="cart-drawer-title">Shopping Cart</h2>
+            <button class="drawer-close-icon" id="cartDrawerCloseBtn">&times;</button>
+        </div>
+        <div class="cart-drawer-body" id="cartDrawerBody"></div>
+        <div class="cart-drawer-footer" id="cartDrawerFooter"></div>
+    </div>
+    <div class="checkout-modal-backdrop" id="checkoutModal">
+        <div class="checkout-modal-dialog">
+            <button class="modal-close-btn" id="checkoutCloseBtn">&times;</button>
+            <div id="checkoutModalBody"></div>
+        </div>
+    </div>
+    <div class="checkout-modal-backdrop" id="orderSuccessModal">
+        <div class="checkout-modal-dialog" style="max-width: 520px;">
+            <div id="orderSuccessContent"></div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="../assets/js/locationModal.js"></script>
+    <script src="../assets/js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+
+# Environment Variables
+.env
+backend/.env
+*.env
+
+# Temporary / Scratch
+scratch/
+
+# IDE & OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Isolated local security-test database/logs (never deploy).
+backend/test/.runtime/
+
+# Old project copies that contain private settings. Never upload.
+project_codebase.zip
+ALL_CODE.md

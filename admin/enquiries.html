@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Enquiries - Arshith Fresh Admin</title>
+  
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="../assets/js/security-transport.js"></script>
+    <script src="../assets/js/app-dialog.js"></script>
+    <script src="../assets/js/auth-session.js"></script>
+  <link rel="stylesheet" href="../assets/css/admin-responsive.css">
+  <link rel="stylesheet" href="../assets/css/admin-mobile.css">
+  <link rel="stylesheet" href="../assets/css/admin-enquiries.css">
+  <script src="../assets/js/admin-layout.js" defer></script>
+  <script src="../assets/js/admin-mobile.js" defer></script>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="global-topbar">
+    <div class="topbar-left">
+      <div class="shopify-logo">
+        <svg viewBox="0 0 109.5 124.5"><path d="M74.7 14.1c-.2 0-.4.1-.5.1-.2-.8-.6-1.5-1.1-2.2-2.1-2.9-5.7-4.4-10.7-4.4-1.2 0-2.5.1-3.7.4-4.8 1.1-9.4 3.9-13.6 8.3-3 3.1-6.1 7.6-7.8 11.2-.8 1.7-1.5 3.3-2.1 4.7l-15.6 4.8c-4.8 1.5-5 1.9-5.6 6.9L.1 113.1c-.5 4.3 2.5 8 6.8 8.4.4 0 .9 0 1.3-.1l74-15.3c4.5-.9 7.7-4.9 7.4-9.5l-14.9-82.5z"/></svg>
+        <span>admin</span>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+    </div>
+
+    <div class="topbar-right">
+      <a href="../index.html" target="_blank" class="btn-view-as" style="text-decoration:none; color:inherit;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span>View Store</span>
+      </a>
+      <div class="store-profile-dropdown">
+        <div class="store-avatar">AF</div>
+        <span class="store-name-text">Arshith Fresh</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- App Layout -->
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-house"></i><span>Dashboard</span></div></a>
+        <a href="orders.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-bag-shopping"></i><span>Orders</span></div></a>
+        <a href="products.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-tag"></i><span>Products</span></div></a>
+        <div class="submenu-list">
+          <a href="collections.html" class="submenu-item">Collections / Categories</a>
+          <a href="inventory.html" class="submenu-item">Inventory</a>
+        </div>
+        <a href="customers.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-users"></i><span>Customers</span></div></a>
+        <a href="discounts.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-percent"></i><span>Discounts</span></div></a>
+        
+        <!-- Delivery Charges -->
+        <a href="delivery-settings.html" class="menu-item">
+          <div class="menu-item-left">
+            <i class="fa-solid fa-truck-fast" style="font-size:15px; color:#0f7139;"></i>
+            <span>Delivery Charges</span>
+          </div>
+        </a>
+
+        <a href="banners.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-image"></i><span>Home Page Banners</span></div></a>
+        <a href="reviews.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-star"></i><span>Reviews</span></div></a>
+      </div>
+    </aside>
+
+    <main class="main-viewport">
+      <div class="page-top-header">
+        <div class="page-title-row"><h1>Enquiries</h1></div>
+        <div class="page-action-buttons">
+          <button type="button" class="btn-pill" id="refreshBtn"><i class="fa-solid fa-rotate"></i> Refresh</button>
+        </div>
+      </div>
+
+      <div class="eq-tabs" role="tablist" aria-label="Enquiry types">
+        <button type="button" role="tab" data-tab="support">Customers <small></small></button>
+        <button type="button" role="tab" data-tab="franchise">Franchise <small></small></button>
+        <button type="button" role="tab" data-tab="sellers">Sellers <small id="sellersCount"></small></button>
+        <button type="button" role="tab" data-tab="newsletter">Newsletter <small id="subscribersCount"></small></button>
+      </div>
+
+      <section data-panel="support" role="tabpanel" aria-label="Customer enquiries" hidden>
+        <div class="eq-filters">
+          <input type="search" data-filter="text" placeholder="Search name, phone, email or reference" aria-label="Search customer enquiries">
+          <select data-filter="status" aria-label="Status"><option value="">All statuses</option><option value="new">New</option><option value="in-progress">In progress</option><option value="closed">Closed</option></select>
+          <select data-filter="topic" aria-label="Enquiry type"><option value="">All types</option></select>
+        </div>
+        <p class="eq-count" role="status"></p>
+        <div class="eq-list"></div>
+      </section>
+
+      <section data-panel="franchise" role="tabpanel" aria-label="Franchise enquiries" hidden>
+        <div class="eq-filters">
+          <input type="search" data-filter="text" placeholder="Search name, phone, email or reference" aria-label="Search franchise enquiries">
+          <select data-filter="status" aria-label="Status"><option value="">All statuses</option><option value="new">New</option><option value="in-progress">In progress</option><option value="closed">Closed</option></select>
+          <select data-filter="state" aria-label="State"><option value="">All states</option></select>
+          <select data-filter="city" aria-label="City"><option value="">All cities</option></select>
+        </div>
+        <p class="eq-count" role="status"></p>
+        <div class="eq-list"></div>
+      </section>
+
+      <div class="data-card" data-panel="sellers" role="tabpanel" aria-label="Seller applications" hidden>
+        <div class="card-filter-bar">
+          <h2 class="enquiry-heading">Seller applications</h2>
+        </div>
+        <div class="table-scroll-container">
+          <table class="shopify-table">
+            <thead><tr><th>Business</th><th>Contact person</th><th>Phone</th><th>Email</th><th>Products and location</th><th>Received</th></tr></thead>
+            <tbody id="sellersTableBody"><tr><td colspan="6">Loading applications…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="data-card" data-panel="newsletter" role="tabpanel" aria-label="Newsletter emails" hidden>
+        <div class="card-filter-bar">
+          <h2 class="enquiry-heading">Newsletter emails</h2>
+          <button type="button" class="btn-pill" id="copyEmailsBtn" hidden><i class="fa-solid fa-copy"></i> Copy all emails</button>
+        </div>
+        <div class="table-scroll-container">
+          <table class="shopify-table">
+            <thead><tr><th>Email</th><th>Joined</th><th style="text-align: right;">Action</th></tr></thead>
+            <tbody id="subscribersTableBody"><tr><td colspan="3">Loading emails…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <style>
+    .enquiry-heading { margin:0; font-size:15px; font-weight:700; }
+    #sellersTableBody a, #subscribersTableBody a { color:#0f7139; overflow-wrap:anywhere; }
+  </style>
+  <script>
+    const API_BASE = window.storeApiOrigin + '/api';
+    const sellersBody = document.getElementById('sellersTableBody');
+    const subscribersBody = document.getElementById('subscribersTableBody');
+    const copyButton = document.getElementById('copyEmailsBtn');
+    const loaded = { sellers: false, subscribers: false };
+    let subscribers = [];
+
+    const mailAddress = email => encodeURIComponent(email).replace(/%40/g, '@');
+    function line(body, columns, text) {
+      const row = body.insertRow();
+      const cell = row.insertCell();
+      cell.colSpan = columns;
+      cell.textContent = text;
+    }
+
+    async function loadSellers() {
+      try {
+        const list = await AdminMobile.getList('sellers/applications');
+        const safe = AdminMobile.escapeHtml;
+        sellersBody.replaceChildren();
+        document.getElementById('sellersCount').textContent = '(' + list.length + ')';
+        if (!list.length) line(sellersBody, 6, 'No seller applications yet.');
+        for (const item of list) {
+          const row = sellersBody.insertRow();
+          row.innerHTML = '<td><strong>' + safe(item.businessName) + '</strong></td><td>' + safe(item.contactName) + '</td>' +
+            '<td><a href="tel:+91' + safe(item.phone) + '">' + safe(item.phone) + '</a></td>' +
+            '<td><a href="mailto:' + safe(mailAddress(item.email)) + '">' + safe(item.email) + '</a></td>' +
+            '<td>' + safe(item.categoryName) + ', ' + safe(item.location) + '</td><td>' + safe(AdminMobile.formatDate(item.createdAt)) + '</td>';
+        }
+        loaded.sellers = true;
+      } catch (_) {
+        AdminMobile.tableError(sellersBody, 6, 'Could not load seller applications.', loadSellers, loaded.sellers);
+      }
+    }
+
+    async function loadSubscribers() {
+      try {
+        subscribers = await AdminMobile.getList('newsletter/subscribers');
+        const safe = AdminMobile.escapeHtml;
+        subscribersBody.replaceChildren();
+        document.getElementById('subscribersCount').textContent = '(' + subscribers.length + ')';
+        copyButton.hidden = !subscribers.length;
+        if (!subscribers.length) line(subscribersBody, 3, 'No newsletter emails yet.');
+        for (const item of subscribers) {
+          const row = subscribersBody.insertRow();
+          row.innerHTML = '<td><a href="mailto:' + safe(mailAddress(item.email)) + '">' + safe(item.email) + '</a></td><td>' +
+            safe(AdminMobile.formatDate(item.createdAt)) + '</td><td style="text-align: right;"><button type="button" class="btn-pill" data-remove="' + safe(item._id) + '">Remove</button></td>';
+        }
+        loaded.subscribers = true;
+      } catch (_) {
+        AdminMobile.tableError(subscribersBody, 3, 'Could not load newsletter emails.', loadSubscribers, loaded.subscribers);
+      }
+    }
+
+    subscribersBody.addEventListener('click', async event => {
+      const button = event.target.closest('[data-remove]');
+      if (!button) return;
+      const item = subscribers.find(entry => String(entry._id) === button.dataset.remove);
+      if (!item || !(await appConfirm('Remove ' + item.email + ' from the newsletter list? This cannot be undone.'))) return;
+      button.disabled = true;
+      try {
+        const response = await fetch(API_BASE + '/newsletter/subscribers/' + encodeURIComponent(item._id), { method: 'DELETE' });
+        if (!response.ok && response.status !== 404) throw Error();
+        await loadSubscribers();
+      } catch (_) {
+        button.disabled = false;
+        appAlert('This email could not be removed. Please try again.');
+      }
+    });
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(subscribers.map(item => item.email).join(', '));
+        appAlert(subscribers.length + (subscribers.length === 1 ? ' email copied.' : ' emails copied.') + ' Paste them in the BCC field, so customers cannot see each other.');
+      } catch (_) {
+        appAlert('The emails could not be copied on this device.');
+      }
+    });
+
+    /* Customer and franchise enquiries: two separate lists. */
+    const STATUS = { new: 'New', 'in-progress': 'In progress', closed: 'Closed' };
+    const enquiries = { support: null, franchise: null };
+    const panelOf = type => document.querySelector('[data-panel="' + type + '"]');
+    const make = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text != null) node.textContent = text; return node; };
+
+    async function loadEnquiries(type) {
+      const panel = panelOf(type), list = panel.querySelector('.eq-list');
+      if (!enquiries[type]) panel.querySelector('.eq-count').textContent = 'Loading…';
+      try {
+        enquiries[type] = await AdminMobile.getList('enquiries?type=' + type);
+        fillChoices(type); drawEnquiries(type);
+      } catch (_) {
+        panel.querySelector('.eq-count').textContent = '';
+        AdminMobile.showError(list, 'Could not load these enquiries.', () => loadEnquiries(type));
+      }
+    }
+    function fillChoices(type) {
+      for (const [name, field] of type === 'support' ? [['topic', 'topicName']] : [['state', 'state'], ['city', 'city']]) {
+        const select = panelOf(type).querySelector('[data-filter="' + name + '"]'), current = select.value;
+        const found = new Map(enquiries[type].filter(item => item[field]).map(item => [item[field].toLowerCase(), item[field]]));
+        select.replaceChildren(select.options[0], ...[...found].sort((a, b) => a[0].localeCompare(b[0])).map(([value, text]) => new Option(text, value)));
+        select.value = found.has(current) ? current : '';
+        select.hidden = found.size < 2;
+      }
+    }
+    function drawEnquiries(type) {
+      const panel = panelOf(type), all = enquiries[type], pick = name => panel.querySelector('[data-filter="' + name + '"]')?.value.trim().toLowerCase() || '';
+      if (!all) return;
+      const words = pick('text').replace(/^#/, ''), digits = words.replace(/\D/g, '');
+      const shown = all.filter(item =>
+        (!pick('status') || item.status === pick('status')) && (!pick('topic') || (item.topicName || '').toLowerCase() === pick('topic')) &&
+        (!pick('state') || (item.state || '').toLowerCase() === pick('state')) && (!pick('city') || (item.city || '').toLowerCase() === pick('city')) &&
+        (!words || [item.name, item.email, item.phone, item.reference, item.orderId, item.city, item.message].some(value => (value || '').toLowerCase().includes(words)) || (digits.length > 5 && item.phone.includes(digits.slice(-10)))));
+      const fresh = all.filter(item => item.status === 'new').length;
+      const tab = document.querySelector('[data-tab="' + type + '"]');
+      tab.querySelector('small').textContent = '(' + all.length + ')';
+      tab.classList.toggle('has-new', fresh > 0);
+      tab.setAttribute('aria-label', tab.textContent.trim() + (fresh ? ', ' + fresh + ' new' : ''));
+      panel.querySelector('.eq-count').textContent = shown.length === all.length ? all.length + (all.length === 1 ? ' enquiry' : ' enquiries') : shown.length + ' of ' + all.length + ' enquiries';
+      if (!all.length) panel.querySelector('.eq-count').textContent = '';
+      if (fresh && shown.length === all.length) panel.querySelector('.eq-count').textContent += ', ' + fresh + ' new';
+      const list = panel.querySelector('.eq-list');
+      list.replaceChildren(...shown.map(item => {
+        const card = make('button', 'eq-item'); card.type = 'button';
+        const top = make('span'); top.append(make('strong', '', item.name), make('i', 'eq-tag is-' + item.status, STATUS[item.status]));
+        card.append(top, make('p', '', type === 'support' ? item.topicName + ': ' + item.message : item.city + ', ' + item.state + ' - ' + item.pincode), make('small', '', AdminMobile.formatDate(item.createdAt) + ' • ' + item.reference));
+        card.addEventListener('click', () => openEnquiry(type, item));
+        return card;
+      }));
+      if (!shown.length) list.append(make('p', 'eq-empty', all.length ? 'Nothing matches these filters.' : type === 'support' ? 'No customer enquiries yet.' : 'No franchise enquiries yet.'));
+    }
+    function openEnquiry(type, item) {
+      const box = make('div'), details = make('dl', 'eq-details');
+      const add = (name, value, link) => {
+        if (!value) return;
+        const row = make('div'), cell = make('dd', '', link ? null : value);
+        if (link) { const anchor = make('a', '', value); anchor.href = link; cell.append(anchor); }
+        row.append(make('dt', '', name), cell); details.append(row);
+      };
+      add('Received', new Date(item.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }));
+      add('Name', item.name);
+      add('Phone', item.phone, 'tel:+91' + item.phone);
+      add('Email', item.email, 'mailto:' + mailAddress(item.email) + '?subject=' + encodeURIComponent('Your Arshith Fresh enquiry ' + item.reference));
+      if (type === 'support') { add('About', item.topicName); add('Order ID', item.orderId); }
+      else { add('Place', item.city + ', ' + item.state + ' - ' + item.pincode); add('Experience', item.experience); add('Space', item.space); add('Budget', item.budget); }
+      add('Message', item.message);
+      const form = make('div', 'eq-form'), label = make('label', '', 'Status'), select = make('select');
+      for (const [value, text] of Object.entries(STATUS)) select.append(new Option(text, value, false, item.status === value));
+      label.append(select); form.append(label); box.append(details, form);
+      AdminMobile.openSheet(item.reference, box, { label: 'Save status', run: async () => {
+        const response = await fetch(API_BASE + '/enquiries/' + encodeURIComponent(item._id), { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: select.value }) });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw Error(result.message || 'The status could not be saved. Please try again.');
+        item.status = select.value; drawEnquiries(type);
+      } });
+    }
+    for (const type of ['support', 'franchise']) panelOf(type).querySelector('.eq-filters').addEventListener('input', () => drawEnquiries(type));
+
+    const tabs = [...document.querySelectorAll('[data-tab]')];
+    function openTab(name) {
+      if (!tabs.some(tab => tab.dataset.tab === name)) name = 'support';
+      tabs.forEach(tab => { const on = tab.dataset.tab === name; tab.setAttribute('aria-selected', String(on)); if (on) tab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+      document.querySelectorAll('[data-panel]').forEach(panel => { panel.hidden = panel.dataset.panel !== name; });
+      const url = new URL(location.href); url.searchParams.set('tab', name); history.replaceState(history.state, '', url);
+    }
+    tabs.forEach(tab => tab.addEventListener('click', () => openTab(tab.dataset.tab)));
+    openTab(new URLSearchParams(location.search).get('tab'));
+
+    function refresh() { loadEnquiries('support'); loadEnquiries('franchise'); loadSellers(); loadSubscribers(); }
+    document.getElementById('refreshBtn').addEventListener('click', refresh);
+    document.addEventListener('DOMContentLoaded', refresh);
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+# Runs every server test on each upload to GitHub.
+# To stop a failed upload from going live, set Render > Settings > Auto-Deploy to "After CI Checks Pass".
+name: Tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      MONGO_FILE: mongodb-linux-x86_64-ubuntu2404-8.2.6
+      MONGO_SHA256: 56314a0f0a81238d974302fbffe7862efe9694c498ead62a0bca92cb595a0df0
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install packages
+        run: npm ci --ignore-scripts
+      - name: Known security problems in packages
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true
+      - name: Get a temporary test database
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/mongo.tgz" "https://fastdl.mongodb.org/linux/$MONGO_FILE.tgz"
+          echo "$MONGO_SHA256  $RUNNER_TEMP/mongo.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/mongo.tgz" -C "$RUNNER_TEMP"
+          echo "SECURITY_TEST_MONGOD=$RUNNER_TEMP/$MONGO_FILE/bin/mongod" >> "$GITHUB_ENV"
+      - name: Run all tests
+        run: npm run test:security

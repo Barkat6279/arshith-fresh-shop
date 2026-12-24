@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>window.location.replace('dashboard.html');</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Financial Reports & Analytics - Arshith Fresh Admin</title>
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="../assets/js/chart.umd.js"></script>
+
+  <style>
+    .finance-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .finance-kpi-card {
+      background: #fff;
+      border: 1px solid var(--border-color, #e1e3e5);
+      border-radius: var(--radius-md, 8px);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 3px rgba(0,0,0,.04);
+      transition: transform .15s, box-shadow .15s;
+      position: relative;
+      overflow: hidden;
+    }
+    .finance-kpi-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.07); }
+    .finance-kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .finance-kpi-title { font-size: 12.5px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: .5px; }
+    .finance-kpi-icon-box { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .kpi-green  { background: #e8f5e9; color: #0f7139; }
+    .kpi-blue   { background: #e0f2fe; color: #0284c7; }
+    .kpi-purple { background: #f3e8ff; color: #9333ea; }
+    .kpi-amber  { background: #fef3c7; color: #d97706; }
+    .kpi-red    { background: #fee2e2; color: #dc2626; }
+    .kpi-teal   { background: #ccfbf1; color: #0d9488; }
+    .finance-kpi-value { font-size: 28px; font-weight: 800; color: #1e293b; line-height: 1.2; margin-bottom: 6px; }
+    .finance-kpi-sub { font-size: 12px; color: #64748b; display: flex; align-items: center; gap: 6px; }
+    .badge-live { color: #15803d; background: #dcfce7; padding: 2px 7px; border-radius: 12px; font-weight: 700; font-size: 11px; display: inline-flex; align-items: center; gap: 3px; }
+
+    /* Two chart grid layouts */
+    .chart-grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 24px; }
+    .chart-grid-1-1 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+    .chart-grid-3   { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+    @media (max-width: 1100px) {
+      .chart-grid-2-1, .chart-grid-1-1, .chart-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Card */
+    .analytics-card {
+      background: #fff;
+      border: 1px solid var(--border-color, #e1e3e5);
+      border-radius: var(--radius-md, 8px);
+      box-shadow: 0 1px 3px rgba(0,0,0,.04);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+    }
+    .analytics-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
+    .analytics-card-title { font-size: 15.5px; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 8px; }
+    .chart-canvas-wrap { position: relative; width: 100%; height: 280px; }
+
+    /* Timeframe pills */
+    .tf-pills { display: flex; gap: 5px; background: #f1f5f9; padding: 3px; border-radius: 8px; }
+    .tf-btn { background: none; border: none; padding: 4px 10px; font-size: 11.5px; font-weight: 600; color: #64748b; border-radius: 6px; cursor: pointer; transition: all .15s; }
+    .tf-btn.active { background: #fff; color: #0f7139; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+
+    /* Leaderboard */
+    .leaderboard-list { display: flex; flex-direction: column; gap: 10px; }
+    .leader-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #f8fafc; border: 1px solid #f1f5f9; border-radius: 8px; transition: background .15s; }
+    .leader-item:hover { background: #f0fdf4; border-color: #bbf7d0; }
+    .leader-left { display: flex; align-items: center; gap: 10px; }
+    .leader-rank { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 700; background: #e2e8f0; color: #475569; }
+    .rank-gold { background: #fef08a; color: #854d0e; }
+    .rank-silver { background: #e2e8f0; color: #334155; }
+    .rank-bronze { background: #fed7aa; color: #9a3412; }
+    .leader-thumb { width: 38px; height: 38px; border-radius: 6px; object-fit: cover; border: 1px solid #cbd5e1; }
+    .leader-info { display: flex; flex-direction: column; }
+    .leader-name { font-size: 13px; font-weight: 600; color: #1e293b; max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .leader-meta { font-size: 11.5px; color: #64748b; }
+    .leader-right { text-align: right; }
+    .leader-revenue { font-size: 14px; font-weight: 700; color: #0f7139; }
+    .leader-units { font-size: 11.5px; color: #64748b; }
+
+    /* Status pills */
+    .status-pill { font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 12px; display: inline-flex; align-items: center; gap: 4px; }
+    .sp-delivered { background: #dcfce7; color: #15803d; }
+    .sp-placed, .sp-confirmed, .sp-dispatched { background: #dbeafe; color: #1d4ed8; }
+    .sp-cancelled { background: #fee2e2; color: #b91c1c; }
+    .sp-default { background: #f1f5f9; color: #475569; }
+
+    /* Alert banner */
+    .data-note { display: flex; align-items: center; gap: 10px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #1d4ed8; margin-bottom: 20px; }
+  </style>
+    <script src="../assets/js/security-transport.js"></script>
+    <script src="../assets/js/app-dialog.js"></script>
+    <script src="../assets/js/auth-session.js"></script>
+  <link rel="stylesheet" href="../assets/css/admin-responsive.css">
+  <link rel="stylesheet" href="../assets/css/admin-mobile.css">
+  <script src="../assets/js/admin-layout.js" defer></script>
+  <script src="../assets/js/admin-mobile.js" defer></script>
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="global-topbar">
+    <div class="topbar-left">
+      <div class="shopify-logo">
+        <svg viewBox="0 0 109.5 124.5">
+          <path d="M74.7 14.1c-.2 0-.4.1-.5.1-.2-.8-.6-1.5-1.1-2.2-2.1-2.9-5.7-4.4-10.7-4.4-1.2 0-2.5.1-3.7.4-4.8 1.1-9.4 3.9-13.6 8.3-3 3.1-6.1 7.6-7.8 11.2-.8 1.7-1.5 3.3-2.1 4.7l-15.6 4.8c-4.8 1.5-5 1.9-5.6 6.9L.1 113.1c-.5 4.3 2.5 8 6.8 8.4.4 0 .9 0 1.3-.1l74-15.3c4.5-.9 7.7-4.9 7.4-9.5l-14.9-82.5z"/>
+        </svg>
+        <span>admin</span>
+      </div>
+    </div>
+    <div class="topbar-center">
+      <div class="search-box-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="global-search-input" placeholder="Search orders, revenue, analytics...">
+        <span class="kbd-shortcut">CTRL K</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="../index.html" target="_blank" class="btn-view-as" style="text-decoration:none; color:inherit;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>View Store</span>
+      </a>
+      <button class="notification-btn" aria-label="Notifications">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        
+      </button>
+      <div class="store-profile-dropdown">
+        <div class="store-avatar">AF</div>
+        <span class="store-name-text">Arshith Fresh</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-house"></i><span>Dashboard</span></div></a>
+        <a href="analytics.html" class="menu-item active"><div class="menu-item-left"><i class="fa-solid fa-chart-line"></i><span>Financials & Analytics</span></div></a>
+        <a href="orders.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-bag-shopping"></i><span>Orders</span></div><span class="badge-count" id="sidebarOrdersBadge" hidden></span></a>
+        <a href="products.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-tag"></i><span>Products</span></div></a>
+        <div class="submenu-list">
+          <a href="collections.html" class="submenu-item">Collections / Categories</a>
+          <a href="inventory.html" class="submenu-item">Inventory</a>
+        </div>
+        <a href="customers.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-users"></i><span>Customers</span></div></a>
+        <a href="discounts.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-ticket"></i><span>Discounts</span></div></a>
+        <a href="banners.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-image"></i><span>Home Page Banners</span></div></a>
+        <a href="reviews.html" class="menu-item"><div class="menu-item-left"><i class="fa-solid fa-star"></i><span>Reviews</span></div></a>
+      </div>
+      <div class="sidebar-bottom">
+        <div style="padding:10px 14px;background:#e2e8f0;border-radius:6px;display:flex;align-items:center;gap:8px;font-size:12px;color:#334155;">
+          <div style="width:8px;height:8px;border-radius:50%;background:#22c55e;"></div>
+          <span id="dbStatus" hidden></span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-viewport">
+      <div class="page-top-header">
+        <div class="page-title-row"><h1>Financial Analytics & Reports</h1></div>
+        <div class="page-action-buttons">
+          <button class="btn-pill" onclick="loadAnalytics()"><i class="fa-solid fa-rotate"></i> Refresh</button>
+          <button class="btn-pill btn-pill-primary" onclick="exportCSV()"><i class="fa-solid fa-file-excel"></i> Export Report</button>
+        </div>
+      </div>
+
+      <!-- Data source badge -->
+      <div class="data-note">
+        <i class="fa-solid fa-database"></i>
+        <span>All figures are computed in real-time from your live store data.</span>
+        <span id="lastUpdated" style="margin-left:auto;font-size:11.5px;color:#64748b;"></span>
+      </div>
+
+      <!-- ═══════════ ROW 1: 6 KPI CARDS ═══════════ -->
+      <div class="finance-kpi-grid">
+        <div class="finance-kpi-card">
+          <div class="finance-kpi-top">
+            <span class="finance-kpi-title">Total Revenue Earned</span>
+            <div class="finance-kpi-icon-box kpi-green"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+          </div>
+          <div class="finance-kpi-value" id="kRevenue">—</div>
+          <span class="am-muted" id="amDesktopRevenueBreakdown"></span>
+          <div class="finance-kpi-sub"><span class="badge-live"><i class="fa-solid fa-arrow-trend-up"></i> Live</span> from all active orders</div>
+        </div>
+
+        <div class="finance-kpi-card">
+          <div class="finance-kpi-top">
+            <span class="finance-kpi-title">Total Orders Placed</span>
+            <div class="finance-kpi-icon-box kpi-blue"><i class="fa-solid fa-bag-shopping"></i></div>
+          </div>
+          <div class="finance-kpi-value" id="kOrders">—</div>
+          <div class="finance-kpi-sub"><span id="kDelivered" style="font-weight:700;color:#0f7139;">—</span>&nbsp;delivered &nbsp;·&nbsp; <span id="kDeliveryRate" style="color:#64748b;">—</span> rate</div>
+        </div>
+
+
+        <div class="finance-kpi-card">
+          <div class="finance-kpi-top">
+            <span class="finance-kpi-title">Discounts Given</span>
+            <div class="finance-kpi-icon-box kpi-red"><i class="fa-solid fa-tag"></i></div>
+          </div>
+          <div class="finance-kpi-value" id="kDiscount">—</div>
+          <div class="finance-kpi-sub"><span id="kCoupons" style="font-weight:700;color:#dc2626;">—</span>&nbsp;coupons active</div>
+        </div>
+
+        <div class="finance-kpi-card">
+          <div class="finance-kpi-top">
+            <span class="finance-kpi-title">Catalog Inventory Value</span>
+            <div class="finance-kpi-icon-box kpi-amber"><i class="fa-solid fa-boxes-stacked"></i></div>
+          </div>
+          <div class="finance-kpi-value" id="kInventory">—</div>
+          <div class="finance-kpi-sub"><span id="kProducts" style="font-weight:700;color:#d97706;">—</span>&nbsp;products, <span id="kCollections" style="font-weight:600;">—</span>&nbsp;categories</div>
+        </div>
+
+        <div class="finance-kpi-card">
+          <div class="finance-kpi-top">
+            <span class="finance-kpi-title">Total Customers</span>
+            <div class="finance-kpi-icon-box kpi-teal"><i class="fa-solid fa-users"></i></div>
+          </div>
+          <div class="finance-kpi-value" id="kCustomers">—</div>
+          <div class="finance-kpi-sub"><span id="kTopCustomer" style="font-weight:700;color:#0d9488;">—</span></div>
+        </div>
+      </div>
+
+      <!-- ═══════════ ROW 2: Revenue Timeline + Category Doughnut ═══════════ -->
+      <div class="chart-grid-2-1">
+        <div class="analytics-card">
+          <div class="analytics-card-header">
+            <div class="analytics-card-title"><i class="fa-solid fa-chart-line" style="color:#0f7139;"></i> Revenue Earned & Orders Over Time</div>
+            <div class="tf-pills">
+              <button class="tf-btn" onclick="setTF('7d',this)">7 Days</button>
+              <button class="tf-btn" onclick="setTF('30d',this)">30 Days</button>
+              <button class="tf-btn active" onclick="setTF('all',this)">All Time</button>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartTimeline"></canvas></div>
+        </div>
+
+        <div class="analytics-card">
+          <div class="analytics-card-header">
+            <div class="analytics-card-title"><i class="fa-solid fa-chart-pie" style="color:#7c3aed;"></i> Revenue by Category</div>
+            <span id="catCount" style="font-size:12px;color:#64748b;font-weight:600;"></span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartCategory"></canvas></div>
+        </div>
+      </div>
+
+      <!-- ═══════════ ROW 3: Top Products + Status Bar + Payment Mix ═══════════ -->
+      <div class="chart-grid-2-1">
+        <div class="analytics-card">
+          <div class="analytics-card-header">
+            <div class="analytics-card-title"><i class="fa-solid fa-trophy" style="color:#f59e0b;"></i> Top Products by Revenue</div>
+            <a href="products.html" class="btn-pill" style="font-size:11.5px;padding:3px 8px;">View All</a>
+          </div>
+          <div class="leaderboard-list" id="leaderboard">
+            <div style="text-align:center;padding:30px;color:#94a3b8;"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>
+          </div>
+        </div>
+
+        <div class="analytics-card">
+          <div class="analytics-card-header">
+            <div class="analytics-card-title"><i class="fa-solid fa-chart-bar" style="color:#0284c7;"></i> Orders by Status & Payment</div>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartStatus"></canvas></div>
+        </div>
+      </div>
+
+      <!-- ═══════════ ROW 4: Top Customers + Coupon Usage ═══════════ -->
+      <div class="chart-grid-1-1">
+        <div class="analytics-card">
+          <div class="analytics-card-header">
+            <div class="analytics-card-title"><i class="fa-solid fa-crown" style="color:#f59e0b;"></i> Top Customers by Spend</div>
+            <a href="customers.html" class="btn-pill" style="font-size:11.5px;padding:3px 8px;">View All</a>
+          </div>
+          <div class="leaderboard-list" id="customerLeaderboard">
+            <div style="text-align:center;padding:20px;color:#94a3b8;"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>
+          </div>
+        </div>
+
+        <div class="analytics-card">
+          <div class="analytics-card-header">
+            <div class="analytics-card-title"><i class="fa-solid fa-ticket" style="color:#0f7139;"></i> Most Used Discount Coupons</div>
+            <a href="discounts.html" class="btn-pill" style="font-size:11.5px;padding:3px 8px;">Manage</a>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartCoupons"></canvas></div>
+        </div>
+      </div>
+
+      <!-- ═══════════ ROW 5: Full Orders Ledger Table ═══════════ -->
+      <div class="analytics-card" style="margin-bottom:40px;">
+        <div class="analytics-card-header">
+          <div class="analytics-card-title"><i class="fa-solid fa-receipt" style="color:#0f7139;"></i> Financial Orders Ledger <span id="ledgerCount" style="font-size:13px;font-weight:400;color:#64748b;margin-left:8px;"></span></div>
+          <a href="orders.html" class="btn-pill" style="font-size:12px;padding:4px 10px;">Manage Orders</a>
+        </div>
+        <div class="table-scroll-container">
+          <table class="shopify-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Date & Time</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Coupon Used</th>
+                <th>Discount (₹)</th>
+                <th>Payment Mode</th>
+                <th>Amount (₹)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody">
+              <tr><td colspan="9" style="text-align:center;padding:25px;color:#64748b;"><i class="fa-solid fa-spinner fa-spin"></i> Loading financial transactions...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/admin-bulk.js"></script>
+  <script src="../assets/js/admin-finance.js" defer></script>
+</body>
+</html>

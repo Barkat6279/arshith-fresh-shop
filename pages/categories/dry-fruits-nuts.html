@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="preconnect" href="https://cdn.shopify.com">
+    <script src="../../assets/js/android-runtime.js"></script>
+    <script src="../../assets/js/app-dialog.js"></script>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=auto">
+    <title>Dry Fruits & Nuts | Arshith Fresh</title>
+    <meta name="description" content="100% Premium Handpicked Dry Fruits & Nuts from Arshith Fresh.">
+
+    <!-- Twitter Metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@ArshithFresh">
+    <meta name="twitter:creator" content="@ArshithFresh">
+
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../../assets/css/style.css?v=10.0">
+    <link rel="stylesheet" href="../../assets/css/mobile-header.css">
+    <script src="../../assets/js/mobile-header.js" defer></script>
+    <link rel="stylesheet" href="../../assets/css/mobile-navigation.css">
+    <script src="../../assets/js/mobile-navigation.js" defer></script>
+    <link rel="stylesheet" href="../../assets/css/mobile-polish.css">
+    <script src="../../assets/js/mobile-polish.js" defer></script>
+    <script src="../../assets/js/security-transport.js"></script>
+    <script src="../../assets/js/newsletter.js" defer></script>
+    <script src="../../assets/js/auth-session.js"></script>
+    <link rel="stylesheet" href="../../assets/css/premium-theme.css">
+    <script src="../../assets/js/brand-theme.js" defer blocking="render"></script>
+</head>
+
+<body class="mobile-polish" data-mobile-page="listing">
+
+
+    <!-- Header / Navigation -->
+    <header class="main-header header-phase1">
+        <div class="header-container">
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <span class="menu-icon-bar"></span>
+                <span class="menu-icon-bar"></span>
+                <span class="menu-icon-bar"></span>
+            </button>
+
+            <div class="header-logo">
+                <a href="../../index.html">
+                    <img src="../../assets/images/Arshithlogo111_transparent.png"
+                        alt="Arshith Fresh Logo" class="logo-img"
+                        onerror="this.onerror=null; this.src='../../assets/images/Arshithlogo111_transparent.png';">
+                </a>
+            </div>
+
+            <nav class="desktop-nav">
+                <ul class="nav-links">
+                    <li><a href="../../index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="../collections.html" class="dropdown-trigger active">Collections <span class="arrow-down">▼</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="oils-natural-extracts.html">Oils</a></li>
+                            <li><a href="dry-fruits-nuts.html">Dry Fruits</a></li>
+                            <li><a href="dry-seeds.html">Dry Seeds</a></li>
+                            <li><a href="ghee-and-honey.html">Ghee and Honey</a></li>
+                            
+                            <li><a href="spice-powders-podulu.html">Spice Powders</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../seller.html">Become a Seller</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-bar-container">
+                    <form class="search-form" action="../collections.html" method="get">
+                        <input type="text" name="category" placeholder="Search products..." aria-label="Search">
+                        <button type="submit" class="search-submit" aria-label="Submit search">
+                            <svg class="icon icon-search" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="9" cy="9" r="6" />
+                                <line x1="14" y1="14" x2="19" y2="19" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+                <a href="../auth/login.html" class="action-btn login-btn" title="Log In">
+                    <svg class="icon icon-account" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </a>
+                <a href="javascript:void(0)" class="action-btn wishlist-btn" title="Wishlist" onclick="openWishlistModal()">
+                    <svg class="icon icon-heart" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                    <span class="wishlist-count" id="headerWishlistCount" style="display: none;">0</span>
+                </a>
+                <a href="../cart.html" class="action-btn cart-btn" title="Cart">
+                    <svg class="icon icon-cart" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="collections-page-wrapper">
+        
+        <!-- 1. CIRCLE NAVIGATION ICONS BAR -->
+        <div class="collections-top-nav-bar">
+            <div class="category-circle-row">
+                <a href="../collections.html?category=all" class="category-circle-item">
+                    <div class="circle-img-wrap"><img src="https://cdn.shopify.com/s/files/1/0858/0772/6869/collections/groceries_200x200_crop_center.jpg?v=1746965740" alt="All Products"></div>
+                    <span class="circle-title">All Products</span>
+                </a>
+                <a href="oils-natural-extracts.html" class="category-circle-item">
+                    <div class="circle-img-wrap"><img src="https://cdn.shopify.com/s/files/1/0858/0772/6869/files/WhatsApp_Image_2025-08-22_at_11.41.18_AM_1.jpg?v=1757334051&width=400" alt="Oils"></div>
+                    <span class="circle-title">Oils</span>
+                </a>
+                <a href="dry-fruits-nuts.html" class="category-circle-item active">
+                    <div class="circle-img-wrap"><img src="https://cdn.shopify.com/s/files/1/0858/0772/6869/collections/seeds_dry_fruits_nuts_webp_200x200_crop_center.jpg?v=1746963459" alt="Dry Fruits & Nuts"></div>
+                    <span class="circle-title">Dry Fruits &amp; Nuts</span>
+                </a>
+                <a href="dry-seeds.html" class="category-circle-item">
+                    <div class="circle-img-wrap"><img src="https://cdn.shopify.com/s/files/1/0858/0772/6869/collections/dry_seeds_200x200_crop_center.jpg?v=1746963515" alt="Seeds"></div>
+                    <span class="circle-title">Seeds</span>
+                </a>
+                <a href="ghee-and-honey.html" class="category-circle-item">
+                    <div class="circle-img-wrap"><img src="https://cdn.shopify.com/s/files/1/0858/0772/6869/collections/ghee_1_200x200_crop_center.jpg?v=1746964905" alt="Ghee & Honey"></div>
+                    <span class="circle-title">Ghee &amp; Honey</span>
+                </a>
+                
+                <a href="spice-powders-podulu.html" class="category-circle-item">
+                    <div class="circle-img-wrap"><img src="https://cdn.shopify.com/s/files/1/0858/0772/6869/collections/powders_200x200_crop_center.jpg?v=1743477019" alt="Spice Powders"></div>
+                    <span class="circle-title">Spice Powders</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 2. COLLECTION TITLE & BANNER SLIDER CAROUSEL -->
+        <div class="collection-hero-container">
+            <h1 class="collection-main-heading">Dry Fruits &amp; Nuts</h1>
+
+            <div class="category-featured-banner">
+                <img src="../../assets/images/banners/collection_dry_fruits_banner.jpg" alt="Why You Have to Buy Dry Fruits - Arshith Fresh">
+            </div>
+        </div>
+
+        <!-- 3. MAIN BODY WITH SIDEBAR FILTERS & PRODUCT GRID -->
+        <div class="collection-body-layout">
+            <aside class="sidebar-filter-pane">
+                <h3 class="filter-main-title">Filter:</h3>
+                <div class="filter-accordion-item">
+                    <div class="filter-accordion-header"><span>Availability</span> <span class="chevron-icon">v</span></div>
+                    <div class="filter-accordion-body">
+                        <label class="filter-checkbox-lbl"><input type="checkbox" checked> <span>In stock (8)</span></label>
+                        <label class="filter-checkbox-lbl"><input type="checkbox"> <span>Out of stock (0)</span></label>
+                    </div>
+                </div>
+                <div class="filter-accordion-item">
+                    <div class="filter-accordion-header"><span>Price</span> <span class="chevron-icon">v</span></div>
+                    <div class="filter-accordion-body">
+                        <p class="price-highest-text">The highest price is Rs. 2,485.00</p>
+                        <div class="price-input-row">
+                            <span class="currency-symbol">₹</span>
+                            <div class="price-input-box">
+                                <input type="number" placeholder="From" id="priceFromInput">
+                            </div>
+                            <div class="price-input-box">
+                                <input type="number" placeholder="To" id="priceToInput">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="filter-accordion-item">
+                    <div class="filter-accordion-header"><span>Quantity</span> <span class="chevron-icon">v</span></div>
+                    <div class="filter-accordion-body">
+                        <label class="filter-checkbox-lbl"><input type="checkbox"> <span>250g (4)</span></label>
+                        <label class="filter-checkbox-lbl"><input type="checkbox"> <span>500g (3)</span></label>
+                        <label class="filter-checkbox-lbl"><input type="checkbox"> <span>1kg (1)</span></label>
+                    </div>
+                </div>
+                <div class="filter-accordion-item">
+                    <div class="filter-accordion-header"><span>More filters</span> <span class="chevron-icon">v</span></div>
+                    <div class="filter-accordion-body">
+                        <label class="filter-checkbox-lbl"><input type="checkbox"> <span>Handpicked</span></label>
+                        <label class="filter-checkbox-lbl"><input type="checkbox"> <span>Premium Grade</span></label>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="collection-products-pane">
+                <div class="collection-top-meta">
+                    <div class="sort-wrap">
+                        <span>Sort by:</span>
+                        <select id="sortSelect" class="sort-select-box">
+                            <option value="featured" selected>Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Highest Rated</option>
+                        </select>
+                    </div>
+                    <span id="collectionProductCount" class="products-count-text">Loading products...</span>
+                </div>
+
+                <div class="collections-product-cards-grid" id="collectionsProductGrid"></div>
+            </section>
+        </div>
+    </main>
+
+
+
+    <!-- Footer Banner Image -->
+    <div class="footer-banner-wrapper">
+        <img src="../../assets/images/footer-banner-transparent.png" alt="Traditional Farmland & Buffalo Cart" class="footer-banner-img">
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <div class="footer-col brand-info">
+                <a href="../../index.html">
+                    <img src="../../assets/images/arshith_footer_logo.png" alt="Arshith Fresh Logo" class="brand-logo">
+                </a>
+                <p class="office-text"><strong>Corporate Office</strong><span>Bengaluru, Karnataka, India - 560076</span></p>
+                <div class="footer-newsletter">
+                    <h3 class="newsletter-title">SUBSCRIBE TO OUR NEWSLETTER</h3>
+                    <form class="newsletter-form" novalidate>
+                        <input type="email" placeholder="Enter your email address" autocomplete="email" required aria-label="Email address for our newsletter" class="footer-newsletter-input">
+                        <button type="submit" class="newsletter-send" aria-label="Subscribe to our newsletter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-col links-col">
+                <h3 class="footer-accordion-btn">SERVICES <span class="footer-arrow" aria-hidden="true">+</span></h3>
+                <ul class="footer-links-list">
+                    <li><a href="../about-us.html">About Us</a></li>
+                    <li><a href="../collections.html?category=all">Shop All</a></li>
+                    <li><a href="../blog.html">Blog</a></li>
+                    <li><a href="../franchise.html">Franchise</a></li>
+                    <li><a href="http://suntechorganization.com/" target="_blank" rel="noopener noreferrer">Suntech Solutions</a></li>
+                </ul>
+            </div>
+            <div class="footer-col links-col">
+                <h3 class="footer-accordion-btn">POLICIES <span class="footer-arrow" aria-hidden="true">+</span></h3>
+                <ul class="footer-links-list">
+                    <li><a href="../contact-us.html">Contact Us</a></li>
+                    <li><a href="../policies/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../policies/shipping-policy.html">Shipping Info</a></li>
+                    <li><a href="../policies/refund-policy.html">Returns & Refunds</a></li>
+                    <li><a href="../track-order.html">Track Your Order</a></li>
+                    <li><a href="../policies/terms-of-service.html">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col help-col">
+                <h3 class="footer-accordion-btn">NEED HELP?</h3>
+                <div class="help-box">
+                    <p class="help-item">📍 <span>Bengaluru, Karnataka, India - 560076</span></p>
+                    <p class="help-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7l8.500 6 8.500-6"/></svg><a href="mailto:support@arshithfresh.com">support@arshithfresh.com</a></p>
+                </div>
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/arshith_fresh" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg></a>
+                    <a href="https://www.facebook.com/61594498851912/" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2.5h-3a4.5 4.5 0 0 0-4.500 4.500v3H6.500v4h3v7.500h4V14h3l1-4h-4V7a1 1 0 0 1 1-1H17z"/></svg></a>
+                    <a href="https://twitter.com/ArshithFresh" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.500 4.200a9.900 9.900 0 0 1-3 1.400 4.300 4.300 0 0 0-7.500 2.900v1A10.200 10.200 0 0 1 3.300 5s-3.900 8.700 4.800 12.600a11.200 11.200 0 0 1-6.600 1.900c8.700 4.800 19.300 0 19.300-11.100l-.1-.8a7.500 7.500 0 0 0 1.800-3.400z"/></svg></a>
+                    <a href="https://www.linkedin.com/company/arshith-fresh-india-pvt-ltd/posts/?feedView=all" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8.500a5.500 5.500 0 0 1 5.500 5.500v7h-4v-7a1.500 1.500 0 0 0-3 0v7h-4v-7A5.500 5.500 0 0 1 16 8.500z"/><rect x="2.500" y="9.500" width="4" height="11.500"/><circle cx="4.500" cy="4.500" r="2"/></svg></a>
+                    <a href="https://www.youtube.com/@ArshithFresh" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.200l5 2.800-5 2.800z"/></svg></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="copyright-text">© 2026 Arshith Fresh India Pvt. Ltd. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Modals -->
+    <div class="product-modal-backdrop" id="productDetailModal">
+        <div class="product-modal-dialog">
+            <button class="modal-close-btn" id="productModalCloseBtn">&times;</button>
+            <div id="productModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="../../assets/js/locationModal.js"></script>
+    <script src="../../assets/js/script.js"></script>
+</body>
+
+</html>

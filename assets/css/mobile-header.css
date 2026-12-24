@@ -1,0 +1,282 @@
+/* UI: MOBILE HEADER */
+.phase1-menu-label {
+  display: none;
+}
+@media (max-width: 991px) {
+  .main-header.header-phase1 {
+    padding-bottom: 0 !important;
+  }
+  .main-header.header-phase1 .header-container {
+    display: grid !important;
+    grid-template-columns: 48px minmax(0, 1fr) 48px !important;
+    grid-template-areas: "menu logo account" "search search search" "location location location";
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 8px 12px 10px !important;
+    box-sizing: border-box !important;
+  }
+  .main-header.header-phase1 .desktop-nav {
+    display: none !important;
+  }
+  .main-header.header-phase1 .mobile-menu-btn {
+    grid-area: menu;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 1px solid var(--brand-teal) !important;
+    border-radius: 12px !important;
+    background: var(--brand-cream) !important;
+    color: var(--brand-teal) !important;
+    box-sizing: border-box !important;
+  }
+  .main-header.header-phase1 .header-logo {
+    grid-area: logo;
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  .main-header.header-phase1 .header-logo a {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 48px;
+  }
+  .main-header.header-phase1 .header-logo .logo-img {
+    width: clamp(144px, 44vw, 176px) !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .main-header.header-phase1 .header-actions {
+    grid-area: account;
+    display: flex !important;
+    justify-content: center !important;
+    width: 48px !important;
+    max-width: 48px !important;
+    margin: 0 !important;
+    gap: 0 !important;
+  }
+  .main-header.header-phase1 .header-actions > :not(.login-btn) {
+    display: none !important;
+  }
+  .main-header.header-phase1 .header-actions .login-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    max-width: 48px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 1px solid var(--brand-teal) !important;
+    border-radius: 12px !important;
+    background: var(--brand-cream) !important;
+    color: var(--brand-teal) !important;
+    box-sizing: border-box !important;
+  }
+  .main-header.header-phase1 .mobile-menu-btn svg,
+  .main-header.header-phase1 .header-actions .login-btn svg {
+    width: 26px !important;
+    height: 26px !important;
+    flex-shrink: 0;
+  }
+  .main-header.header-phase1 #mobileSearchExpandBar {
+    grid-area: search;
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    animation: none !important;
+  }
+  .main-header.header-phase1 .mobile-search-form {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    height: 48px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 0 0 12px !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    background: var(--brand-cream) !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+  .main-header.header-phase1 .mobile-search-form:focus-within {
+    box-shadow: none !important;
+    background: var(--brand-cream) !important;
+  }
+  .main-header.header-phase1 .mobile-search-form > svg {
+    width: 24px !important;
+    height: 24px !important;
+    flex: 0 0 24px;
+    color: var(--brand-teal) !important;
+  }
+  .main-header.header-phase1 .mobile-search-form input {
+    width: 0 !important;
+    min-width: 0 !important;
+    flex: 1 1 0 !important;
+    height: 48px !important;
+    font-size: 16px !important;
+    font-family: inherit !important;
+    font-weight: 500 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: var(--brand-teal) !important;
+  }
+  .main-header.header-phase1 .mobile-search-form input::placeholder {
+    font-size: 14px !important;
+    color: var(--brand-teal) !important;
+  }
+  .main-header.header-phase1 .mobile-search-submit-btn {
+    min-width: 64px !important;
+    height: 48px !important;
+    padding: 0 12px !important;
+    margin: 0 !important;
+    border-radius: 0 12px 12px 0 !important;
+    background: var(--brand-teal) !important;
+    color: var(--brand-cream) !important;
+    font:
+      600 14px "Plus Jakarta Sans",
+      sans-serif !important;
+  }
+  .main-header.header-phase1 .mobile-search-close-btn {
+    display: none !important;
+  }
+  .main-header.header-phase1 #headerLocationBtn {
+    grid-area: location;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .main-header.header-phase1 .search-suggestions-dropdown {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .mobile-drawer.header-phase1-drawer {
+    width: calc(100vw - 32px) !important;
+    max-width: 320px !important;
+    left: 0 !important;
+    height: var(--app-viewport-height) !important;
+    max-height: var(--app-viewport-height) !important;
+    transform: translateX(-105%);
+    visibility: hidden;
+    z-index: 100002 !important;
+    transition: none !important;
+    box-sizing: border-box;
+  }
+  .mobile-drawer.header-phase1-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  .drawer-overlay.header-phase1-overlay {
+    z-index: 100001 !important;
+    transition: none !important;
+  }
+  .header-phase1-drawer .drawer-header {
+    padding: 12px 16px;
+  }
+  .header-phase1-drawer .drawer-close-btn {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .header-phase1-drawer .drawer-body {
+    padding: 12px 16px;
+    min-height: 0;
+  }
+  .header-phase1-drawer .drawer-nav-links {
+    gap: 4px;
+  }
+  .header-phase1-drawer .drawer-nav-links a {
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 12px 0;
+    font:
+      600 15px/24px "Plus Jakarta Sans",
+      sans-serif;
+  }
+  .header-phase1-drawer .phase1-drawer-shortcuts {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--brand-teal);
+    margin-top: 12px;
+    padding-top: 8px;
+  }
+  .header-phase1-drawer .phase1-menu-shortcut {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px;
+    width: 100% !important;
+    min-width: 48px !important;
+    max-width: none !important;
+    min-height: 48px !important;
+    height: auto !important;
+    padding: 10px 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--brand-teal) !important;
+    text-decoration: none;
+  }
+  .header-phase1-drawer .phase1-menu-shortcut svg {
+    width: 26px !important;
+    height: 26px !important;
+    flex: 0 0 26px;
+  }
+  .header-phase1-drawer .phase1-menu-label {
+    display: inline;
+    font:
+      600 15px/24px "Plus Jakarta Sans",
+      sans-serif;
+  }
+  .header-phase1-drawer .cart-count,
+  .header-phase1-drawer .wishlist-count {
+    position: static !important;
+    margin-left: auto;
+    min-width: 22px;
+    min-height: 22px;
+    border-radius: 11px;
+    background: var(--brand-teal);
+    color: var(--brand-cream);
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+  .main-header.header-phase1 :is(button, a, input):focus-visible,
+  .header-phase1-drawer :is(button, a):focus-visible {
+    outline: 2px solid var(--brand-teal);
+    outline-offset: 2px;
+  }
+}

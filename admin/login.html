@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Admin Login - Arshith Fresh</title>
+  
+  <!-- Link to the shared admin design system stylesheet -->
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <!-- Google Fonts: Inter for clean, modern dashboard typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="../assets/js/security-transport.js"></script>
+    <script src="../assets/js/app-dialog.js"></script>
+    <script src="../assets/js/auth-session.js"></script>
+  <link rel="stylesheet" href="../assets/css/admin-responsive.css">
+  <link rel="stylesheet" href="../assets/css/admin-mobile.css">
+  <script src="../assets/js/admin-layout.js" defer></script>
+  <script src="../assets/js/admin-mobile.js" defer></script>
+</head>
+<body class="login-page-body">
+
+  <main class="login-card">
+    
+    <!-- Brand Logo and Header -->
+    <header class="login-brand-header">
+      <div class="login-brand-logo"></div>
+      <h1>Admin sign in</h1>
+      <p>Manage your orders, products and customers.</p>
+    </header>
+
+    <!-- Error Alert Box (Hidden by default, shown by JavaScript if validation fails) -->
+    <div id="errorBanner" class="error-banner" role="alert" aria-live="polite">
+      <!-- Dynamic error message injected via JavaScript -->
+    </div>
+
+    <!-- Login Form -->
+    <form id="adminLoginForm" novalidate>
+      
+      <!-- Email Input Field -->
+      <div class="form-group">
+        <label for="adminEmail" class="form-label">Admin email or username</label>
+        <input 
+          type="text" 
+          id="adminEmail" 
+          name="email" 
+          class="form-control" 
+          placeholder="Email or username" 
+          autocomplete="username"
+          autocapitalize="none"
+          autocorrect="off"
+          spellcheck="false"
+          required
+        >
+      </div>
+
+      <!-- Password Input Field -->
+      <div class="form-group">
+        <label for="adminPassword" class="form-label">Password</label>
+        <input 
+          type="password" 
+          id="adminPassword" 
+          name="password" 
+          class="form-control" 
+          placeholder="••••••••••••" 
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <!-- Submit Button -->
+      <div class="form-group" style="margin-top: 24px; margin-bottom: 0;">
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">
+          <span>Sign in</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"></path>
+            <path d="M12 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+      <p style="margin: 16px 0 0; text-align: center;">
+        <a href="../pages/auth/forgot-password.html?admin=1" style="display: inline-block; padding: 10px; color: inherit; font-size: 14px; text-decoration: underline;">Forgot password?</a>
+      </p>
+
+    </form>
+
+  </main>
+  <script>
+    // 1. Grab references to the HTML elements
+    const loginForm = document.getElementById('adminLoginForm');
+    const emailInput = document.getElementById('adminEmail');
+    const passwordInput = document.getElementById('adminPassword');
+    const errorBanner = document.getElementById('errorBanner');
+
+    loginForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      const button = loginForm.querySelector('button[type="submit"]');
+      if (button.disabled) return;
+      if (!email || !password) return showError('Enter your email or username and password.');
+      hideError();
+      document.activeElement?.blur();
+      const label = button.innerHTML;
+      button.textContent = 'Signing in...';
+      button.disabled = true;
+      try {
+        const data = await StoreSession.request('login', { email, password });
+        const user = await StoreSession.accept(data);
+        location.replace(StoreSession.destination(user));
+      } catch (error) {
+        showError(error.message);
+        button.innerHTML = label;
+        button.disabled = false;
+      }
+    });
+
+    document.addEventListener('session-slow', () => {
+      const button = loginForm.querySelector('button[type="submit"]');
+      if (button.disabled) button.textContent = 'Waking up the server...';
+    });
+
+    // Helper function: Display error message banner
+    function showError(message) {
+      errorBanner.textContent = message;
+      errorBanner.style.display = 'block';
+    }
+
+    // Helper function: Hide error banner
+    function hideError() {
+      errorBanner.textContent = '';
+      errorBanner.style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>

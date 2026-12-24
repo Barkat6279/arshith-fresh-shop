@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Discounts & Coupons - Arshith Fresh Admin</title>
+  
+  <!-- Shared Admin Theme Stylesheet -->
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* KPI Stats Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 500px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color, #e1e3e5);
+      border-radius: var(--radius-md, 8px);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+    }
+    .kpi-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .kpi-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .kpi-icon-green { background: #e8f5e9; color: #0f7139; }
+    .kpi-icon-blue { background: #e0f2fe; color: #0284c7; }
+    .kpi-icon-purple { background: #f3e8ff; color: #9333ea; }
+    .kpi-icon-amber { background: #fef3c7; color: #d97706; }
+
+    /* Coupon Code Badge in Table */
+    .coupon-code-pill {
+      font-family: 'Courier New', monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f7139;
+      background: #e8f5e9;
+      border: 1px dashed #0f7139;
+      padding: 5px 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .copy-coupon-btn {
+      background: none;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      font-size: 12px;
+      padding: 2px 4px;
+      border-radius: 3px;
+      transition: all 0.15s;
+    }
+    .copy-coupon-btn:hover {
+      color: #0f7139;
+      background: #d1fae5;
+    }
+
+    /* Discount Value Tag */
+    .discount-percent-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f7139;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .action-btn-sm {
+      background: #ffffff;
+      border: 1px solid #d2d5d8;
+      border-radius: 4px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 12px;
+      color: #4a4d50;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .action-btn-sm:hover {
+      background: #f1f2f4;
+      color: #1a1a1a;
+    }
+    .action-btn-danger:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #dc2626;
+    }
+
+    /* Table Container Styling */
+    .data-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color, #e1e3e5);
+      border-radius: var(--radius-md, 8px);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      margin-bottom: 50px;
+      overflow: hidden;
+    }
+
+    .table-scroll-container {
+      overflow-x: auto;
+      max-width: 100%;
+      width: 100%;
+    }
+
+    /* Modal Form Styles */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(3px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      overflow: hidden;
+      animation: modalSlide 0.2s ease-out;
+    }
+    @keyframes modalSlide {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-header h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 0;
+    }
+    .modal-close-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: #64748b;
+    }
+    .modal-body {
+      padding: 20px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+      box-sizing: border-box;
+    }
+    .form-control:focus {
+      border-color: #0f7139;
+      box-shadow: 0 0 0 3px rgba(15, 113, 57, 0.12);
+    }
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background: #f8fafc;
+    }
+  </style>
+    <script src="../assets/js/security-transport.js"></script>
+    <script src="../assets/js/app-dialog.js"></script>
+    <script src="../assets/js/auth-session.js"></script>
+  <link rel="stylesheet" href="../assets/css/admin-responsive.css">
+  <link rel="stylesheet" href="../assets/css/admin-mobile.css">
+  <script src="../assets/js/admin-layout.js" defer></script>
+  <script src="../assets/js/admin-mobile.js" defer></script>
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. GLOBAL TOP HEADER
+       ========================================================================= -->
+  <header class="global-topbar">
+    <div class="topbar-left">
+      <div class="shopify-logo">
+        <svg viewBox="0 0 109.5 124.5">
+          <path d="M74.7 14.1c-.2 0-.4.1-.5.1-.2-.8-.6-1.5-1.1-2.2-2.1-2.9-5.7-4.4-10.7-4.4-1.2 0-2.5.1-3.7.4-4.8 1.1-9.4 3.9-13.6 8.3-3 3.1-6.1 7.6-7.8 11.2-.8 1.7-1.5 3.3-2.1 4.7l-15.6 4.8c-4.8 1.5-5 1.9-5.6 6.9L.1 113.1c-.5 4.3 2.5 8 6.8 8.4.4 0 .9 0 1.3-.1l74-15.3c4.5-.9 7.7-4.9 7.4-9.5l-14.9-82.5z"/>
+        </svg>
+        <span>admin</span>
+      </div>
+    </div>
+
+    <!-- Center Global Search with CTRL K -->
+    <div class="topbar-center">
+      <div class="search-box-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="adminGlobalSearch" class="global-search-input" placeholder="Search coupons, products, orders...">
+        <span class="kbd-shortcut">CTRL K</span>
+      </div>
+    </div>
+
+    <!-- Right Header Actions -->
+    <div class="topbar-right">
+      <a href="../index.html" class="view-store-btn" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        <span>View Store</span>
+      </a>
+
+      <button class="notification-btn" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        
+      </button>
+
+      <div class="store-profile-dropdown">
+        <div class="store-avatar">AF</div>
+        <span class="store-name-text">Arshith Fresh</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. APP LAYOUT (SIDEBAR + MAIN CONTENT)
+       ========================================================================= -->
+  <div class="app-container">
+
+    <!-- Left Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="sidebar-menu">
+        
+        <!-- Dashboard -->
+        <a href="dashboard.html" class="menu-item">
+          <div class="menu-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+            <span>Dashboard</span>
+          </div>
+        </a>
+
+
+        <!-- Orders -->
+        <a href="orders.html" class="menu-item">
+          <div class="menu-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span>Orders</span>
+          </div>
+          <span class="badge-count" id="sidebarOrdersBadge" hidden></span>
+        </a>
+
+        <!-- Products -->
+        <a href="products.html" class="menu-item">
+          <div class="menu-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16.5 9.4 7.55 4.24a1.78 1.78 0 0 0-2.5 1.55v12.42a1.78 1.78 0 0 0 2.5 1.55L16.5 14.6a1.78 1.78 0 0 0 0-3.2z"></path></svg>
+            <span>Products</span>
+          </div>
+        </a>
+
+        <!-- Submenu Links for Products -->
+        <div class="submenu-list">
+          <a href="collections.html" class="submenu-item">Collections / Categories</a>
+          <a href="inventory.html" class="submenu-item">Inventory</a>
+        </div>
+
+        <!-- Customers -->
+        <a href="customers.html" class="menu-item">
+          <div class="menu-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+            <span>Customers</span>
+          </div>
+        </a>
+
+        <!-- Discounts / Coupons (Active) -->
+        <a href="discounts.html" class="menu-item active">
+          <div class="menu-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+            <span>Discounts</span>
+          </div>
+        </a>
+
+        <!-- Home Page Banners -->
+        
+        <!-- Delivery Charges -->
+        <a href="delivery-settings.html" class="menu-item">
+          <div class="menu-item-left">
+            <i class="fa-solid fa-truck-fast" style="font-size:15px; color:#0f7139;"></i>
+            <span>Delivery Charges</span>
+          </div>
+        </a>
+
+        <a href="banners.html" class="menu-item">
+          <div class="menu-item-left">
+            <i class="fa-solid fa-image" style="font-size:16px;"></i>
+            <span>Home Page Banners</span>
+          </div>
+        </a>
+
+        <!-- Reviews -->
+        <a href="reviews.html" class="menu-item">
+          <div class="menu-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <span>Reviews</span>
+          </div>
+          <span class="badge-count" id="sidebarCouponsBadge" style="background:#0f7139; color:#fff;" hidden></span>
+        </a>
+
+      </div>
+
+      <!-- Server Status -->
+      <div class="sidebar-bottom">
+        <div style="padding: 10px 14px; background: #e2e8f0; border-radius: 6px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: #334155;">
+          <div style="width: 8px; height: 8px; border-radius: 50%; background: #22c55e;"></div>
+          </div>
+      </div>
+    </aside>
+
+    <!-- =======================================================================
+         3. MAIN VIEWPORT - DISCOUNTS & COUPONS MANAGEMENT
+         ======================================================================= -->
+    <main class="main-viewport">
+      
+      <!-- Top Action Bar -->
+      <div class="page-top-header">
+        <div class="page-title-row">
+          <h1>Discounts & Coupons</h1>
+          <p style="margin: 4px 0 0 0; font-size: 13px; color: #64748b;">Manage tiered discount promo codes applicable during cart & checkout.</p>
+        </div>
+
+        <div class="page-action-buttons">
+          <button class="btn-pill" onclick="fetchCoupons()"><i class="fa-solid fa-rotate"></i> Refresh</button>
+          <button class="btn-pill btn-pill-primary" onclick="openAddCouponModal()"><i class="fa-solid fa-plus"></i> Create Coupon</button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-title">Total Coupons</div>
+            <div class="kpi-value" id="kpiTotalCoupons"></div>
+          </div>
+          <div class="kpi-icon-box kpi-icon-green"><i class="fa-solid fa-tags"></i></div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-title">Active Discounts</div>
+            <div class="kpi-value" id="kpiActiveCoupons"></div>
+          </div>
+          <div class="kpi-icon-box kpi-icon-blue"><i class="fa-solid fa-circle-check"></i></div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-title">Min Order Start</div>
+            <div class="kpi-value" id="kpiMinOrder"></div>
+          </div>
+          <div class="kpi-icon-box kpi-icon-amber"><i class="fa-solid fa-cart-shopping"></i></div>
+        </div>
+      </div>
+
+      <!-- Main Data Card with Table -->
+      <div class="data-card">
+        
+        <!-- Search Bar -->
+        <div class="card-filter-bar" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid #edf2f7;">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1;">
+            <div class="table-search-input-box" style="max-width: 380px; min-width: 260px; margin: 0; display: flex; align-items: center; gap: 8px; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 12px; background: #fff;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="couponSearchInput" placeholder="Search coupons by code or description..." oninput="applyFilters()" style="border: none; outline: none; width: 100%; font-size: 13.5px; font-family: inherit;">
+            </div>
+          </div>
+
+          <div id="couponsCountBadge" style="font-size: 12.5px; font-weight: 600; color: #64748b; white-space: nowrap;">
+            
+          </div>
+        </div>
+
+        <!-- Sticky / Floating Bulk Actions Toolbar -->
+        <div id="bulkActionsBar" class="bulk-actions-bar">
+          <div class="bulk-selection-info">
+            <span class="bulk-selection-badge"><i class="fa-solid fa-check"></i> <span id="bulkSelectedCount">0</span> selected</span>
+          </div>
+          <div class="bulk-action-buttons">
+            <button type="button" class="btn-bulk-action" onclick="bulkToggleCouponActive(true)"><i class="fa-solid fa-circle-check"></i> Mark Active</button>
+            <button type="button" class="btn-bulk-action" onclick="bulkToggleCouponActive(false)"><i class="fa-solid fa-circle-xmark"></i> Mark Inactive</button>
+            <button type="button" class="btn-bulk-action" onclick="exportCouponsCSV()"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+            <button type="button" class="btn-bulk-action btn-bulk-danger" onclick="bulkDeleteCoupons()"><i class="fa-solid fa-trash"></i> Delete Selected</button>
+            <button type="button" class="btn-bulk-close" onclick="deselectAllCoupons()" title="Deselect All"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+
+        <!-- Scrollable Coupons Table -->
+        <div class="table-scroll-container">
+          <table class="shopify-table">
+            <thead>
+              <tr>
+                <th style="width: 40px;"><input type="checkbox" id="selectAllCheckbox"></th>
+                <th>Coupon Code</th>
+                <th>Discount Rate</th>
+                <th>Min Order Requirement</th>
+                <th>Offer Description</th>
+                <th>Status</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="couponsTableBody">
+              <tr>
+                <td colspan="7" style="text-align: center; padding: 30px; color: #64748b;">
+                  <i class="fa-solid fa-spinner fa-spin"></i> Loading coupons...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       4. CREATE / EDIT COUPON MODAL
+       ========================================================================= -->
+  <div id="couponModal" class="modal-overlay" onclick="closeCouponModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="modalTitle">Create New Discount Coupon</h3>
+        <button type="button" class="modal-close-btn" onclick="closeCouponModal()">&times;</button>
+      </div>
+      
+      <form id="couponForm" onsubmit="handleSaveCoupon(event)">
+        <input type="hidden" id="couponEditId">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="formCouponCode">Coupon Code *</label>
+            <input type="text" id="formCouponCode" required placeholder="e.g. SAVE25, FESTIVE20" class="form-control" style="text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">
+            <span style="font-size: 11.5px; color: #64748b;">Code that customers enter at checkout (letters & numbers only).</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="formDiscountPercent">Discount Percentage (%) *</label>
+              <input type="number" id="formDiscountPercent" required min="1" max="100" placeholder="e.g. 20" class="form-control">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="formMinOrder">Min Order Amount (₹) *</label>
+              <input type="number" id="formMinOrder" required min="0" placeholder="e.g. 5000" class="form-control">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="formDescription">Offer Title / Description</label>
+            <input type="text" id="formDescription" placeholder="e.g. 20% OFF on orders above ₹5,000" class="form-control">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="formEndDate">End Date (optional)</label>
+            <input type="date" id="formEndDate" class="form-control" aria-describedby="formEndDateHelp">
+            <span id="formEndDateHelp" style="font-size: 11.5px; color: #64748b;">The code works until the end of this day. Leave it empty for no end date.</span>
+          </div>
+
+          <div class="form-group">
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: #1e293b; cursor: pointer;">
+              <input type="checkbox" id="formIsActive" checked style="width: 18px; height: 18px; accent-color: #0f7139;">
+              <span>Active (Available for customer checkout immediately)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-pill" onclick="closeCouponModal()">Cancel</button>
+          <button type="submit" class="btn-pill btn-pill-primary" id="saveCouponBtn">Save Coupon</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script src="../assets/js/admin-bulk.js"></script>
+  <script>
+    const API_BASE = window.storeApiOrigin + '/api';
+    let allCoupons = [];
+    const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+    const bulkBar = document.getElementById('bulkActionsBar');
+    const bulkCountSpan = document.getElementById('bulkSelectedCount');
+
+    let tableLoaded = false;
+    async function fetchCoupons() {
+      const tbody = document.getElementById('couponsTableBody');
+      try {
+        if (!tableLoaded) tbody.innerHTML = '<tr><td colspan="7">Loading discounts…</td></tr>';
+        
+        const res = await fetch(`${API_BASE}/coupons/all`);
+        if (!res.ok) throw new Error();
+        allCoupons = await res.json();
+        
+        updateKPIs();
+        applyFilters();
+        updateSelectionState();
+        tableLoaded = true;
+      } catch (err) {
+        AdminMobile.tableError(tbody,7, 'Could not load discounts.', fetchCoupons, tableLoaded);
+      }
+    }
+
+    const endDay = c => AdminMobile.dayKey(c.expiresAt || c.expiryDate || c.endDate);
+    const hasEnded = c => { const day = endDay(c); return Boolean(day) && day < AdminMobile.dayKey(new Date()); };
+
+    function updateKPIs() {
+      const total = allCoupons.length;
+      const active = allCoupons.filter(c => c.isActive !== false && !hasEnded(c)).length;
+      const minOrders = allCoupons.map(c => c.minOrderAmount || 0).filter(n => n > 0);
+      const minOrderStart = minOrders.length > 0 ? Math.min(...minOrders) : null;
+
+      document.getElementById('kpiTotalCoupons').textContent = total;
+      document.getElementById('kpiActiveCoupons').textContent = active;
+      document.getElementById('kpiMinOrder').textContent = AdminMobile.formatMoney(minOrderStart);
+      
+      const badge = document.getElementById('sidebarCouponsBadge');
+      if (badge) { badge.textContent = active || ''; badge.hidden = !active; }
+    }
+
+    function applyFilters() {
+      const term = (document.getElementById('couponSearchInput').value || '').toLowerCase().trim();
+
+      const filtered = allCoupons.filter(c => {
+        return !term || (c.code || '').toLowerCase().includes(term) || (c.description || '').toLowerCase().includes(term);
+      });
+
+      document.getElementById('couponsCountBadge').textContent = `Showing ${filtered.length} of ${allCoupons.length} coupons`;
+      renderCouponsTable(filtered);
+      updateSelectionState();
+    }
+
+    document.getElementById('couponsTableBody').addEventListener('click',event => {
+      const row = event.target.closest('tr[data-id]');
+      if (!row) return;
+      if (event.target.closest('[data-coupon-copy]')) copyCode(row.dataset.code);
+      if (event.target.closest('[data-coupon-edit]')) openEditCouponModal(row.dataset.id);
+      if (event.target.closest('[data-coupon-delete]')) deleteCoupon(row.dataset.id,row.dataset.code);
+    });
+    function renderCouponsTable(coupons) {
+      const tbody = document.getElementById('couponsTableBody');
+      tbody.innerHTML = '';
+
+      if (!coupons || coupons.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 35px; color: #64748b;"><i class="fa-solid fa-tags" style="font-size:24px; margin-bottom:8px; display:block; opacity:0.6;"></i>No coupons found. Click "+ Create Coupon" to add one.</td></tr>`;
+        updateSelectionState();
+        return;
+      }
+
+      coupons.forEach(c => {
+        const tr = document.createElement('tr');
+        const expiry = endDay(c);
+        const expired = hasEnded(c);
+        const isActive = c.isActive !== false && !expired;
+        const statusPill = isActive 
+          ? `<span class="status-pill active"><i class="fa-solid fa-check" style="font-size:10px; margin-right:4px;"></i>Active</span>`
+          : `<span class="status-pill draft">${expired ? 'Expired' : 'Inactive'}</span>`;
+
+        tr.dataset.id = c._id || c.code;
+        tr.dataset.code = c.code;
+        tr.dataset.discount = c.discountPercent;
+        tr.dataset.minOrder = c.minOrderAmount || 0;
+        tr.dataset.desc = c.description || '';
+        tr.dataset.status = isActive ? 'Active' : expired ? 'Expired' : 'Inactive';
+        tr.dataset.ends = expiry || '';
+
+        tr.innerHTML = `
+          <td><input type="checkbox" class="custom-checkbox row-checkbox" value="${AdminMobile.escapeHtml(c._id || c.code)}"></td>
+          <td>
+            <div class="coupon-code-pill">
+              <span>${AdminMobile.escapeHtml(c.code)}</span>
+              <button type="button" class="copy-coupon-btn" data-coupon-copy title="Copy code">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+          </td>
+          <td><span class="discount-percent-tag">${AdminMobile.escapeHtml(c.discountPercent)}% OFF</span></td>
+          <td><strong>₹${(c.minOrderAmount || 0).toLocaleString('en-IN')}</strong></td>
+          <td style="color: #334155; font-size: 13px;">${AdminMobile.escapeHtml(c.description || '')}${expiry ? `<div class="am-muted">${expired ? 'Ended' : 'Ends'} ${AdminMobile.formatDate(expiry)}</div>` : ''}</td>
+          <td>${statusPill}</td>
+          <td style="text-align: right;">
+            <button class="action-btn-sm" data-coupon-edit title="Edit Coupon">
+              <i class="fa-solid fa-pen"></i> Edit
+            </button>
+            <button class="action-btn-sm action-btn-danger" data-coupon-delete title="Delete Coupon">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      attachRowCheckboxListeners();
+    }
+
+    function attachRowCheckboxListeners() {
+      const tbody = document.getElementById('couponsTableBody');
+      const rowCheckboxes = tbody.querySelectorAll('.row-checkbox');
+      rowCheckboxes.forEach(cb => {
+        cb.addEventListener('change', () => {
+          const row = cb.closest('tr');
+          if (cb.checked) row.classList.add('row-selected');
+          else row.classList.remove('row-selected');
+          updateSelectionState();
+        });
+      });
+    }
+
+    function getSelectedRows() {
+      const tbody = document.getElementById('couponsTableBody');
+      const selected = [];
+      tbody.querySelectorAll('.row-checkbox:checked').forEach(cb => {
+        const row = cb.closest('tr');
+        selected.push({
+          id: cb.value,
+          code: row.dataset.code,
+          discount: row.dataset.discount,
+          minOrder: row.dataset.minOrder,
+          desc: row.dataset.desc,
+          status: row.dataset.status,
+          ends: row.dataset.ends
+        });
+      });
+      return selected;
+    }
+
+    function updateSelectionState() {
+      const tbody = document.getElementById('couponsTableBody');
+      const selected = getSelectedRows();
+      const count = selected.length;
+      const allCheckboxes = tbody.querySelectorAll('.row-checkbox');
+
+      if (count > 0) {
+        bulkCountSpan.textContent = count;
+        bulkBar.classList.add('active');
+      } else {
+        bulkBar.classList.remove('active');
+      }
+
+      if (selectAllCheckbox) {
+        if (allCheckboxes.length > 0 && count === allCheckboxes.length) {
+          selectAllCheckbox.checked = true;
+          selectAllCheckbox.indeterminate = false;
+        } else if (count > 0) {
+          selectAllCheckbox.checked = false;
+          selectAllCheckbox.indeterminate = true;
+        } else {
+          selectAllCheckbox.checked = false;
+          selectAllCheckbox.indeterminate = false;
+        }
+      }
+    }
+
+    if (selectAllCheckbox) {
+      selectAllCheckbox.addEventListener('change', function() {
+        const tbody = document.getElementById('couponsTableBody');
+        const isChecked = this.checked;
+        const allCheckboxes = tbody.querySelectorAll('.row-checkbox');
+        allCheckboxes.forEach(cb => {
+          cb.checked = isChecked;
+          const row = cb.closest('tr');
+          if (isChecked) row.classList.add('row-selected');
+          else row.classList.remove('row-selected');
+        });
+        updateSelectionState();
+      });
+    }
+
+    function deselectAllCoupons() {
+      const tbody = document.getElementById('couponsTableBody');
+      if (selectAllCheckbox) {
+        selectAllCheckbox.checked = false;
+        selectAllCheckbox.indeterminate = false;
+      }
+      tbody.querySelectorAll('.row-checkbox').forEach(cb => {
+        cb.checked = false;
+        cb.closest('tr').classList.remove('row-selected');
+      });
+      updateSelectionState();
+    }
+
+    async function bulkToggleCouponActive(isActive) {
+      const selected = getSelectedRows();
+      if (selected.length === 0) return;
+
+      const ids = selected.map(c => c.id);
+      try {
+        const res = await fetch(`${API_BASE}/coupons/bulk-status`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', 'x-admin-dev': 'true' },
+          body: JSON.stringify({ ids, isActive })
+        });
+
+        if (res.ok) {
+          AdminToast.show(`Updated status for ${ids.length} coupon(s)!`, 'success');
+          deselectAllCoupons();
+          fetchCoupons();
+        } else {
+          AdminToast.show('Failed to update coupons', 'error');
+        }
+      } catch (e) {
+        AdminToast.show('Error updating coupons', 'error');
+      }
+    }
+
+    function exportCouponsCSV() {
+      const selected = getSelectedRows();
+      if (selected.length === 0) return;
+
+      const headers = ['Coupon Code', 'Discount Percent (%)', 'Min Order Requirement (₹)', 'Description', 'End Date', 'Status'];
+      const rows = selected.map(c => [c.code, `${c.discount}%`, `₹${c.minOrder}`, c.desc, c.ends || 'No end date', c.status]);
+      AdminExport.downloadCSV('coupons_export', headers, rows);
+    }
+
+    async function bulkDeleteCoupons() {
+      const selected = getSelectedRows();
+      if (selected.length === 0) return;
+
+      if (!(await appConfirm(`⚠️ Permanently delete ${selected.length} selected coupon(s)?`))) return;
+
+      const ids = selected.map(c => c.id);
+      try {
+        const res = await fetch(`${API_BASE}/coupons/bulk-delete`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-admin-dev': 'true' },
+          body: JSON.stringify({ ids })
+        });
+
+        if (res.ok) {
+          AdminToast.show(`Successfully deleted ${ids.length} coupon(s)!`, 'success');
+          deselectAllCoupons();
+          fetchCoupons();
+        } else {
+          AdminToast.show('Failed to delete coupons', 'error');
+        }
+      } catch (e) {
+        AdminToast.show('Error deleting coupons', 'error');
+      }
+    }
+
+    function copyCode(code) {
+      navigator.clipboard.writeText(code);
+      alert(`Copied "${code}" to clipboard!`);
+    }
+
+    // Modal Handlers
+    function openAddCouponModal() {
+      document.getElementById('modalTitle').textContent = 'Create New Discount Coupon';
+      document.getElementById('couponEditId').value = '';
+      document.getElementById('formCouponCode').value = '';
+      document.getElementById('formCouponCode').disabled = false;
+      document.getElementById('formDiscountPercent').value = '';
+      document.getElementById('formMinOrder').value = '';
+      document.getElementById('formDescription').value = '';
+      setEndDate('');
+      document.getElementById('formIsActive').checked = true;
+      document.getElementById('couponModal').classList.add('active');
+    }
+
+    // Past days cannot be picked, but an ended coupon keeps its own old day.
+    function setEndDate(day) {
+      const input = document.getElementById('formEndDate');
+      const today = AdminMobile.dayKey(new Date());
+      input.min = day && day < today ? day : today;
+      input.value = day;
+    }
+
+    function openEditCouponModal(idOrCode) {
+      const coupon = allCoupons.find(c => c._id === idOrCode || c.code === idOrCode);
+      if (!coupon) return;
+
+      document.getElementById('modalTitle').textContent = `Edit Coupon "${coupon.code}"`;
+      document.getElementById('couponEditId').value = coupon._id || '';
+      document.getElementById('formCouponCode').value = coupon.code;
+      document.getElementById('formDiscountPercent').value = coupon.discountPercent;
+      document.getElementById('formMinOrder').value = coupon.minOrderAmount || 0;
+      document.getElementById('formDescription').value = coupon.description || '';
+      setEndDate(endDay(coupon) || '');
+      document.getElementById('formIsActive').checked = coupon.isActive !== false;
+      document.getElementById('couponModal').classList.add('active');
+    }
+
+    function closeCouponModal(e) {
+      if (e && e.target && e.target.id !== 'couponModal' && !e.target.classList.contains('modal-close-btn') && !e.target.classList.contains('btn-pill')) return;
+      document.getElementById('couponModal').classList.remove('active');
+    }
+
+    async function handleSaveCoupon(e) {
+      e.preventDefault();
+      const saveBtn = document.getElementById('saveCouponBtn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving...';
+
+      const id = document.getElementById('couponEditId').value;
+      const code = document.getElementById('formCouponCode').value.trim().toUpperCase();
+      const discountPercent = Number(document.getElementById('formDiscountPercent').value);
+      const minOrderAmount = Number(document.getElementById('formMinOrder').value);
+      const description = document.getElementById('formDescription').value.trim();
+      const isActive = document.getElementById('formIsActive').checked;
+
+      const expiresAt = document.getElementById('formEndDate').value || null;
+
+      const payload = { code, discountPercent, minOrderAmount, description, isActive, expiresAt };
+
+      try {
+        const url = id ? `${API_BASE}/coupons/${id}` : `${API_BASE}/coupons`;
+        const method = id ? 'PUT' : 'POST';
+
+        const res = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to save coupon');
+
+        alert(id ? 'Coupon updated successfully!' : 'Coupon created successfully!');
+        closeCouponModal();
+        fetchCoupons();
+      } catch (err) {
+        alert('Error: ' + err.message);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save Coupon';
+      }
+    }
+
+    async function deleteCoupon(id, code) {
+      if (!(await appConfirm(`Are you sure you want to delete coupon "${code}"?`))) return;
+
+      try {
+        if (!id || id.startsWith('mock_')) {
+          alert('Cannot delete this item.');
+          return;
+        }
+        const res = await fetch(`${API_BASE}/coupons/${id}`, { method: 'DELETE' });
+        if (!res.ok) throw new Error('Could not delete coupon');
+        alert('Coupon deleted successfully!');
+        fetchCoupons();
+      } catch (err) {
+        alert('Error deleting coupon: ' + err.message);
+      }
+    }
+
+    // Global Search & CTRL+K Event Listeners
+    const topGlobalSearch = document.getElementById('adminGlobalSearch');
+    if (topGlobalSearch) {
+      topGlobalSearch.addEventListener('input', (e) => {
+        const query = e.target.value;
+        const localSearch = document.getElementById('couponSearchInput');
+        if (localSearch) {
+          localSearch.value = query;
+          applyFilters();
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (topGlobalSearch) {
+          topGlobalSearch.focus();
+          topGlobalSearch.select();
+        }
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      fetchCoupons();
+    });
+  </script>
+</body>
+</html>

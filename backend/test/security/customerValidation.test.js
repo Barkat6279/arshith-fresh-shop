@@ -1,0 +1,113 @@
+const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto'),express=require('express');
+const {connectTestDatabase}=require('./localMongo');
+const rules=require('../../utils/customerValidation');
+test('email and Indian mobile normalization rejects malformed direct input',()=>{
+ for(const email of ['user+offers@example.com',' User@Example.COM ','a.b@sub.example.in'])assert(rules.validEmail(email),email);
+ for(const email of ['',null,{},'a@localhost','a b@example.com','a@-example.com','a..b@example.com','a@ex..com','a'.repeat(65)+'@example.com'])assert(!rules.validEmail(email),String(email));
+ assert.equal(rules.normalizeEmail(' A+B@Example.COM '),'a+b@example.com');
+ for(const phone of ['9876543210','+91 98765 43210','(98765) 43210'])assert.equal(rules.normalizePhone(phone),'9876543210');
+ for(const phone of ['1234567890','987654321','98765432100','98a6543210','++919876543210',{}])assert.equal(rules.normalizePhone(phone),null);
+});
+test('isolated customer registration, login, profile, password/session and seller intake',async t=>{
+ const mongoose=await connectTestDatabase('mobile_customers');process.env.SESSION_SECRET=crypto.randomBytes(48).toString('hex');
+ require('../../utils/notificationService').sendWelcomeRegistrationNotification=async()=>{};
+ require('../../utils/notificationService').sendAdminEventAlert=async()=>{};
+ const app=express();app.use(express.json());app.use('/api/users',require('../../routes/userRoutes'));app.use('/api/sellers',require('../../routes/sellerRoutes'));
+ const server=await new Promise(ok=>{const s=app.listen(0,'127.0.0.1',()=>ok(s))});
+ t.after(async()=>{await new Promise(ok=>server.close(ok));await mongoose.disconnect();delete process.env.SESSION_SECRET;});
+ const base='http://127.0.0.1:'+server.address().port;
+ const request=async(route,data,token,method='POST')=>{const r=await fetch(base+route,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(data)});return{status:r.status,body:await r.json()}};
+ const valid={name:'Mobile fixture',email:' Mobile+test@Example.invalid ',phone:'+91 9876543210',password:'Fixture-pass-1'};
+ for(const data of [{...valid,email:'a@localhost'},{...valid,email:{}},{...valid,phone:'98765x3210'},{...valid,phone:''},{...valid,phone:undefined},{...valid,email:''},{...valid,password:'123'},{...valid,name:{}}])assert.equal((await request('/api/users/register',data)).status,400);
+ const weak=['Ab#1567','fixture-pass-1','Fixture-pass-x','Fixturepass1','Fixture pass 1','Aa1#'+'x'.repeat(70),undefined,{}];
+ for(const password of weak){const r=await request('/api/users/register',{...valid,password});assert.equal(r.status,400);assert.equal(r.body.code,'WEAK_PASSWORD',String(password));}
+ const nodemailer=require('nodemailer'),previous=nodemailer.createTransport;
+ let verificationCode;
+ nodemailer.createTransport=()=>({sendMail:async mail=>{verificationCode=mail.text.match(/\d{6}/)[0];}});
+ process.env.EMAIL_USER='fixture@example.invalid';process.env.EMAIL_PASS='fixture-only';
+ valid.username='fixture_customer';
+ const pending=await request('/api/users/register',valid);assert.equal(pending.status,202);assert(!pending.body.token);
+ assert.equal((await request('/api/users/register',{...valid,verificationCode:'incorrect'})).status,400);
+ const repeated=await request('/api/users/register-verified',valid);
+ assert.equal(repeated.status,429);
+ assert.equal(repeated.body.code,'VERIFICATION_PENDING');
+ assert.equal(await mongoose.models.User.countDocuments(),0);
+ const UserModel=mongoose.models.User;
+ const insert=UserModel.create;
+ UserModel.create=async()=>{throw Error('temporary internal test error');};
+ try {
+   const interrupted=await request('/api/users/register-verified',{...valid,verificationCode});
+   assert.equal(interrupted.status,503);
+   assert.equal(interrupted.body.message,'Registration is temporarily unavailable. Please try again.');
+ } finally {
+   UserModel.create=insert;
+ }
+ const user=await request('/api/users/register',{...valid,verificationCode,role:'admin'});
+ assert.equal(user.body.role,'customer');
+ assert(!Object.hasOwn(user.body,'password'));
+ assert.equal(await mongoose.models.EmailChallenge.countDocuments(),0);
+ nodemailer.createTransport=previous;
+assert.equal(user.status,201);assert.equal(user.body.email,'mobile+test@example.invalid');assert.equal(user.body.phone,'9876543210');assert(user.body.token.includes('.'));
+ const duplicate=await request('/api/users/register',valid);assert.equal(duplicate.status,400);assert.equal(duplicate.body.code,'EMAIL_USED');
+ const unreal=await request('/api/users/register',{...valid,username:'',email:'a@missing.invalid'});assert.equal(unreal.status,400);assert.equal(unreal.body.code,'EMAIL_NOT_REAL');
+assert(!duplicate.body.message.includes(user.body.email));
+ const bad=await request('/api/users/login',{email:user.body.email,password:'wrong'}),unknown=await request('/api/users/login',{email:'unknown@example.invalid',password:'wrong'});assert.equal(bad.status,401);assert.equal(bad.body.message,unknown.body.message);
+ const login=await request('/api/users/login',{email:valid.email,password:valid.password});assert.equal(login.status,200);
+ assert.equal((await request('/api/users/profile/'+user.body._id,{phone:'abc'},login.body.token,'PUT')).status,400);
+ const profile=await request('/api/users/profile/'+user.body._id,{phone:'+91 9123456789',name:'Updated fixture'},login.body.token,'PUT');assert.equal(profile.status,200);assert.equal(profile.body.phone,'9123456789');
+assert.equal((await request('/api/users/profile/'+user.body._id,{phone:''},login.body.token,'PUT')).status,400);
+ const byName=await request('/api/users/login',{email:valid.username,password:valid.password});assert.equal(byName.status,200);
+ assert.equal((await fetch(base+'/api/users/logout',{method:'POST',headers:{Authorization:'Bearer '+byName.body.token}})).status,204);
+ assert.equal((await request('/api/users/profile/'+user.body._id,{name:'Expired'},byName.body.token,'PUT')).status,401);
+ const fresh=await request('/api/users/login',{email:valid.email,password:valid.password});login.body.token=fresh.body.token;
+ for(const newPassword of weak){const r=await request('/api/users/change-password/'+user.body._id,{currentPassword:valid.password,newPassword},login.body.token,'PUT');assert.equal(r.status,400);assert.equal(r.body.code,'WEAK_PASSWORD');}
+ const change=await request('/api/users/change-password/'+user.body._id,{currentPassword:valid.password,newPassword:'Changed-fixture-1'},login.body.token,'PUT');assert.equal(change.status,200);
+ assert.equal((await request('/api/users/profile/'+user.body._id,{name:'Unauthorized'},login.body.token,'PUT')).status,401);
+ assert.equal((await request('/api/users/login',{email:valid.email,password:'Changed-fixture-1'})).status,200);
+ const application={businessName:'Fixture farm',contactName:'Fixture seller',email:'seller+fixture@example.invalid',phone:'+919876543210',category:'oils',location:'Bengaluru, Karnataka'};
+ assert.equal((await request('/api/sellers/applications',{...application,phone:'abc'})).status,400);
+ assert.equal((await request('/api/sellers/applications',{...application,email:'bad@domain'})).status,400);
+ const submitted=await request('/api/sellers/applications',application);assert.equal(submitted.status,201);assert(submitted.body.applicationId);
+ assert.equal(await mongoose.models.SellerApplication.countDocuments(),1);
+ const stored=await mongoose.models.SellerApplication.findById(submitted.body.applicationId);assert.equal(stored.phone,'9876543210');
+ // Exercise actual reset-token lifecycle without sending an external email.
+ const mail=require('nodemailer'),originalTransport=mail.createTransport;
+ let sent;
+ mail.createTransport=()=>({sendMail:async options=>{if(/code$/.test(options.subject))sent=options;}});
+ process.env.EMAIL_USER='fixture@example.invalid';process.env.EMAIL_PASS='fixture-only';
+ t.after(()=>{mail.createTransport=originalTransport;delete process.env.EMAIL_USER;delete process.env.EMAIL_PASS;});
+ const {EmailChallenge}=mongoose.models,resetId='reset:mobile+test@example.invalid';
+ const recovery=await request('/api/users/forgot-password',{email:valid.email});assert.equal(recovery.status,200);
+ const resetCode=/code is (\d{6})\./.exec(sent.text)[1];assert(sent.html.includes(resetCode));assert(!/<a /.test(sent.html));assert(!JSON.stringify(recovery.body).includes(resetCode));
+ assert(!JSON.stringify(await EmailChallenge.findById(resetId).lean()).includes(resetCode),'the code itself is never stored');
+ sent=null;
+ const absent=await request('/api/users/forgot-password',{email:'absent@example.invalid'});assert.equal(absent.status,400);assert.equal(absent.body.code,'EMAIL_NOT_USED');assert.equal(sent,null);
+ const again=await request('/api/users/forgot-password',{email:valid.email});assert.match(again.body.message,/already sent/);assert.equal(sent,null,'one code a minute');
+ const reset=(code,password='Reset-fixture-1',email=valid.email)=>request('/api/users/reset-password',{email,code,password});
+ const wrong=resetCode==='000000'?'000001':'000000';
+ assert.equal((await reset(wrong)).status,400);
+ assert.equal((await reset(resetCode,'123')).status,400);
+ assert.equal((await reset({$ne:null})).status,400);
+ assert.equal((await reset(resetCode,undefined,'absent@example.invalid')).status,400);
+ assert.equal((await reset(resetCode,'no-capital-1')).body.code,'WEAK_PASSWORD');
+ const both=await Promise.all([reset(resetCode),reset(resetCode)]);assert.deepEqual(both.map(r=>r.status).sort(),[200,400],'a code works once');
+ assert.equal((await reset(resetCode,'Another-fixture-1')).status,400);
+ // An admin login name without a mailbox: the code goes to the owner's own email.
+ const User=mongoose.models.User,boss=await User.create({name:'Boss',email:'boss@example.invalid',password:'x',role:'admin'});
+ process.env.ADMIN_RECOVERY_EMAIL='owner@example.invalid';
+ const forBoss=await request('/api/users/forgot-password',{email:boss.email});assert.equal(forBoss.status,200);assert.equal(sent.to,'owner@example.invalid');assert(!JSON.stringify(forBoss.body).includes('owner@'));
+ const bossReset=await reset(/code is (\d{6})\./.exec(sent.text)[1],'Boss-new-pass-1',boss.email);assert.equal(bossReset.status,200);assert.equal(bossReset.body.admin,true);
+ assert.notEqual((await User.findById(boss._id)).emailVerified,true);
+ // Many guesses at once: the code dies after five, even for the right digits.
+ await request('/api/users/forgot-password',{email:valid.email});assert.equal(sent.to,'mobile+test@example.invalid');delete process.env.ADMIN_RECOVERY_EMAIL;const second=/code is (\d{6})\./.exec(sent.text)[1];
+ await Promise.all(Array.from({length:8},()=>reset(second==='000000'?'000001':'000000')));
+ assert.equal((await EmailChallenge.findById(resetId).lean()).tries,5);
+ assert.equal((await reset(second,'Another-fixture-1')).status,400);
+ await EmailChallenge.updateOne({_id:resetId},{issuedAt:new Date(0)});
+ await request('/api/users/forgot-password',{email:valid.email});const third=/code is (\d{6})\./.exec(sent.text)[1];
+ await EmailChallenge.updateOne({_id:resetId},{expiresAt:new Date(0)});
+ assert.equal((await reset(third,'Another-fixture-1')).status,400,'an expired code is refused');
+ assert.equal((await request('/api/users/login',{email:valid.email,password:'Reset-fixture-1'})).status,200);
+ delete process.env.EMAIL_PASS;
+ assert.equal((await request('/api/users/forgot-password',{email:valid.email})).status,503);
+});

@@ -1,0 +1,918 @@
+/* ==========================================================================
+   ARSHITH FRESH — INSTAMART-STYLE LOCATION DETECTION & MODAL SYSTEM
+   ========================================================================== */
+
+/* 1. Header Location Selector Badge */
+.header-location-selector {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 10px;
+    background: var(--brand-cream);
+    border: 1.5px solid var(--brand-teal);
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    margin: 0;
+    max-width: 210px;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.nav-location-item {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin-left: 2px !important;
+}
+
+.nav-location-item .header-location-selector {
+    margin: 0 !important;
+}
+
+.header-location-selector:hover {
+    background: var(--brand-cream);
+    border-color: var(--brand-teal);
+    box-shadow: none;
+    transform: translateY(-1px);
+}
+
+.header-loc-pin-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand-teal);
+    flex-shrink: 0;
+}
+
+.header-loc-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    text-align: left;
+}
+
+.header-loc-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--brand-teal);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.header-loc-desc {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand-teal);
+    line-height: 1.25;
+}
+
+.header-loc-address-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 170px;
+}
+
+.header-loc-chevron {
+    color: var(--brand-teal);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.header-location-selector:hover .header-loc-chevron {
+    transform: translateY(1.5px);
+    color: var(--brand-teal);
+}
+
+/* Responsive adjustment for Mobile Header */
+@media screen and (max-width: 991px) {
+    .header-location-selector {
+        order: 5 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 2px 0 0 0 !important;
+        padding: 4px 10px !important;
+        background: var(--brand-cream) !important;
+        border: 1px solid var(--brand-teal) !important;
+        border-radius: 8px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        height: 30px !important;
+        min-height: 30px !important;
+        box-sizing: border-box !important;
+        gap: 6px !important;
+    }
+    .header-location-selector:hover {
+        background: var(--brand-cream) !important;
+        border-color: var(--brand-teal) !important;
+    }
+    .header-location-selector .header-loc-pin-icon svg {
+        width: 14px !important;
+        height: 14px !important;
+        color: var(--brand-teal) !important;
+        flex-shrink: 0 !important;
+    }
+    .header-location-selector .header-loc-content {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        gap: 8px !important;
+    }
+    .header-location-selector .header-loc-title {
+        font-size: 10.5px !important;
+        font-weight: 700 !important;
+        color: var(--brand-teal) !important;
+        order: 2 !important;
+        white-space: nowrap !important;
+        background: var(--brand-cream) !important;
+        padding: 2px 7px !important;
+        border-radius: 4px !important;
+        line-height: 1.3 !important;
+        flex-shrink: 0 !important;
+    }
+    .header-location-selector .header-loc-desc {
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        color: var(--brand-teal) !important;
+        order: 1 !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+        overflow: hidden !important;
+        min-width: 0 !important;
+        line-height: 1.2 !important;
+    }
+    .header-location-selector .header-loc-address-text {
+        max-width: 170px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+    .header-location-selector .header-loc-chevron {
+        width: 11px !important;
+        height: 11px !important;
+        flex-shrink: 0 !important;
+    }
+}
+
+/* ==========================================================================
+   2. Instamart Location Popup Modal
+   ========================================================================== */
+.arshith-loc-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--brand-teal);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    z-index: 100050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.arshith-loc-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.arshith-loc-modal {
+    background: var(--brand-cream);
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    border-radius: 20px;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    transform: scale(0.95) translateY(12px);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.arshith-loc-backdrop.active .arshith-loc-modal {
+    transform: scale(1) translateY(0);
+}
+
+/* Modal Header */
+.arshith-loc-header {
+    padding: 20px 24px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--brand-teal);
+}
+
+.arshith-loc-header-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--brand-teal);
+    margin: 0;
+}
+
+.arshith-loc-header-sub {
+    font-size: 12.5px;
+    color: var(--brand-teal);
+    margin: 2px 0 0 0;
+}
+
+.arshith-loc-close-btn {
+    background: var(--brand-cream);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--brand-teal);
+    font-size: 18px;
+    transition: all 0.15s ease;
+}
+
+.arshith-loc-close-btn:hover {
+    background: var(--brand-cream);
+    color: var(--brand-teal);
+}
+
+/* Modal Body */
+.arshith-loc-body {
+    padding: 20px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Search Bar */
+.arshith-loc-search-box {
+    position: relative;
+    width: 100%;
+}
+
+.arshith-loc-search-input {
+    width: 100%;
+    padding: 13px 40px 13px 42px;
+    border: 1.5px solid var(--brand-teal);
+    border-radius: 12px;
+    font-size: 14.5px;
+    color: var(--brand-teal);
+    outline: none;
+    background: var(--brand-cream);
+    transition: all 0.2s ease;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.arshith-loc-search-input:focus {
+    background: var(--brand-cream);
+    border-color: var(--brand-teal);
+    box-shadow: none;
+}
+
+.arshith-loc-search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--brand-teal);
+    pointer-events: none;
+}
+
+.arshith-loc-clear-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--brand-cream);
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--brand-teal);
+}
+
+.arshith-loc-clear-btn.visible {
+    display: flex;
+}
+
+/* Live Search Suggestions Dropdown */
+.arshith-loc-suggestions {
+    display: flex;
+    flex-direction: column;
+    background: var(--brand-cream);
+    border: 1px solid var(--brand-teal);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: none;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.arshith-loc-suggestion-item {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--brand-teal);
+    transition: background 0.15s ease;
+}
+
+.arshith-loc-suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.arshith-loc-suggestion-item:hover,
+.arshith-loc-suggestion-item.active {
+    background: var(--brand-cream);
+}
+
+.arshith-loc-sugg-icon {
+    color: var(--brand-teal);
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.arshith-loc-sugg-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.arshith-loc-sugg-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--brand-teal);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.arshith-loc-sugg-sub {
+    font-size: 12px;
+    color: var(--brand-teal);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+}
+
+.arshith-loc-sugg-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--brand-teal);
+    background: var(--brand-cream);
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* "Use Current Location" Card */
+.arshith-loc-gps-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: var(--brand-cream);
+    border: 1.5px solid var(--brand-teal);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+}
+
+.arshith-loc-gps-card:hover {
+    background: var(--brand-cream);
+    border-color: var(--brand-teal);
+    box-shadow: none;
+    transform: translateY(-1px);
+}
+
+.arshith-loc-gps-card.locating {
+    opacity: 1;
+    pointer-events: none;
+    border-color: var(--brand-orange);
+    background: var(--brand-cream);
+}
+
+.arshith-loc-gps-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--brand-teal);
+    color: var(--brand-cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.arshith-loc-gps-card:hover .arshith-loc-gps-icon-box {
+    transform: scale(1.08);
+}
+
+.arshith-loc-gps-card.locating .arshith-loc-gps-icon-box {
+    background: var(--brand-orange);
+}
+
+.arshith-loc-gps-details {
+    flex: 1;
+}
+
+.arshith-loc-gps-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--brand-teal);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.arshith-loc-gps-sub {
+    font-size: 12.5px;
+    color: var(--brand-teal);
+    margin-top: 2px;
+}
+
+/* Status / Alert Banner */
+.arshith-loc-alert {
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    animation: fadeInLoc 0.2s ease-out;
+}
+
+.arshith-loc-alert.info {
+    background: var(--brand-cream);
+    border: 1px solid var(--brand-teal);
+    color: var(--brand-teal);
+}
+
+.arshith-loc-alert.warning {
+    background: var(--brand-cream);
+    border: 1px solid var(--brand-teal);
+    color: var(--brand-orange);
+}
+
+.arshith-loc-alert.error {
+    background: var(--brand-cream);
+    border: 1px solid var(--brand-teal);
+    color: var(--brand-orange);
+}
+
+@keyframes fadeInLoc {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Saved Addresses Pill Row */
+.arshith-loc-saved-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.arshith-loc-saved-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand-teal);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.arshith-loc-saved-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.arshith-loc-chip {
+    padding: 8px 14px;
+    background: var(--brand-cream);
+    border: 1px solid var(--brand-teal);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand-teal);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.arshith-loc-chip:hover {
+    background: var(--brand-cream);
+    border-color: var(--brand-teal);
+    color: var(--brand-teal);
+}
+
+/* ==========================================================================
+   3. Address Confirmation & Details Form (Step 2)
+   ========================================================================== */
+.arshith-loc-confirm-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: fadeInLoc 0.25s ease-out;
+}
+
+.arshith-loc-estimate-badge-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--brand-cream);
+    border: 1.5px solid var(--brand-teal);
+}
+
+.arshith-loc-est-tag {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--brand-teal);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.arshith-loc-est-sub {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brand-teal);
+}
+
+.arshith-loc-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.arshith-loc-form-grid.full-width {
+    grid-column: span 2;
+}
+
+.arshith-loc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.arshith-loc-field.full {
+    grid-column: span 2;
+}
+
+.arshith-loc-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand-teal);
+}
+
+.arshith-loc-label .req {
+    color: var(--brand-orange);
+}
+
+.arshith-loc-input {
+    padding: 10px 12px;
+    border: 1.5px solid var(--brand-teal);
+    border-radius: 10px;
+    font-size: 13.5px;
+    color: var(--brand-teal);
+    outline: none;
+    transition: all 0.15s ease;
+    font-family: inherit;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.arshith-loc-input:focus {
+    border-color: var(--brand-teal);
+    box-shadow: none;
+}
+
+.arshith-loc-input.error {
+    border-color: var(--brand-orange);
+    background: var(--brand-cream);
+}
+
+.arshith-loc-error-msg {
+    font-size: 11.5px;
+    color: var(--brand-orange);
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+/* Modal Actions */
+.arshith-loc-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.arshith-loc-btn-primary {
+    flex: 2;
+    padding: 13px 20px;
+    background: var(--brand-teal);
+    color: var(--brand-cream);
+    border: none;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: none;
+}
+
+.arshith-loc-btn-primary:hover {
+    background: var(--brand-teal);
+    transform: translateY(-1px);
+    box-shadow: none;
+}
+
+.arshith-loc-btn-secondary {
+    flex: 1;
+    padding: 13px 16px;
+    background: var(--brand-cream);
+    color: var(--brand-teal);
+    border: 1px solid var(--brand-teal);
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+}
+
+.arshith-loc-btn-secondary:hover {
+    background: var(--brand-cream);
+    color: var(--brand-teal);
+}
+
+/* Loading Spinner */
+.arshith-loc-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--brand-teal);
+    border-radius: 50%;
+    border-top-color: var(--brand-teal);
+    animation: spinLoc 0.6s linear infinite;
+    display: inline-block;
+}
+
+@keyframes spinLoc {
+    to { transform: rotate(360deg); }
+}
+
+/* Mobile Bottom Sheet Mode for Location Modal */
+@media screen and (max-width: 600px) {
+    .arshith-loc-backdrop {
+        align-items: flex-end;
+        padding: 0;
+    }
+    .arshith-loc-modal {
+        max-width: 100%;
+        border-radius: 20px 20px 0 0;
+        max-height: 85vh;
+        transform: translateY(100%);
+    }
+    .arshith-loc-backdrop.active .arshith-loc-modal {
+        transform: translateY(0);
+    }
+    .arshith-loc-form-grid {
+        grid-template-columns: 1fr;
+    }
+    .arshith-loc-field {
+        grid-column: span 1 !important;
+    }
+}
+
+/* ==========================================================================
+   3. Standard Delivery Timeline Card (Instamart / Express Tracking)
+   ========================================================================== */
+.arshith-loc-timeline-card {
+    margin-top: 16px;
+    padding: 18px;
+    background: var(--brand-cream);
+    border: 1.5px solid var(--brand-teal);
+    border-radius: 16px;
+    box-shadow: none;
+    text-align: left;
+    transition: all 0.2s ease;
+}
+
+.arshith-loc-timeline-card:hover {
+    border-color: var(--brand-teal);
+    box-shadow: none;
+}
+
+.arshith-loc-timeline-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--brand-teal);
+    margin-bottom: 12px;
+    letter-spacing: -0.2px;
+}
+
+.arshith-loc-dispatch-box {
+    background: var(--brand-cream);
+    border: 1px solid var(--brand-teal);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.arshith-loc-bullet-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--brand-teal);
+    flex-shrink: 0;
+    margin-top: 6px;
+    display: inline-block;
+}
+
+.arshith-loc-dispatch-text {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--brand-teal);
+}
+
+.arshith-loc-green-highlight {
+    color: var(--brand-teal);
+    font-weight: 700;
+}
+
+.arshith-loc-timeline-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.arshith-loc-timeline-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--brand-teal);
+}
+
+.arshith-loc-timeline-list strong {
+    color: var(--brand-teal);
+    font-weight: 700;
+}
+
+.arshith-loc-remote-notice {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--brand-teal);
+    margin: 0 0 14px 0;
+}
+
+.arshith-loc-check-btn-wrap {
+    display: flex;
+    align-items: center;
+}
+
+.arshith-loc-check-chip-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    background: var(--brand-cream);
+    border: 1.5px solid var(--brand-teal);
+    border-radius: 9999px;
+    color: var(--brand-teal);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: none;
+    font-family: inherit;
+    outline: none;
+}
+
+.arshith-loc-check-chip-btn:hover {
+    background: var(--brand-cream);
+    border-color: var(--brand-teal);
+    color: var(--brand-teal);
+    transform: translateY(-1px);
+    box-shadow: none;
+}
+
+.arshith-loc-check-chip-btn:active {
+    transform: translateY(0);
+}
+
+.arshith-loc-timeline-feedback {
+    margin-top: 12px;
+    background: var(--brand-cream);
+    border: 1.5px solid var(--brand-teal);
+    border-radius: 12px;
+    padding: 12px 14px;
+    animation: locFeedbackSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes locFeedbackSlide {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.loc-feedback-badge {
+    display: inline-block;
+    background: var(--brand-cream);
+    color: var(--brand-teal);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.arshith-loc-timeline-feedback p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--brand-teal);
+    line-height: 1.45;
+}
+
+.pulse-focus {
+    animation: pulseInput 1.2s ease;
+}
+
+@keyframes pulseInput {
+    0% { box-shadow: none; }
+    50% { box-shadow: none; }
+    100% { box-shadow: none; }
+}
+
+.arshith-loc-confirm-timeline-info {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: var(--brand-cream);
+    border: 1px solid var(--brand-teal);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.confirm-timeline-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--brand-teal);
+}
+
+.confirm-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brand-teal);
+    flex-shrink: 0;
+}
+

@@ -1,0 +1,210 @@
+/* UI: MOBILE BOTTOM NAVIGATION */
+body.phase2-fullscreen .mobile-bottom-nav {
+  display: none !important;
+}
+.phase2-bottom-nav {
+  display: none !important;
+}
+@media (max-width: 991px) {
+  :root {
+    --app-navigation-height: 68px;
+  }
+  html:has(body.phase2-shopping:not(.phase2-nav-scroll-hidden):not(.phase2-keyboard-open)) {
+    scroll-padding-bottom: calc(var(--app-navigation-height) + var(--app-safe-bottom));
+  }
+  body.phase2-shopping {
+    --phase2-safe-bottom: var(--app-safe-bottom);
+    --phase2-nav-space: calc(var(--app-navigation-height) + var(--phase2-safe-bottom));
+    padding-bottom: var(--phase2-nav-space) !important;
+  }
+  body.phase2-shopping:is(.phase2-nav-scroll-hidden, .phase2-keyboard-open) {
+    padding-bottom: 0 !important;
+  }
+  body.phase2-shopping .mobile-bottom-nav:not(.phase2-bottom-nav),
+  body.phase2-shopping #stickyCartBar {
+    display: none !important;
+  }
+  body.phase2-shopping .phase2-bottom-nav {
+    position: fixed !important;
+    inset: auto 0 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 100% !important;
+    height: var(--phase2-nav-space) !important;
+    padding: 6px max(4px, var(--app-safe-right))
+      calc(6px + var(--phase2-safe-bottom))
+      max(4px, var(--app-safe-left)) !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    border-top: 1px solid var(--brand-teal);
+    background: var(--brand-cream) !important;
+    box-shadow: none !important;
+    z-index: 9998 !important;
+  }
+  .phase2-bottom-nav .phase2-nav-item {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 48px;
+    min-height: 52px;
+    padding: 3px 1px;
+    margin: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--brand-teal);
+    text-decoration: none;
+    font:
+      600 11px/15px "Plus Jakarta Sans",
+      sans-serif;
+    box-sizing: border-box;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .phase2-bottom-nav .phase2-nav-item.active {
+    color: var(--brand-teal);
+    background: var(--brand-cream);
+    font-weight: 700;
+  }
+  .phase2-nav-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 26px;
+  }
+  .phase2-bottom-nav svg {
+    display: block;
+    width: 25px;
+    height: 25px;
+  }
+  .phase2-bottom-nav .phase2-cart-badge {
+    position: absolute !important;
+    top: -4px !important;
+    right: -12px !important;
+    left: auto !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px !important;
+    width: auto !important;
+    height: 18px !important;
+    padding: 0 4px !important;
+    margin: 0 !important;
+    border: 2px solid var(--brand-teal) !important;
+    border-radius: 10px !important;
+    background: var(--brand-teal) !important;
+    box-shadow: none !important;
+    color: var(--brand-cream) !important;
+    font:
+      700 10px/14px "Plus Jakarta Sans",
+      sans-serif !important;
+    box-sizing: border-box;
+  }
+  .phase2-bottom-nav .phase2-cart-badge[hidden] {
+    display: none !important;
+  }
+  body.phase2-keyboard-open .phase2-bottom-nav {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  body.phase2-shopping #arshithGlobalToast {
+    bottom: calc(var(--phase2-nav-space) + 12px) !important;
+  }
+  .phase2-bottom-nav :focus-visible {
+    outline: 2px solid var(--brand-teal);
+    outline-offset: -2px;
+  }
+  body.phase2-shopping #mobileDrawer .phase2-support-links {
+    border-top: 1px solid var(--brand-teal);
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+  body.phase2-shopping #mobileDrawer .phase2-menu-shortcut {
+    position: static !important;
+    inset: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 48px !important;
+    max-width: none !important;
+    min-height: 48px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 10px 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+    color: var(--brand-teal) !important;
+    text-decoration: none;
+    font:
+      600 15px/24px "Plus Jakarta Sans",
+      sans-serif;
+  }
+  #mobileDrawer .phase2-menu-shortcut svg,
+  #mobileDrawer .phase2-menu-shortcut .arshith-ai-icon-wrap {
+    width: 26px !important;
+    height: 26px !important;
+    flex: 0 0 26px;
+  }
+  #mobileDrawer .phase2-menu-shortcut .arshith-ai-icon-wrap {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  #mobileDrawer .phase2-menu-shortcut .ai-open-icon {
+    display: block !important;
+  }
+  #mobileDrawer .phase2-menu-shortcut .ai-close-icon,
+  #mobileDrawer .phase2-menu-shortcut .arshith-ai-pill-badge,
+  #mobileDrawer .phase2-menu-shortcut .arshith-ai-tooltip {
+    display: none !important;
+  }
+  body.phase2-shopping #arshithAiWidgetContainer {
+    position: static !important;
+    width: 0 !important;
+    height: 0 !important;
+    pointer-events: none;
+  }
+  body.phase2-shopping #arshithAiPanel,
+  body.phase2-shopping #arshithAiBackdrop {
+    pointer-events: auto;
+  }
+  body.phase2-shopping #arshithAiPanel {
+    bottom: var(--phase2-nav-space) !important;
+    max-height: calc(
+      var(--phase2-visible-height, var(--app-viewport-height)) - var(--phase2-nav-space) - 12px
+    ) !important;
+  }
+  body.phase2-shopping:is(.phase2-keyboard-open, .phase2-nav-scroll-hidden) #arshithAiPanel {
+    bottom: 0 !important;
+    max-height: var(--phase2-visible-height, var(--app-viewport-height)) !important;
+  }
+}
+/* Keep the existing shopping navigation mounted during scroll transitions. */
+@media (max-width: 991px) {
+  body.phase2-shopping .phase2-bottom-nav {
+    transform: translateY(0) !important;
+    transition: transform 220ms ease !important;
+  }
+  body.phase2-shopping .phase2-bottom-nav.phase2-scroll-hidden {
+    transform: translateY(calc(100% + 2px)) !important;
+    pointer-events: none !important;
+  }
+  body.phase2-shopping:is(.phase2-nav-scroll-hidden, .phase2-keyboard-open) #arshithGlobalToast {
+    bottom: calc(var(--phase2-safe-bottom) + 12px) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.phase2-shopping .phase2-bottom-nav {
+    transition: none !important;
+  }
+}

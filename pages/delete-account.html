@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="preconnect" href="https://cdn.shopify.com">
+    <script src="../assets/js/android-runtime.js"></script>
+    <script src="../assets/js/app-dialog.js"></script>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=auto">
+    <title>Delete your account | Arshith Fresh</title>
+    <meta name="description" content="Delete your Arshith Fresh account and the personal details saved with it, in the app or on this page.">
+
+
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../assets/css/style.css?v=3.5">
+    <link rel="stylesheet" href="../assets/css/auth.css">
+    <link rel="stylesheet" href="../assets/css/mobile-header.css">
+    <script src="../assets/js/mobile-header.js" defer></script>
+    <link rel="stylesheet" href="../assets/css/mobile-navigation.css">
+    <script src="../assets/js/mobile-navigation.js" defer></script>
+    <link rel="stylesheet" href="../assets/css/mobile-polish.css">
+    <script src="../assets/js/mobile-polish.js" defer></script>
+    <script src="../assets/js/customer-validation.js"></script>
+    <script src="../assets/js/customer-forms.js" defer></script>
+    <script src="../assets/js/security-transport.js"></script>
+    <script src="../assets/js/auth-session.js"></script>
+    <link rel="stylesheet" href="../assets/css/premium-theme.css">
+    <script src="../assets/js/brand-theme.js" defer blocking="render"></script>
+</head>
+
+<body class="mobile-polish auth-focused phase2-fullscreen" data-mobile-page="auth">
+
+    <header class="main-header header-phase1">
+        <div class="header-container">
+            <div class="header-logo">
+                <a href="../index.html"><img src="../assets/images/Arshithlogo111_transparent.png" alt="Arshith Fresh Logo" class="logo-img"></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="login-page-section delete-account">
+        <h1 class="login-heading">Delete your account</h1>
+
+        <div id="deleteDone" class="delete-done" role="status" tabindex="-1" hidden>
+            <p>Your Arshith Fresh account has been deleted. You have been signed out.</p>
+            <a class="delete-back" href="../index.html">Go to the store</a>
+        </div>
+
+        <div id="deleteStart">
+            <p class="auth-intro">This removes your Arshith Fresh account for good. It happens straight away and cannot be undone.</p>
+
+            <h2>What is deleted</h2>
+            <ul>
+                <li>Your name, email, phone number, password and saved address</li>
+                <li>Your Fresh Coins</li>
+                <li>Your product reviews</li>
+                <li>Support chats and newsletter sign-up made with your email</li>
+            </ul>
+            <h2>What we keep</h2>
+            <p>Records of orders you placed, with the name, address and phone number used for them. We need these for delivery, refunds and tax records, and keep them only as long as the law requires.</p>
+
+            <form class="login-form-box" id="deleteAccountForm" onsubmit="handleDeleteAccount(event)">
+                <div class="login-field-group">
+                    <label class="customer-field-label" for="deleteEmail">Account email</label>
+                    <input type="email" id="deleteEmail" autocomplete="username" autocapitalize="none" maxlength="254" required class="login-input-control">
+                </div>
+                <div class="login-field-group">
+                    <label class="customer-field-label" for="deletePassword">Password</label>
+                    <input type="password" id="deletePassword" autocomplete="current-password" required class="login-input-control">
+                </div>
+                <label class="delete-confirm" for="deleteConfirm">
+                    <input type="checkbox" id="deleteConfirm" required>
+                    <span>I understand that my account cannot be brought back.</span>
+                </label>
+                <p id="deleteError" class="delete-error" role="alert" hidden></p>
+                <button type="submit" id="deleteSubmitBtn" class="delete-submit">Delete my account</button>
+            </form>
+
+            <p class="delete-help"><a href="auth/forgot-password.html">Forgot your password?</a> You can also ask us to delete the account: write from your account email to <a href="mailto:support@arshithfresh.com?subject=Delete%20my%20account">support@arshithfresh.com</a>.</p>
+            <a class="delete-back" id="deleteBack" href="../index.html">Keep my account</a>
+        </div>
+    </main>
+
+    <script src="../assets/js/auth-shell.js"></script>
+    <script>
+        const deleteSaved = (() => { try { return JSON.parse(localStorage.getItem('arshith_user')) || {}; } catch (_) { return {}; } })();
+        if (deleteSaved.email) {
+            document.getElementById('deleteEmail').value = deleteSaved.email;
+            document.getElementById('deleteBack').href = 'profile.html';
+        }
+
+        async function handleDeleteAccount(event) {
+            event.preventDefault();
+            const button = document.getElementById('deleteSubmitBtn');
+            if (button.disabled) return;
+            const email = document.getElementById('deleteEmail').value.trim();
+            const error = document.getElementById('deleteError');
+            error.hidden = true;
+            if (!(await appConfirm('Delete the account ' + email + '? This cannot be undone.', { ok: 'Delete', cancel: 'Keep it', danger: true }))) return;
+            button.disabled = true;
+            button.textContent = 'Deleting...';
+            try {
+                await StoreSession.request('delete-account', { email, password: document.getElementById('deletePassword').value, confirm: true });
+                if (String(deleteSaved.email || '').toLowerCase() === email.toLowerCase()) StoreSession.clear();
+                document.getElementById('deleteStart').hidden = true;
+                const done = document.getElementById('deleteDone');
+                done.hidden = false;
+                done.focus();
+                window.scrollTo(0, 0);
+            } catch (problem) {
+                error.textContent = problem.message;
+                error.hidden = false;
+                button.disabled = false;
+                button.textContent = 'Delete my account';
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,75 @@
+// The shop's original four articles, moved here word for word from the old blog page.
+// An article saved in the admin portal with the same slug takes the place of the one here.
+//
+// Body marks: a blank line starts a new paragraph, "## " a heading, "- " a list line,
+// "> " a tip box, **bold** and _italic_.
+module.exports = [
+  {
+    slug: "dry-fish",
+    title: "Dry Fish Specials: Traditional Coastal Delicacies",
+    category: "Specialties",
+    author: "Arshith Fresh Culinary Team",
+    publishedAt: "2024-08-15",
+    image: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80",
+    excerpt: "Discover how sun-dried fish delicacies preserve natural flavors, rich proteins, and authentic traditional recipes passed down through generations in coastal India.",
+    body: [
+      "Sun-drying fish is one of coastal India's oldest and most revered traditional food preservation techniques. Rooted deeply in culinary traditions across Andhra Pradesh, Tamil Nadu, Kerala, and Bengal, dry fish delicacies hold a special place in traditional Indian kitchens.",
+      "## The Art of Natural Curing",
+      "At Arshith Fresh, our dry fish selection is sourced directly from clean, artisanal coastal fisheries. Fresh catches are cleaned using pure sea water, lightly salted with natural rock salt, and sun-dried under hygienic solar dryers. No artificial preservatives, chemical bleaches, or synthetic coloring agents are ever added.",
+      "## Nutritional Value & Rich Protein",
+      "Sun-dried fish is highly concentrated in essential nutrients. Gram for gram, high-quality dry fish contains up to three times the protein density of fresh fish, along with rich reserves of Omega-3 fatty acids, calcium, phosphorus, and vitamin D.",
+      "> **Chef's Cooking Tip:** Soak dry fish in warm turmeric water for 15 minutes before cooking. Sauté with shallots, red chili powder, garlic, and fresh curry leaves for an authentic, delicious coastal gravy!",
+    ].join('\n\n'),
+  },
+  {
+    slug: "spices-health",
+    title: "Spices & Health: Pure Turmeric, Black Pepper & Cumin",
+    category: "Wellness",
+    author: "Arshith Fresh Health & Wellness Team",
+    publishedAt: "2024-08-10",
+    image: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80",
+    excerpt: "Uncover the medicinal and antioxidant properties of pure, unadulterated spices that enhance digestion, immunity, and overall daily vitality.",
+    body: [
+      "For thousands of years, Indian spices have served dual roles as culinary enhancers and powerful Ayurvedic remedies. Understanding the synergistic wellness benefits of pure, unadulterated spices can transform daily cooking into a holistic health ritual.",
+      "## Turmeric & Curcumin Synergy",
+      "Raw, high-curcumin turmeric is celebrated for its potent anti-inflammatory and antioxidant properties. When combined with black pepper, the compound _piperine_ enhances curcumin absorption by up to 2,000%, ensuring maximum bio-availability for joint health and immune strength.",
+      "## Cumin (Jeera) for Digestion & Metabolism",
+      "Cumin seeds contain active essential oils that stimulate salivary glands and digestive enzymes, aiding nutrient assimilation and relieving acidity. Drinking warm cumin water every morning is a time-tested habit for gut vitality.",
+      "> **Arshith Fresh Promise:** Our spices are cold-milled to retain natural volatile oils, ensuring 100% purity without fillers, starch, or artificial dyes.",
+    ].join('\n\n'),
+  },
+  {
+    slug: "cold-pressed-oils",
+    title: "Cooking Essentials: Why Cold-Pressed Oils Matter",
+    category: "Kitchen Essentials",
+    author: "Arshith Fresh Nutrition Team",
+    publishedAt: "2024-08-05",
+    image: "https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=800&q=80",
+    excerpt: "Learn why traditional wood-pressed (Chekku/Ghani) extraction retains natural nutrients, aroma, and essential fatty acids unlike refined oils.",
+    body: [
+      "The oil you use in daily cooking forms the foundation of your family's metabolic health. Traditional wood-pressed (Chekku/Ghani) oils offer vastly superior nutrition compared to industrially processed refined oils.",
+      "## Cold-Pressed vs Refined Extraction",
+      "Refined oils undergo high-heat processing (up to 230°C), solvent extraction with hexane, and chemical bleaching. This strips away natural antioxidants, vitamins, and aroma. In contrast, wood-pressing extracts oil at ambient room temperatures without chemicals, locking in essential fatty acids, vitamin E, and phytosterols.",
+      "## Benefits of Wood-Pressed Oils",
+      "- **Groundnut Oil:** High smoke point, rich in monounsaturated fats (MUFA) for heart health.\n- **Sesame (Gingelly) Oil:** Packed with sesamol and sesamolin antioxidants.\n- **Coconut Oil:** Rich in Lauric Acid for natural immunity and gut flora.",
+      "> **Pure Experience:** Cold-pressed oil enhances food with authentic nutty aroma and rich texture, requiring significantly less quantity for cooking.",
+    ].join('\n\n'),
+  },
+  {
+    slug: "spice-powders",
+    title: "Spice Powders & Podulu: Authentic Homemade Flavors",
+    category: "Tradition",
+    author: "Arshith Fresh Heritage Kitchen",
+    publishedAt: "2024-07-28",
+    image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80",
+    excerpt: "Explore the heritage of Andhra and South Indian Podulu, freshly roasted and ground with natural spices for unforgettable taste.",
+    body: [
+      "South Indian spice powders, locally known as _Podulu_, are a culinary treasure. Handcrafted with roasted lentils, dried red chilies, garlic, and aromatic spices, Podulu turn any meal into an unforgettable feast.",
+      "## The Craft of Roasting & Grinding",
+      "Achieving the perfect Podi requires patience. Whole spices and lentils are slow-roasted in iron pans to unleash essential oils, then coarse-ground to preserve crunchy texture and deep aroma. Varieties like Kandi Podi (Lentil Powder), Karivepaku Podi (Curry Leaf Powder), and Nalla Karam are staple favorites.",
+      "## Serving Suggestions",
+      "Mix 1-2 spoons of Podi with hot steamed rice and a generous dollop of pure Arshith Fresh Cow Ghee, or sprinkle over hot Crispy Dosa, Idli, and Uttapam.",
+      "> **100% Homemade Taste:** Made in small batches using traditional recipes without artificial colors or preservatives.",
+    ].join('\n\n'),
+  },
+];

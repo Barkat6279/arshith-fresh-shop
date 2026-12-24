@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="preconnect" href="https://cdn.shopify.com">
+    <script src="../assets/js/android-runtime.js"></script>
+    <script src="../assets/js/app-dialog.js"></script>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=auto">
+    <title>My Account | Arshith Fresh</title>
+    <meta name="description" content="Manage your Arshith Fresh profile, view orders, and update shipping details.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../assets/css/style.css?v=3.0">
+    <link rel="stylesheet" href="../assets/css/pages.css">
+    <link rel="stylesheet" href="../assets/css/mobile-header.css">
+    <script src="../assets/js/mobile-header.js" defer></script>
+    <link rel="stylesheet" href="../assets/css/mobile-navigation.css">
+    <script src="../assets/js/mobile-navigation.js" defer></script>
+    <link rel="stylesheet" href="../assets/css/mobile-polish.css">
+    <script src="../assets/js/mobile-polish.js" defer></script>
+    <script src="../assets/js/customer-validation.js"></script>
+    <script src="../assets/js/customer-forms.js" defer></script>
+    <script src="../assets/js/security-transport.js"></script>
+    <script src="../assets/js/auth-session.js"></script>
+    <link rel="stylesheet" href="../assets/css/premium-theme.css">
+    <script src="../assets/js/brand-theme.js" defer blocking="render"></script>
+    <script src="../assets/js/newsletter.js" defer></script>
+</head>
+
+<body class="mobile-polish" data-mobile-page="profile">
+
+    <!-- Header / Navigation -->
+    <header class="main-header header-phase1">
+        <div class="header-container">
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <span class="menu-icon-bar"></span>
+                <span class="menu-icon-bar"></span>
+                <span class="menu-icon-bar"></span>
+            </button>
+
+            <div class="header-logo">
+                <a href="../index.html">
+                    <img src="../assets/images/Arshithlogo111_transparent.png" alt="Arshith Fresh Logo" class="logo-img"
+                        onerror="this.onerror=null; this.src='../assets/images/Arshithlogo111_transparent.png';">
+                </a>
+            </div>
+
+            <nav class="desktop-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="collections.html?category=all" class="dropdown-trigger">Collections <span
+                                class="arrow-down">▼</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="categories/oils-natural-extracts.html">Oils</a></li>
+                            <li><a href="categories/dry-fruits-nuts.html">Dry Fruits</a></li>
+                            <li><a href="categories/dry-seeds.html">Dry Seeds</a></li>
+                            <li><a href="categories/ghee-and-honey.html">Ghee and Honey</a></li>
+
+                            <li><a href="categories/spice-powders-podulu.html">Spice Powders</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="seller.html">Become a Seller</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="profile.html" class="action-btn login-btn" title="My Account" style="color: var(--brand-teal);">
+                    <svg class="icon icon-account" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </a>
+                <a href="javascript:void(0)" class="action-btn wishlist-btn" title="Wishlist"
+                    onclick="openWishlistModal()">
+                    <svg class="icon icon-heart" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                    <span class="wishlist-count" id="headerWishlistCount" style="display: none;">0</span>
+                </a>
+                <a href="cart.html" class="action-btn cart-btn" title="Cart">
+                    <svg class="icon icon-cart" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Profile Content -->
+    <main class="profile-page-section">
+        <section class="account-welcome" hidden><h1>Your account</h1><p>Sign in to track orders, save your delivery address and manage your profile.</p><a href="auth/login.html">Login</a><a href="auth/register.html">Create Account</a></section>
+        <div class="profile-container">
+
+            <!-- Top Identity Card -->
+            <div class="profile-header-card">
+                <div class="user-identity-wrap">
+                    <div class="user-avatar-circle" id="userAvatar">U</div>
+                    <div class="user-info-text">
+                        <h1 id="userGreeting">Welcome back</h1>
+                        <p id="userEmailDisplay">Loading account details...</p>
+                    </div>
+                </div>
+                <div class="profile-header-actions">
+                    <button class="logout-btn-header" onclick="handleLogout()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" y1="12" x2="9" y2="12" />
+                        </svg>
+                        Log out
+                    </button>
+                </div>
+            </div>
+
+            <!-- Profile Grid -->
+            <div class="profile-grid-layout">
+
+                <!-- Sidebar Nav -->
+                <aside class="profile-sidebar-nav">
+                    <button type="button" class="nav-tab-btn active" data-tab="profile" onclick="switchTab('profile', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></button>
+                    <button type="button" class="nav-tab-btn" data-tab="address" onclick="switchTab('address', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Address</span></button>
+                    <button type="button" class="nav-tab-btn" data-tab="current-order" onclick="switchTab('current-order', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7.500 9-5 9 5v9l-9 5-9-5v-9Z"/><path d="m3 7.500 9 5 9-5M12 12.500v9"/></svg><span>Active Order</span></button>
+                    <button type="button" class="nav-tab-btn" data-tab="orders" onclick="switchTab('orders', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg><span>Orders</span></button>
+                    <a class="nav-tab-btn" href="track-order.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13v11H1zM14 9h4l4 4v3h-8z"/><circle cx="6" cy="18.500" r="2"/><circle cx="17.500" cy="18.500" r="2"/></svg><span>Track Order</span></a>
+                    <a class="nav-tab-btn" href="rewards.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/></svg><span>Rewards</span></a>
+                    <button type="button" class="nav-tab-btn" onclick="openWishlistModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.840 4.610a5.500 5.500 0 0 0-7.780 0L12 5.670l-1.060-1.060a5.500 5.500 0 0 0-7.780 7.780L12 21.230l8.840-8.840a5.500 5.500 0 0 0 0-7.780z"/></svg><span>Wishlist</span></button>
+                    <button type="button" class="nav-tab-btn" data-tab="security" onclick="switchTab('security', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Password</span></button>
+                    <button type="button" class="nav-tab-btn" data-tab="help" onclick="switchTab('help', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.100 9a3 3 0 0 1 5.800 1c0 2-3 2.500-3 4M12 17.500h.01"/></svg><span>Help</span></button>
+                </aside>
+
+                <!-- Main Content Panels -->
+                <div class="profile-content-card">
+
+                    <!-- Tab 1: Profile & Address -->
+                    <div id="tab-profile" class="tab-panel active">
+                        <h2 class="panel-heading" id="profilePanelTitle">Personal Details</h2>
+
+                        <div id="saveSuccessAlert" class="alert-success-banner">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            <span>Profile details updated successfully!</span>
+                        </div>
+
+                        <form id="profileForm" onsubmit="handleUpdateProfile(event)">
+                            <div class="form-grid-2col" data-view="profile">
+                                <div class="profile-form-group">
+                                    <label for="profileName">Full Name</label>
+                                    <input type="text" id="profileName" class="profile-input" required autocomplete="name">
+                                </div>
+                                <div class="profile-form-group">
+                                    <label for="profileEmail">Email Address</label>
+                                    <input type="email" id="profileEmail" class="profile-input" readonly autocomplete="email">
+                                </div>
+                                <div class="profile-form-group">
+                                    <label for="profilePhone">Mobile Number *</label>
+                                    <input type="tel" id="profilePhone" class="profile-input" required placeholder="+91 98765 43210" autocomplete="tel">
+                                </div>
+                            </div>
+                            <div class="form-grid-2col" data-view="address" hidden>
+                                <p class="panel-note">This address is filled in for you at checkout. We currently deliver in Bengaluru.</p>
+                                <div class="profile-form-group">
+                                    <label for="profileStreet">Street Address</label>
+                                    <input type="text" id="profileStreet" class="profile-input" placeholder="House / Flat No., Street, Area" autocomplete="street-address">
+                                </div>
+                                <div class="profile-form-group">
+                                    <label for="profileCity">City</label>
+                                    <input type="text" id="profileCity" class="profile-input" placeholder="Bengaluru" autocomplete="address-level2">
+                                </div>
+                                <div class="profile-form-group">
+                                    <label for="profilePostalCode">PIN Code</label>
+                                    <input type="text" id="profilePostalCode" class="profile-input" placeholder="560076" inputmode="numeric" maxlength="6" autocomplete="postal-code">
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 10px;">
+                                <button type="submit" id="saveProfileBtn" class="save-profile-btn">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Tab: Current Active Order Tracker -->
+                    <div id="tab-current-order" class="tab-panel">
+                        <h2 class="panel-heading">Current Active Order</h2>
+                        <div id="currentOrderContainer">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Orders -->
+                    <div id="tab-orders" class="tab-panel">
+                        <h2 class="panel-heading">Order History</h2>
+                        <p id="olderOrdersNote" class="older-orders-note" hidden>Ordered before? Your older orders appear once you confirm this email is yours. <a href="auth/forgot-password.html">Get a code by email</a>, choose a new password and sign in again.</p>
+                        <div id="ordersContainer">
+                            <div class="orders-empty-state">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <circle cx="9" cy="21" r="1" />
+                                    <circle cx="20" cy="21" r="1" />
+                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                                </svg>
+                                <h3 style="margin: 0 0 8px 0; color: var(--brand-teal);">No orders placed yet</h3>
+                                <p style="margin: 0 0 16px 0;">Explore our 100% natural, authentic fresh products today!
+                                </p>
+                                <a href="collections.html?category=all" class="shop-now-btn">Start Shopping</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Help -->
+                    <div id="tab-help" class="tab-panel">
+                        <h2 class="panel-heading">Help and Support</h2>
+                        <p class="panel-note">Have your order number ready so we can help you faster.</p>
+                        <a class="help-row" href="contact-us.html"><strong>Contact support</strong><span>Send us a message</span></a>
+                        <a class="help-row" href="https://api.whatsapp.com/send/?phone=918618471424&text=Hi%20Arshith%20Fresh!"><strong>Chat on WhatsApp</strong><span>+91 86184 71424</span></a>
+                        <a class="help-row" href="tel:+918618471424"><strong>Call us</strong><span>+91 86184 71424</span></a>
+                        <a class="help-row" href="mailto:support@arshithfresh.com"><strong>Send an email</strong><span>support@arshithfresh.com</span></a>
+                        <a class="help-row" href="track-order.html"><strong>Track an order</strong><span>See where your parcel is</span></a>
+                        <a class="help-row" href="delete-account.html"><strong>Delete my account</strong><span>Remove your account and details</span></a>
+                    </div>
+
+                    <!-- Tab 3: Security / Change Password -->
+                    <div id="tab-security" class="tab-panel">
+                        <h2 class="panel-heading">Change Password</h2>
+
+                        <div id="passwordSuccessAlert" class="alert-success-banner">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            <span>Password updated successfully!</span>
+                        </div>
+
+                        <form id="passwordForm" onsubmit="handleChangePassword(event)">
+                            <div class="profile-form-group">
+                                <label for="currentPass">Current Password</label>
+                                <input type="password" id="currentPass" autocomplete="current-password" required class="profile-input">
+                            </div>
+                            <div class="form-grid-2col">
+                                <div class="profile-form-group">
+                                    <label for="newPass">New Password</label>
+                                    <input type="password" id="newPass" required autocomplete="new-password"
+                                        placeholder="New password" class="profile-input">
+                                </div>
+                                <div class="profile-form-group">
+                                    <label for="confirmNewPass">Confirm New Password</label>
+                                    <input type="password" id="confirmNewPass" required autocomplete="new-password"
+                                        placeholder="Re-enter new password" class="profile-input">
+                                </div>
+                            </div>
+                            <div style="margin-top: 10px;">
+                                <button type="submit" id="savePasswordBtn" class="save-profile-btn">Update
+                                    Password</button>
+                            </div>
+                        </form>
+                        <a class="help-row delete-row" href="delete-account.html"><strong>Delete my account</strong><span>Remove your account and details</span></a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <div class="footer-banner-wrapper">
+        <img src="../assets/images/footer-banner-transparent.png" alt="Traditional Farmland & Buffalo Cart" class="footer-banner-img">
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <!-- Column 1 -->
+            <div class="footer-col brand-info">
+                <a href="../index.html">
+                    <img src="../assets/images/arshith_footer_logo.png" alt="Arshith Fresh Logo" class="brand-logo">
+                </a>
+                <p class="office-text"><strong>Corporate Office</strong><span>Bengaluru, Karnataka, India - 560076</span></p>
+                <div class="footer-newsletter">
+                    <h3 class="newsletter-title">SUBSCRIBE TO OUR NEWSLETTER</h3>
+                    <form class="newsletter-form" novalidate>
+                        <input type="email" placeholder="Enter your email address" autocomplete="email" required aria-label="Email address for our newsletter" class="footer-newsletter-input">
+                        <button type="submit" class="newsletter-send" aria-label="Subscribe to our newsletter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="footer-col links-col">
+                <h3 class="footer-accordion-btn">SERVICES <span class="footer-arrow" aria-hidden="true">+</span></h3>
+                <ul class="footer-links-list">
+                    <li><a href="about-us.html">About Us</a></li>
+                    <li><a href="collections.html?category=all">Shop All</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="franchise.html">Franchise</a></li>
+                    <li><a href="http://suntechorganization.com/" target="_blank" rel="noopener noreferrer">Suntech Solutions</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3 -->
+            <div class="footer-col links-col">
+                <h3 class="footer-accordion-btn">POLICIES <span class="footer-arrow" aria-hidden="true">+</span></h3>
+                <ul class="footer-links-list">
+                    <li><a href="contact-us.html">Contact Us</a></li>
+                    <li><a href="policies/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="policies/shipping-policy.html">Shipping Info</a></li>
+                    <li><a href="policies/refund-policy.html">Returns & Refunds</a></li>
+                    <li><a href="track-order.html">Track Your Order</a></li>
+                    <li><a href="policies/terms-of-service.html">Terms of Service</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4 -->
+            <div class="footer-col help-col">
+                <h3 class="footer-accordion-btn">NEED HELP?</h3>
+                <div class="help-box">
+                    <p class="help-item">📍 <span>Bengaluru, Karnataka, India - 560076</span></p>
+                    <p class="help-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7l8.500 6 8.500-6"/></svg><a href="mailto:support@arshithfresh.com">support@arshithfresh.com</a></p>
+                </div>
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/arshith_fresh" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg></a>
+                    <a href="https://www.facebook.com/61594498851912/" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2.5h-3a4.5 4.5 0 0 0-4.500 4.500v3H6.500v4h3v7.500h4V14h3l1-4h-4V7a1 1 0 0 1 1-1H17z"/></svg></a>
+                    <a href="https://twitter.com/ArshithFresh" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.500 4.200a9.900 9.900 0 0 1-3 1.400 4.300 4.300 0 0 0-7.500 2.900v1A10.200 10.200 0 0 1 3.300 5s-3.900 8.700 4.800 12.600a11.200 11.200 0 0 1-6.600 1.900c8.700 4.800 19.300 0 19.300-11.100l-.1-.8a7.500 7.500 0 0 0 1.800-3.400z"/></svg></a>
+                    <a href="https://www.linkedin.com/company/arshith-fresh-india-pvt-ltd/posts/?feedView=all" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8.500a5.500 5.500 0 0 1 5.500 5.500v7h-4v-7a1.500 1.500 0 0 0-3 0v7h-4v-7A5.500 5.500 0 0 1 16 8.500z"/><rect x="2.500" y="9.500" width="4" height="11.500"/><circle cx="4.500" cy="4.500" r="2"/></svg></a>
+                    <a href="https://www.youtube.com/@ArshithFresh" class="social-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.200l5 2.800-5 2.800z"/></svg></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="copyright-text">© 2026 Arshith Fresh India Pvt. Ltd. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script src="../assets/js/locationModal.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <script>
+        const API_BASE = window.storeApiOrigin;
+        let currentUser = null;
+        let hasFormBeenPopulated = false;
+        let isLoggingOut = false;
+
+        const profilePanel = document.querySelector('.profile-container');
+        profilePanel.hidden = true;
+        // Show this phone's saved details at once; the server still confirms the session and refreshes them.
+        let formTouched = false;
+        profilePanel.addEventListener('input', () => { formTouched = true; });
+        document.addEventListener('DOMContentLoaded', () => {
+            let saved = null;
+            try { saved = JSON.parse(localStorage.getItem('arshith_user')); } catch (_) { /* Signed out. */ }
+            if (currentUser || !saved?._id || saved.role !== 'customer') return;
+            currentUser = saved;
+            showAccountCard();
+            populateFormInputs(saved);
+            profilePanel.hidden = false;
+        });
+        StoreSession.ready.then(user => {
+            if (!user) {
+                if (!localStorage.getItem('arshith_user')) document.querySelector('.account-welcome').hidden = false;
+                return;
+            }
+            if (user.role === 'admin') return;
+            currentUser = user;
+            profilePanel.hidden = false;
+            loadUserProfile(true);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const hashTab = window.location.hash ? window.location.hash.replace('#', '') : '';
+            const activeTab = urlParams.get('tab') || hashTab;
+
+            const button = document.querySelector(`.nav-tab-btn[data-tab="${CSS.escape(activeTab)}"]`);
+            if (button) switchTab(activeTab, button);
+        });
+
+        function populateFormInputs(u) {
+            if (!u || (formTouched && hasFormBeenPopulated)) return;
+            const formFields = ['profileName', 'profilePhone', 'profileStreet', 'profileCity', 'profilePostalCode'];
+            const activeEl = document.activeElement;
+            const isEditing = formFields.some(id => document.getElementById(id) === activeEl);
+
+            if (!hasFormBeenPopulated || !isEditing) {
+                if (document.getElementById('profileName')) document.getElementById('profileName').value = u.name || '';
+                if (document.getElementById('profileEmail')) document.getElementById('profileEmail').value = u.email || '';
+                if (document.getElementById('profilePhone')) document.getElementById('profilePhone').value = u.phone || '';
+                if (document.getElementById('profileStreet')) document.getElementById('profileStreet').value = u.street || '';
+                if (document.getElementById('profileCity')) document.getElementById('profileCity').value = u.city || '';
+                if (document.getElementById('profilePostalCode')) document.getElementById('profilePostalCode').value = u.postalCode || '';
+                hasFormBeenPopulated = true;
+            }
+        }
+
+        function isValidOrder(o) {
+            if (!o || typeof o !== 'object') return false;
+            const rawId = String(o._id || o.transactionId || '').trim();
+            if (!rawId || rawId === 'undefined' || rawId === 'null' || rawId.includes('AF-RECORDER') || rawId.includes('UNDEFINE')) return false;
+            const hasItems = Array.isArray(o.orderItems) && o.orderItems.length > 0;
+            const hasPrice = o.totalPrice !== undefined && Number(o.totalPrice) > 0;
+            return !!(hasItems || hasPrice || o._id);
+        }
+
+        function consolidateOrderItemsForDisplay(orderItems) {
+            if (!Array.isArray(orderItems) || orderItems.length === 0) return [];
+            const map = new Map();
+            orderItems.forEach(item => {
+                if (!item) return;
+                const nameKey = String(item.name || item.title || item.product || item._id || '').trim().toLowerCase();
+                const qty = Math.max(1, Number(item.qty || item.quantity || 1));
+                const price = Number(item.price || 0);
+                if (map.has(nameKey)) {
+                    const existing = map.get(nameKey);
+                    existing.qty = (Number(existing.qty || existing.quantity || 1)) + qty;
+                    existing.quantity = existing.qty;
+                    if (!existing.image && item.image) existing.image = item.image;
+                } else {
+                    map.set(nameKey, {
+                        ...item,
+                        qty: qty,
+                        quantity: qty,
+                        price: price
+                    });
+                }
+            });
+            return Array.from(map.values());
+        }
+
+        function showAccountCard() {
+            const name = currentUser.name || 'Valued Customer';
+            const email = currentUser.email || '';
+            const initial = name.charAt(0).toUpperCase() || 'U';
+
+            if (document.getElementById('userAvatar')) document.getElementById('userAvatar').textContent = initial;
+            if (document.getElementById('userGreeting')) document.getElementById('userGreeting').textContent = `Hello, ${name}`;
+            if (document.getElementById('userEmailDisplay')) document.getElementById('userEmailDisplay').textContent = email;
+        }
+
+        let profileRequest;
+        function loadUserProfile(isInitial = false) {
+            if (!profileRequest) profileRequest = refreshProfile(isInitial).finally(() => { profileRequest = null; });
+            return profileRequest;
+        }
+        async function refreshProfile(isInitial) {
+            if (!currentUser) return;
+
+            showAccountCard();
+
+            // Populate Form Fields from local cache if initial load
+            if (isInitial || !hasFormBeenPopulated) {
+                populateFormInputs(currentUser);
+            }
+
+            // Fetch live profile & order history from MongoDB + combine with local cache
+            let apiOrders = [];
+            try {
+                const res = await fetch(`${API_BASE}/api/users/profile/${currentUser._id}`);
+                if (res.status === 401 || isLoggingOut) return;
+                if (!res.ok) throw Error();
+                if (!isLoggingOut && res.ok) {
+                    const data = window.resolveApiImages(await res.json());
+                    if (data?.user?._id !== currentUser._id || !Array.isArray(data.orders)) throw Error();
+                    document.getElementById('profile-retry')?.remove();
+                    if (!isLoggingOut) {
+                        const u = data.user;
+                        currentUser = { ...currentUser, ...u };
+                        document.getElementById('userGreeting').textContent = 'Hello, ' + currentUser.name;
+                        document.getElementById('userEmailDisplay').textContent = currentUser.email;
+                        document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+                        if (!isLoggingOut && localStorage.getItem('arshith_user')) {
+                            localStorage.setItem('arshith_user', JSON.stringify(currentUser));
+                        }
+                        if (isInitial || !hasFormBeenPopulated) {
+                            populateFormInputs(currentUser);
+                        }
+                    }
+                    apiOrders = data.orders || [];
+                    document.getElementById('olderOrdersNote').hidden = data.user.emailVerified === true || data.user.role === 'admin';
+                }
+            } catch (err) {
+                if (!document.getElementById('profile-retry')) {
+                    const retry = document.createElement('button');
+                    retry.id = 'profile-retry';
+                    retry.type = 'button';
+                    retry.textContent = 'Could not refresh profile and orders. Retry';
+                    retry.onclick = async () => {
+                        retry.disabled = true;
+                        try { await loadUserProfile(false); } finally { retry.disabled = false; }
+                    };
+                    profilePanel.prepend(retry);
+                }
+                return;
+            }
+
+            // Never merge another account's local or guest orders into the live response.
+            const finalOrders = apiOrders.filter(isValidOrder);
+            try { localStorage.setItem('arshith_user_orders', JSON.stringify(finalOrders)); } catch {}
+
+            // Current Active Orders ONLY: Placed, Pending, Confirmed, Processing, Packed, Shipped, Dispatched (not Cancelled and not Delivered)
+            const activeOrders = finalOrders.filter(o => {
+                const st = (o.status || '').toLowerCase();
+                return st !== 'cancelled' && st !== 'delivered';
+            });
+
+            // Pass active orders ONLY to Current Order tab
+            renderCurrentActiveOrder(activeOrders);
+            // Pass ALL orders (active, delivered, cancelled) to Order History tab
+            renderUserOrders(finalOrders);
+        }
+
+        // Keep order status fresh without reloading the page all the time: every 30 seconds
+        // while an order tab is open, and once when the customer comes back to the app.
+        const orderTabOpen = () => document.querySelector('#tab-current-order.active, #tab-orders.active');
+        const canRefresh = () => currentUser && !document.hidden && !document.getElementById('profile-retry');
+        setInterval(() => { if (orderTabOpen() && canRefresh()) loadUserProfile(false); }, 30000);
+        document.addEventListener('visibilitychange', () => { if (canRefresh()) loadUserProfile(false); });
+
+        const esc = value => window.escapeHtml(String(value ?? ''));
+        const orderNumber = order => 'AF-' + String(order._id || order.transactionId || '').slice(-8).toUpperCase();
+        const money = value => '₹' + Number(value || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const orderDate = (order, time) => order.createdAt ? new Date(order.createdAt).toLocaleString('en-IN',
+            time ? { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' } : { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+        const statusOf = order => {
+            const status = String(order.status || 'Confirmed').toLowerCase();
+            if (status === 'cancelled') return 0;
+            if (status === 'delivered' || order.isDelivered) return 4;
+            if (['shipped', 'dispatched', 'out for delivery'].includes(status)) return 3;
+            return ['placed', 'pending'].includes(status) ? 1 : 2;
+        };
+        const statusPill = order => `<span class="order-pill is-${['cancelled', 'open', 'open', 'moving', 'done'][statusOf(order)]}">${esc(order.status || 'Confirmed')}</span>`;
+        const itemPhoto = item => item.image || '../assets/images/placeholder.svg';
+        const savedRatings = () => { try { return JSON.parse(localStorage.getItem('arshith_product_ratings') || '{}'); } catch { return {}; } };
+        const emptyOrders = (title, text) => `
+            <div class="orders-empty-state">
+                <h3>${title}</h3>
+                <p>${text}</p>
+                <a href="collections.html?category=all" class="shop-now-btn">Start Shopping</a>
+            </div>`;
+
+        function orderItems(order, canRate) {
+            const ratings = canRate ? savedRatings() : {};
+            return `<div class="order-items">${consolidateOrderItemsForDisplay(order.orderItems || []).map((item, index) => {
+                const qty = item.qty || item.quantity || 1;
+                const key = `rating_${order._id}_${index}`;
+                return `
+                <div class="order-item">
+                    <img src="${esc(itemPhoto(item))}" alt="" onerror="this.onerror=null;this.src='../assets/images/placeholder.svg'">
+                    <div class="order-item-text">
+                        <strong>${esc(item.name || item.title || 'Fresh Product')}</strong>
+                        <span>Qty ${esc(qty)}${item.unit || item.weight ? ' · ' + esc(item.unit || item.weight) : ''}</span>
+                        ${canRate ? `<button type="button" class="order-rate" id="rateBtn_${esc(key)}" data-rate-order="${esc(order._id)}" data-rate-index="${index}">${ratings[key] ? 'Rated ' + esc(ratings[key].rating) + '★' : 'Rate this product'}</button>` : ''}
+                    </div>
+                    <strong class="order-item-price">${money((item.price || 0) * qty)}</strong>
+                </div>`;
+            }).join('')}</div>`;
+        }
+
+        function orderFooter(order) {
+            const address = order.shippingAddress || {};
+            const place = [address.address, address.apartment, address.city, address.state, address.postalCode].filter(Boolean).map(esc).join(', ');
+            const method = String(order.paymentMethod || 'Online payment');
+            const cash = /cash|cod/i.test(method);
+            return `
+                <dl class="order-facts">
+                    ${place ? `<div><dt>Deliver to</dt><dd>${esc(order.customerName || currentUser?.name || '')}<br>${place}</dd></div>` : ''}
+                    <div><dt>Payment</dt><dd>${esc(method)} · ${order.refundStatus === 'due' ? 'Refund on the way (5 to 7 working days)' : order.refundStatus === 'refunded' ? 'Refunded' : order.isPaid ? 'Paid' : statusOf(order) === 0 ? 'Not paid' : cash ? 'Pay on delivery' : 'Pending'}</dd></div>
+                    ${order.coinsRedeemed ? `<div><dt>Fresh Coins used</dt><dd>${esc(order.coinsRedeemed)}</dd></div>` : ''}
+                    <div class="order-total"><dt>Total</dt><dd>${money(order.totalPrice)}</dd></div>
+                </dl>
+                ${[1, 2].includes(statusOf(order)) && order._id ? `<button type="button" class="order-cancel" data-cancel-order="${esc(order._id)}">Cancel order</button>` : ''}`;
+        }
+
+        let shownOrders = [], visibleOrders = 5, lastActive = '', lastHistory = '';
+
+        function renderCurrentActiveOrder(activeOrders) {
+            const container = document.getElementById('currentOrderContainer');
+            const state = JSON.stringify(activeOrders);
+            if (!container || state === lastActive) return;
+            lastActive = state;
+            const steps = ['Placed', 'Confirmed', 'Dispatched', 'Delivered'];
+            container.innerHTML = activeOrders.length ? activeOrders.map(order => `
+                <article class="order-card">
+                    <header class="order-head">
+                        <div><strong>#${esc(orderNumber(order))}</strong><span>${orderDate(order, true)}</span></div>
+                        ${statusPill(order)}
+                    </header>
+                    <ol class="order-steps">${steps.map((name, index) =>
+                        `<li class="${index < statusOf(order) ? 'is-done' : ''}"${index + 1 === statusOf(order) ? ' aria-current="step"' : ''}><i></i><span>${name}</span></li>`).join('')}</ol>
+                    ${orderItems(order, false)}
+                    ${orderFooter(order)}
+                </article>`).join('') : emptyOrders('No active order right now', 'When you place an order, you can follow it here.');
+        }
+
+        function renderUserOrders(orders) {
+            const container = document.getElementById('ordersContainer');
+            const state = visibleOrders + JSON.stringify(orders);
+            if (!container || state === lastHistory) return;
+            lastHistory = state;
+            shownOrders = orders;
+            const open = new Set([...container.querySelectorAll('details[open]')].map(node => node.dataset.order));
+            const more = orders.length - visibleOrders;
+            container.innerHTML = orders.length ? orders.slice(0, visibleOrders).map(order => {
+                const count = consolidateOrderItemsForDisplay(order.orderItems || []).length;
+                return `
+                <details class="order-card" data-order="${esc(order._id)}"${open.has(String(order._id)) ? ' open' : ''}>
+                    <summary class="order-head">
+                        <div><strong>#${esc(orderNumber(order))}</strong><span>${orderDate(order)} · ${count} ${count === 1 ? 'item' : 'items'}</span></div>
+                        <div class="order-head-end">${statusPill(order)}<strong>${money(order.totalPrice)}</strong></div>
+                    </summary>
+                    ${orderItems(order, statusOf(order) === 4)}
+                    ${orderFooter(order)}
+                </details>`;
+            }).join('') + (more > 0 ? `<button type="button" class="orders-more">Show ${Math.min(more, 10)} more</button>` : '')
+                : emptyOrders('No orders yet', 'Your orders will appear here after your first purchase.');
+        }
+
+        document.querySelector('.profile-content-card').addEventListener('click', event => {
+            const target = event.target.closest('button');
+            if (!target) return;
+            if (target.matches('.orders-more')) { visibleOrders += 10; renderUserOrders(shownOrders); }
+            if (target.dataset.cancelOrder) cancelUserOrder(target.dataset.cancelOrder, target);
+            if (target.dataset.rateOrder) {
+                const order = shownOrders.find(entry => String(entry._id) === target.dataset.rateOrder);
+                const item = order && consolidateOrderItemsForDisplay(order.orderItems)[target.dataset.rateIndex];
+                if (item) openLiveRatingPopup(order._id, target.dataset.rateIndex, item.name || item.title || 'Fresh Product', itemPhoto(item),
+                    ((item.price || 0) * (item.qty || item.quantity || 1)).toFixed(2), item.product || item._id || item.productId || '');
+            }
+        });
+
+        async function cancelUserOrder(orderId, button) {
+            if (!(await appConfirm(`Cancel order #${orderNumber({ _id: orderId })}? This cannot be undone.`))) return;
+            button.disabled = true;
+            button.textContent = 'Cancelling…';
+            try {
+                const res = await fetch(`${API_BASE}/api/orders/${orderId}/cancel`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.status === 401 || res.status === 403) {
+                    button.disabled = false;
+                    button.textContent = 'Cancel order';
+                    if (await appConfirm(`Our team needs to cancel this order for you. Contact us with order number #${orderNumber({ _id: orderId })} before it is dispatched.`, { ok: 'Contact us', cancel: 'Close', danger: false })) document.querySelector('[data-tab="help"]').click();
+                    return;
+                }
+                if (!res.ok) throw new Error(data.message || 'Could not cancel this order.');
+                showToast(data.message || 'Order cancelled.');
+                await loadUserProfile();
+            } catch (err) {
+                appAlert(err.message);
+                button.disabled = false;
+                button.textContent = 'Cancel order';
+            }
+        }
+
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-tab-btn').forEach(b => b.classList.remove('active'));
+
+            const target = document.getElementById(tabId === 'address' ? 'tab-profile' : `tab-${tabId}`);
+            if (target) target.classList.add('active');
+            if (btn) btn.classList.add('active');
+            if (tabId === 'profile' || tabId === 'address') {
+                document.querySelectorAll('#profileForm [data-view]').forEach(view => { view.hidden = view.dataset.view !== tabId; });
+                document.getElementById('profilePanelTitle').textContent = tabId === 'address' ? 'Delivery Address' : 'Personal Details';
+            }
+        }
+
+        async function handleUpdateProfile(e) {
+            e.preventDefault();
+            const btn = document.getElementById('saveProfileBtn');
+            const alertBox = document.getElementById('saveSuccessAlert');
+
+            const nameVal = document.getElementById('profileName').value.trim();
+            const phoneVal = document.getElementById('profilePhone').value.trim();
+            const streetVal = document.getElementById('profileStreet').value.trim();
+            const cityVal = document.getElementById('profileCity').value.trim();
+            const postalCodeVal = document.getElementById('profilePostalCode').value.trim();
+
+            const updatedData = {
+                name: nameVal || (currentUser ? currentUser.name : 'Valued Customer'),
+                phone: phoneVal,
+                street: streetVal,
+                city: cityVal,
+                postalCode: postalCodeVal
+            };
+
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/users/profile/${currentUser._id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(updatedData)
+                });
+
+                let data = null;
+                try { data = await response.json(); } catch (err) { }
+
+                if (response.ok && data) {
+                    currentUser = { ...currentUser, ...data };
+                } else {
+                    throw new Error(data?.message || 'Profile update failed');
+                }
+            } catch (err) {
+                btn.disabled = false;
+                btn.textContent = 'Save Changes';
+                window.showToast?.(err.message || 'Could not save profile');
+                return;
+            }
+            if (!isLoggingOut && currentUser) {
+                if (!isLoggingOut && localStorage.getItem('arshith_user')) {
+                    localStorage.setItem('arshith_user', JSON.stringify(currentUser));
+                }
+                hasFormBeenPopulated = true;
+
+                if (document.getElementById('userGreeting')) {
+                    document.getElementById('userGreeting').textContent = `Hello, ${currentUser.name || 'Valued Customer'}`;
+                }
+                if (document.getElementById('userAvatar')) {
+                    document.getElementById('userAvatar').textContent = (currentUser.name || 'U').charAt(0).toUpperCase();
+                }
+
+                if (alertBox) {
+                    alertBox.style.display = 'flex';
+                    setTimeout(() => { alertBox.style.display = 'none'; }, 3500);
+                }
+
+                if (typeof showToast === 'function') {
+                    showToast('Profile details updated successfully!');
+                }
+
+                btn.disabled = false;
+                btn.textContent = 'Save Changes';
+            }
+        }
+
+        async function handleChangePassword(e) {
+            e.preventDefault();
+            const pass = document.getElementById('newPass').value;
+            const confirmPass = document.getElementById('confirmNewPass').value;
+            const btn = document.getElementById('savePasswordBtn');
+            const alertBox = document.getElementById('passwordSuccessAlert');
+
+            if (pass !== confirmPass) {
+                alert('Passwords do not match');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Updating...';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/users/change-password/${currentUser._id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ currentPassword: document.getElementById('currentPass').value, newPassword: pass })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Failed to update password');
+                }
+
+                document.getElementById('passwordForm').reset();
+                if (alertBox) {
+                    alertBox.style.display = 'flex';
+                    setTimeout(() => { alertBox.style.display = 'none'; }, 3500);
+                }
+
+                if (typeof showToast === 'function') {
+                    showToast('Password changed. Sign in again to continue.');
+                }
+                window.clearCustomerSession();
+                location.replace('/pages/auth/login.html');
+            } catch (error) {
+                window.showToast(error.message || 'Could not update password.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Update Password';
+            }
+        }
+
+        // Live Rating & Description Popup Modal Logic (Above the Money)
+        let currentRatingOrderId = '';
+        let currentRatingItemIdx = '';
+        let currentRatingProductName = '';
+        let currentRatingProductId = '';
+        let currentSelectedLiveStars = 5;
+
+        const starLabels = {
+            5: '5 Stars — Excellent / Loved it!',
+            4: '4 Stars — Very Good / High Quality',
+            3: '3 Stars — Good / Average Quality',
+            2: '2 Stars — Below Average',
+            1: '1 Star — Poor / Disappointed'
+        };
+
+        window.openLiveRatingPopup = function (orderId, itemIdx, productName, productImg, productPrice, productId) {
+            currentRatingOrderId = orderId;
+            currentRatingItemIdx = itemIdx;
+            currentRatingProductName = productName || 'Fresh Product';
+            currentRatingProductId = productId || '';
+            currentSelectedLiveStars = 5;
+
+            const modal = document.getElementById('liveRatingPopupModal');
+            const titleEl = document.getElementById('popupProdTitle');
+            const imgEl = document.getElementById('popupProdImg');
+            const priceEl = document.getElementById('popupProdPrice');
+            const authorInput = document.getElementById('popupReviewerName');
+
+            if (titleEl) titleEl.textContent = currentRatingProductName;
+            if (imgEl && productImg) imgEl.src = productImg;
+            if (priceEl) priceEl.textContent = '\u20b9' + productPrice;
+
+            if (authorInput && currentUser && currentUser.name) {
+                authorInput.value = currentUser.name;
+            }
+
+            // Check if already rated before
+            const itemKey = `rating_${orderId}_${itemIdx}`;
+            try {
+                const stored = JSON.parse(localStorage.getItem('arshith_product_ratings') || '{}');
+                if (stored[itemKey]) {
+                    currentSelectedLiveStars = stored[itemKey].rating || 5;
+                    const descEl = document.getElementById('popupReviewDescription');
+                    if (descEl && stored[itemKey].comment) descEl.value = stored[itemKey].comment;
+                }
+            } catch (e) { }
+
+            updateLiveStarDisplay(currentSelectedLiveStars);
+
+            if (modal) {
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        };
+
+        window.closeLiveRatingPopup = function () {
+            const modal = document.getElementById('liveRatingPopupModal');
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        };
+
+        window.setLiveStarRating = function (starVal) {
+            currentSelectedLiveStars = Number(starVal);
+            updateLiveStarDisplay(currentSelectedLiveStars);
+        };
+
+        function updateLiveStarDisplay(stars) {
+            const starBtns = document.querySelectorAll('.interactive-star-btn');
+            starBtns.forEach((btn, idx) => {
+                const val = idx + 1;
+                if (val <= stars) {
+                    btn.style.color = 'var(--brand-orange)';
+                    btn.textContent = '★';
+                } else {
+                    btn.style.color = 'rgba(1, 50, 48, .28)';
+                    btn.textContent = '☆';
+                }
+            });
+
+            const lbl = document.getElementById('liveStarSelectedLabel');
+            if (lbl) lbl.textContent = starLabels[stars] || `${stars} Stars`;
+
+            const dropdown = document.getElementById('popupRatingDropdown');
+            if (dropdown) dropdown.value = String(stars);
+        }
+
+        window.handleLiveRatingSubmit = async function (e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitLiveRatingBtn');
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'Saving Rating...';
+            }
+
+            const rating = currentSelectedLiveStars || Number(document.getElementById('popupRatingDropdown').value) || 5;
+            const name = (document.getElementById('popupReviewerName').value || '').trim();
+            const comment = (document.getElementById('popupReviewDescription').value || '').trim();
+            const email = (currentUser && currentUser.email) ? currentUser.email : 'customer@arshithfresh.com';
+
+            if (!comment) {
+                if (typeof showToast === 'function') showToast('Please write a short feedback before submitting.');
+                if (btn) { btn.disabled = false; btn.textContent = 'Submit Rating'; }
+                return;
+            }
+
+            const itemKey = `rating_${currentRatingOrderId}_${currentRatingItemIdx}`;
+
+            try {
+                // 1. Save locally (keyed by itemKey AND by productId for cross-page sync)
+                const stored = JSON.parse(localStorage.getItem('arshith_product_ratings') || '{}');
+                const reviewData = {
+                    orderId: currentRatingOrderId,
+                    productId: currentRatingProductId,
+                    productName: currentRatingProductName,
+                    rating,
+                    title: name ? `Review by ${name}` : 'Customer Review',
+                    comment,
+                    name,
+                    email,
+                    verifiedPurchase: true,
+                    date: new Date().toISOString()
+                };
+                stored[itemKey] = reviewData;
+                // Also key by productId so product page can look it up
+                if (currentRatingProductId) {
+                    stored[`pid_${currentRatingProductId}`] = reviewData;
+                }
+                localStorage.setItem('arshith_product_ratings', JSON.stringify(stored));
+
+                // 2. POST to real /api/reviews backend endpoint
+                try {
+                    const payload = {
+                        productId: currentRatingProductId || currentRatingProductName,
+                        productName: currentRatingProductName,
+                        customerName: name || 'Verified Customer',
+                        customerEmail: email,
+                        rating: Number(rating),
+                        title: name ? `Review by ${name}` : 'Customer Review',
+                        comment,
+                        verifiedPurchase: true,
+                        images: []
+                    };
+                    const apiRes = await fetch(`${API_BASE}/api/reviews`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    // If backend saved successfully, store the returned _id for editing later
+                    if (apiRes.ok) {
+                        const saved = await apiRes.json();
+                        if (saved && saved._id && stored[itemKey]) {
+                            stored[itemKey].backendId = saved._id;
+                            if (currentRatingProductId && stored[`pid_${currentRatingProductId}`]) {
+                                stored[`pid_${currentRatingProductId}`].backendId = saved._id;
+                            }
+                            localStorage.setItem('arshith_product_ratings', JSON.stringify(stored));
+                        }
+                    }
+                } catch (apiErr) {
+                    console.warn('Backend review save failed, review saved locally:', apiErr);
+                }
+
+                if (typeof showToast === 'function') {
+                    showToast('\u2728 Thank you! Your ' + rating + '-star review has been submitted and will appear on the product page.');
+                } else {
+                    alert('Thank you for your review! It will appear on the product page.');
+                }
+
+                // 3. Update the trigger button above the money in real time
+                const rateTriggerBtn = document.getElementById(`rateBtn_${itemKey}`);
+                if (rateTriggerBtn) {
+                    rateTriggerBtn.textContent = 'Rated ' + rating + '\u2605';
+                }
+
+                closeLiveRatingPopup();
+            } catch (err) {
+                if (typeof showToast === 'function') {
+                    showToast('Could not save rating. Please try again.');
+                }
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = 'Submit Rating \u2728';
+                }
+            }
+        };
+
+    </script>
+
+    <!-- LIVE RATING & DESCRIPTION POPUP MODAL (ABOVE MONEY TRIGGER) -->
+    <div id="liveRatingPopupModal"
+        style="display: none; position: fixed; inset: 0; background: rgba(1, 50, 48, .55); backdrop-filter: none; z-index: 99999; align-items: center; justify-content: center; padding: 20px;">
+        <div
+            style="background: var(--brand-cream); border-radius: 18px; width: 100%; max-width: 500px; padding: 28px 32px; box-shadow: none; position: relative; animation: fadeInModal 0.25s ease-out; border: 1px solid var(--brand-teal);">
+
+            <!-- Modal Header -->
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px;">
+                <div style="display: flex; align-items: center; gap: 14px;">
+                    <img id="popupProdImg"
+                        src="https://cdn.shopify.com/s/files/1/0858/0772/6869/collections/spice_200x200_crop_center.png?v=1746963495"
+                        style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; border: 1.5px solid var(--brand-teal); background: var(--brand-cream);">
+                    <div>
+                        <h3 id="popupProdTitle"
+                            style="margin: 0 0 3px 0; font-size: 16.5px; color: var(--brand-teal); font-weight: 800; line-height: 1.3;">
+                            Product Name</h3>
+                        <span id="popupProdPrice"
+                            style="font-size: 14px; font-weight: 700; color: var(--brand-teal);">₹0.00</span>
+                    </div>
+                </div>
+                <button type="button" onclick="closeLiveRatingPopup()"
+                    style="background: var(--brand-cream); border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 20px; cursor: pointer; color: var(--brand-teal); display: flex; align-items: center; justify-content: center; transition: all 0.15s;"
+                    onmouseover="this.style.background='#e2e8f0'"
+                    onmouseout="this.style.background='#f1f5f9'">&times;</button>
+            </div>
+
+            <form onsubmit="handleLiveRatingSubmit(event)">
+
+                <!-- Live Interactive Star Rating Row -->
+                <div
+                    style="background: var(--brand-cream); border: 1.5px solid var(--brand-teal); border-radius: 14px; padding: 16px; margin-bottom: 18px; text-align: center;">
+                    <div
+                        style="font-size: 12.5px; font-weight: 700; color: var(--brand-teal); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">
+                        Tap to Rate Product</div>
+
+                    <div
+                        style="display: flex; justify-content: center; gap: 8px; font-size: 32px; cursor: pointer; margin-bottom: 6px;">
+                        <span class="interactive-star-btn" onclick="setLiveStarRating(1)"
+                            style="color: var(--brand-orange); transition: transform 0.15s ease;"
+                            onmouseover="this.style.transform='scale(1.25)'"
+                            onmouseout="this.style.transform='scale(1)'">★</span>
+                        <span class="interactive-star-btn" onclick="setLiveStarRating(2)"
+                            style="color: var(--brand-orange); transition: transform 0.15s ease;"
+                            onmouseover="this.style.transform='scale(1.25)'"
+                            onmouseout="this.style.transform='scale(1)'">★</span>
+                        <span class="interactive-star-btn" onclick="setLiveStarRating(3)"
+                            style="color: var(--brand-orange); transition: transform 0.15s ease;"
+                            onmouseover="this.style.transform='scale(1.25)'"
+                            onmouseout="this.style.transform='scale(1)'">★</span>
+                        <span class="interactive-star-btn" onclick="setLiveStarRating(4)"
+                            style="color: var(--brand-orange); transition: transform 0.15s ease;"
+                            onmouseover="this.style.transform='scale(1.25)'"
+                            onmouseout="this.style.transform='scale(1)'">★</span>
+                        <span class="interactive-star-btn" onclick="setLiveStarRating(5)"
+                            style="color: var(--brand-orange); transition: transform 0.15s ease;"
+                            onmouseover="this.style.transform='scale(1.25)'"
+                            onmouseout="this.style.transform='scale(1)'">★</span>
+                    </div>
+
+                    <div id="liveStarSelectedLabel" style="font-size: 13.5px; font-weight: 700; color: var(--brand-teal);">5 Stars — Excellent / Loved it!</div>
+                </div>
+
+                <!-- Star Rating Dropdown -->
+                <div hidden>
+                    <label
+                        style="display: block; font-size: 13px; font-weight: 700; color: var(--brand-teal); margin-bottom: 6px;">Or
+                        Choose Rating from Dropdown *</label>
+                    <select id="popupRatingDropdown" onchange="setLiveStarRating(this.value)" required
+                        style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--brand-teal); border-radius: 8px; font-size: 13.5px; font-weight: 600; color: var(--brand-teal); background: var(--brand-cream); cursor: pointer; outline: none;">
+                        <option value="5" selected>5 Stars (Excellent / Highly Recommended)</option>
+                        <option value="4">4 Stars (Very Good / High Quality)</option>
+                        <option value="3">3 Stars (Good / Average Quality)</option>
+                        <option value="2">2 Stars (Below Average)</option>
+                        <option value="1">1 Star (Poor / Disappointed)</option>
+                    </select>
+                </div>
+
+                <!-- Customer Name -->
+                <div style="margin-bottom: 16px;">
+                    <label
+                        style="display: block; font-size: 13px; font-weight: 700; color: var(--brand-teal); margin-bottom: 6px;">Your
+                        Name *</label>
+                    <input type="text" id="popupReviewerName" required placeholder="e.g. Ramesh Kumar"
+                        style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--brand-teal); border-radius: 8px; font-size: 13.5px; box-sizing: border-box; outline: none;">
+                </div>
+
+                <!-- Product Description & Feedback -->
+                <div style="margin-bottom: 22px;">
+                    <label
+                        style="display: block; font-size: 13px; font-weight: 700; color: var(--brand-teal); margin-bottom: 6px;">Your Review *</label>
+                    <textarea id="popupReviewDescription" required
+                        placeholder="Tell us about the product freshness, taste, aroma, purity, and delivery experience..."
+                        rows="3"
+                        style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--brand-teal); border-radius: 8px; font-size: 13.5px; font-family: inherit; box-sizing: border-box; outline: none; resize: vertical; line-height: 1.5;"></textarea>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="display: flex; justify-content: flex-end; gap: 12px;">
+                    <button type="button" onclick="closeLiveRatingPopup()"
+                        style="background: var(--brand-cream); color: var(--brand-teal); border: 1px solid var(--brand-teal); padding: 10px 20px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background 0.15s;"
+                        onmouseover="this.style.background='#e2e8f0'"
+                        onmouseout="this.style.background='#f1f5f9'">Cancel</button>
+                    <button type="submit" id="submitLiveRatingBtn"
+                        style="background: var(--brand-teal); color: var(--brand-cream); border: none; padding: 10px 26px; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: background 0.15s;"
+                        onmouseover="this.style.background='#0b542a'"
+                        onmouseout="this.style.background='#0f7139'">Submit Rating</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

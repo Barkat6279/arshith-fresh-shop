@@ -61,6 +61,7 @@ app.use('/api/banners',     bannerRoutes);
 app.use('/api/chat',        chatRoutes);
 app.use('/api/location',    locationRoutes);
 app.use('/api/settings/delivery', deliverySettingsRoutes);
+app.use('/api/app',         require('./routes/appVersionRoutes'));
 
 
 // Never return Express error pages or parser details with account data.

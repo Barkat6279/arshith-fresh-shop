@@ -59,3 +59,66 @@ test('donation: the chosen amount is marked, can change, and can be removed', ()
   context.show(0); assert.deepEqual(marked(), []); assert.equal(parts.donationChosen.hidden, true);
   assert.match(checkout, /\.feed-chip\.active \{/);
 });
+
+// Payment waiting: the store is asked once at a time, at once after a UPI app, and never for ever.
+function paymentPage(answers) {
+  const seen = { finished: [], cancelled: [], reset: 0, closed: 0, calls: 0, open: 0, mostOpen: 0 }, listeners = {}, timers = [];
+  const context = vm.createContext({
+    console: { warn() {} }, AbortSignal, Date, JSON, Promise, Error, API_BASE: '',
+    setTimeout: (fn, ms) => timers.push({ fn, ms }), clearTimeout: id => { if (timers[id - 1]) timers[id - 1].fn = null; },
+    localStorage: { removeItem() {} },
+    document: { hidden: false, getElementById: () => ({ checked: true }), addEventListener: (n, fn) => { listeners[n] = fn; }, removeEventListener: n => { delete listeners[n]; } },
+    fetch: async (url, options) => {
+      seen.calls++; seen.last = { url, options }; seen.mostOpen = Math.max(seen.mostOpen, ++seen.open);
+      await new Promise(setImmediate); seen.open--;
+      const next = answers.length > 1 ? answers.shift() : answers[0];
+      if (next instanceof Error) throw next;
+      return { ok: next.status === undefined, json: async () => next };
+    },
+    finishOrder: (...a) => seen.finished.push(a), showPaidButCancelled: m => seen.cancelled.push(m)
+  });
+  vm.runInContext(between(checkout, '        async function paymentRequest(', '        // The payment window script is fetched again')
+    + between(checkout, '        let stopPaymentWatch', '        // Money was taken but'), context);
+  seen.next = async () => { const t = timers.filter(x => x.fn).at(-1), fn = t.fn; t.fn = null; await fn(); };
+  return { seen, context, listeners, watch: () => context.watchPayment('o1', 165, () => seen.closed++, () => seen.reset++) };
+}
+test('payment: coming back from the UPI app finishes the order at once, and only once', async () => {
+  const page = paymentPage([{ success: true, isPaid: false }, { success: true, isPaid: true, order: { _id: 'o1', razorpayPaymentId: 'pay_1' } }]);
+  const watch = page.watch();
+  await page.seen.next();
+  assert.equal(page.seen.finished.length, 0);
+  page.listeners.visibilitychange(); page.listeners.visibilitychange();
+  await watch.look();
+  assert.deepEqual([page.seen.finished.length, page.seen.closed, page.seen.mostOpen, page.seen.calls], [1, 1, 1, 2]);
+  assert.equal(watch.stopped(), true);
+  assert.equal(page.listeners.visibilitychange, undefined);
+  await watch.look();
+  assert.equal(page.seen.calls, 2);
+});
+test('payment: a lost connection is asked again, a refund is explained, and waiting ends', async () => {
+  const page = paymentPage([new TypeError('Failed to fetch'), { success: false, isPaid: true, cancelled: true, message: 'refund' }]);
+  page.watch();
+  await page.seen.next(); await page.seen.next();
+  assert.deepEqual([...page.seen.cancelled], ['refund']);
+  assert.deepEqual([page.seen.finished.length, page.seen.reset], [0, 1]);
+  const never = paymentPage([{ success: true, isPaid: false }]), watch = never.watch();
+  let ended = 0;
+  watch.endAfter(-1, () => ended++);
+  await watch.look();
+  assert.deepEqual([ended, watch.stopped(), never.seen.finished.length], [1, true, 0]);
+});
+test('payment: every payment call has a time limit and no pop-up freezes the Razorpay window', () => {
+  const flow = between(checkout, '            // RAZORPAY PAYMENT FLOW', '        // Every payment call has a time limit');
+  assert.doesNotMatch(flow, /await fetch\(/);
+  assert.doesNotMatch(between(flow, "'payment.failed'", '});'), /alert\(/);
+  assert.match(fs.readFileSync(path.join(root, 'backend/routes/paymentRoutes.js'), 'utf8'), /defaults\.timeout = 15000/);
+});
+test('checkout news box: a ticked box saves the address, an unticked one sends nothing', async () => {
+  const page = paymentPage([{ success: true }]);
+  page.context.saveNewsChoice('a@example.invalid');
+  assert.equal(page.seen.last.url, '/api/newsletter/subscribers');
+  assert.deepEqual(JSON.parse(page.seen.last.options.body), { email: 'a@example.invalid' });
+  page.context.document.getElementById = () => ({ checked: false });
+  page.context.saveNewsChoice('b@example.invalid');
+  assert.equal(page.seen.calls, 1);
+});

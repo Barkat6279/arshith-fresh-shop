@@ -13,7 +13,9 @@ function gateway() {
   const keySecret = process.env.RAZORPAY_KEY_SECRET;
   const mode = process.env.RAZORPAY_MODE || 'test';
   if (!['test','live'].includes(mode) || !keyId?.startsWith('rzp_' + mode + '_') || !keySecret) fail(503, 'PAYMENT_GATEWAY_NOT_CONFIGURED');
-  return { client: new Razorpay({ key_id: keyId, key_secret: keySecret }), keyId, keySecret };
+  const client = new Razorpay({ key_id: keyId, key_secret: keySecret });
+  client.api.rq.defaults.timeout = 15000; // Razorpay's library waits forever by default.
+  return { client, keyId, keySecret };
 }
 module.exports = createPaymentRouter({ Order, mongoose,
   quote: createQuoter({ Product, Coupon, DeliverySettings }),

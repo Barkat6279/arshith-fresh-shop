@@ -203,7 +203,7 @@
     notice('Checking your session...', false, true);
     document.addEventListener('session-slow', () => {
       const status = document.querySelector('#session-status[data-gate]');
-      if (status && !status.querySelector('button')) status.textContent = 'Waking up the server. This can take up to a minute...';
+      if (status && !status.querySelector('button')) status.textContent = 'Still connecting. This can take up to a minute...';
     });
   }
   async function restore() {
@@ -243,6 +243,8 @@
     return checking;
   }
   const ready = check();
+  // Start waking a sleeping server while the customer is still typing.
+  if ((authForm || adminLogin) && !start) fetch(window.storeApiOrigin + '/api/health', { cache: 'no-store' }).catch(() => {});
   window.StoreSession = { ready, accept, request, logout, clear, expire, destination, credential };
   window.clearCustomerSession = clear;
   window.handleLogout = logout;

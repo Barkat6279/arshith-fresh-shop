@@ -291,7 +291,7 @@
 
         document.addEventListener('session-slow', () => {
             const button = document.getElementById('loginSubmitBtn');
-            if (button.disabled) button.innerText = 'Waking up the server...';
+            if (button.disabled) button.innerText = 'Still connecting, please wait...';
         });
 
         async function handleLoginForm(e) {

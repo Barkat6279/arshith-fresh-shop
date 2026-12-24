@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../assets/css/cart.css">
 
     <!-- Razorpay Standard Checkout SDK -->
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script async src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
     <style>
         /* GLOBAL RESET & BOX SIZING */
@@ -3192,38 +3192,40 @@
             }
 
             // RAZORPAY PAYMENT FLOW
+            const resetButton = () => {
+                if (btn) btn.disabled = false;
+                if (btnText) btnText.textContent = payButtonLabel();
+            };
             if (btn) btn.disabled = true;
             if (btnText) btnText.textContent = "Connecting to Razorpay...";
+            const slowNote = setTimeout(() => {
+                if (btnText) btnText.textContent = "Still connecting, please wait...";
+            }, 6000);
 
             try {
+                await loadRazorpay();
                 // Step A: Request Razorpay Order from Backend
-                const createRes = await fetch(`${API_BASE}/api/payment/create-order`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        customerName: fullName,
-                        customerEmail: contact,
-                        customerPhone: phone,
-                        orderItems,
-                        shippingAddress,
-                        billingAddress,
-                        itemsPrice: subtotal,
-                        discountPrice: appliedDiscount,
-                        couponCode: appliedCouponCode,
-                        redeemCoins: redeemedCoinsDiscount > 0,
-                        shippingPrice: deliveryCharge,
-                        donationAmount: selectedDonationAmount,
-                        totalPrice: finalTotal
-                    })
-                });
+                const { res: createRes, data: createData } = await paymentRequest("/api/payment/create-order", {
+                    customerName: fullName,
+                    customerEmail: contact,
+                    customerPhone: phone,
+                    orderItems,
+                    shippingAddress,
+                    billingAddress,
+                    itemsPrice: subtotal,
+                    discountPrice: appliedDiscount,
+                    couponCode: appliedCouponCode,
+                    redeemCoins: redeemedCoinsDiscount > 0,
+                    shippingPrice: deliveryCharge,
+                    donationAmount: selectedDonationAmount,
+                    totalPrice: finalTotal
+                }, 75000); // A sleeping server can need up to a minute.
 
-                const createData = await createRes.json();
                 if (!createRes.ok || !createData.success) {
-                    if (createData && createData.maintenance) {
+                    if (createData.maintenance) {
                         isPaymentMaintenanceHold = true;
                         openPaymentMaintenanceModal(createData.message);
-                        if (btn) btn.disabled = false;
-                        if (btnText) btnText.textContent = `Pay ₹${Math.round(finalTotal)} via Razorpay`;
+                        resetButton();
                         return;
                     }
                     throw new Error(createData.message || "Could not initialize Razorpay checkout");
@@ -3231,23 +3233,23 @@
 
                 const rzpOrder = createData.order;
                 const dbOrderId = createData.dbOrderId;
-                const rzpKey = createData.key;
-
-                console.log("🛒 [Razorpay Order Created on Server]:", {
-                    razorpayOrderId: rzpOrder.id,
-                    dbOrderId: dbOrderId,
-                    amount: rzpOrder.amount
-                });
 
                 // Store pending order ID for page reload recovery
                 try {
                     if (dbOrderId) localStorage.setItem("pending_arshith_order_id", dbOrderId);
                 } catch(e) {}
+                saveNewsChoice(contact);
 
                 let rzpInstance = null;
+                let confirming = false;
+                let lastFailure = "";
+                const closeWindow = () => { try { rzpInstance.close(); } catch(e) {} };
+                const tellServer = (status, reason) => {
+                    paymentRequest("/api/payment/payment-incomplete", { dbOrderId, status, reason }, 20000).catch(() => {});
+                };
                 const options = {
                     webview_intent: true,
-                    key: rzpKey,
+                    key: createData.key,
                     amount: rzpOrder.amount,
                     currency: rzpOrder.currency || "INR",
                     name: "Arshith Fresh",
@@ -3263,138 +3265,152 @@
                         color: "#0f7139"
                     },
                     handler: async function (response) {
-                        console.log("\n==========================================");
-                        console.log("💳 [Razorpay Checkout Success Handler]");
-                        console.log("   razorpay_order_id:  ", response.razorpay_order_id || rzpOrder.id);
-                        console.log("   razorpay_payment_id:", response.razorpay_payment_id);
-                        console.log("   razorpay_signature: ", response.razorpay_signature ? "RECEIVED ✓" : "MISSING ❌");
-                        console.log("   Preserved dbOrderId:", dbOrderId);
-                        console.log("==========================================\n");
-
-                        if (typeof rzpStatusPoller !== "undefined" && rzpStatusPoller) clearInterval(rzpStatusPoller);
-                        if (btnText) btnText.textContent = "Verifying payment securely with server...";
+                        confirming = true;
+                        if (btn) btn.disabled = true;
+                        if (btnText) btnText.textContent = "Payment done. Confirming your order...";
+                        // The watcher keeps asking as well, so a lost answer here cannot leave the customer waiting.
+                        let answer = null;
                         try {
-                            const verifyRes = await fetch(`${API_BASE}/api/payment/verify`, {
-                                method: "POST",
-                                headers: { "Content-Type": "application/json" },
-                                body: JSON.stringify({
-                                    razorpay_order_id: response.razorpay_order_id || rzpOrder.id,
-                                    razorpay_payment_id: response.razorpay_payment_id,
-                                    razorpay_signature: response.razorpay_signature,
-                                    dbOrderId: dbOrderId
-                                })
-                            });
-
-                            const verifyData = await verifyRes.json();
-                            console.log("📡 [POST /api/payment/verify Response]:", verifyData);
-
-                            if (verifyRes.ok && verifyData.success) {
-                                try {
-                                    if (rzpInstance && typeof rzpInstance.close === "function") {
-                                        rzpInstance.close();
-                                    }
-                                } catch(e) {}
-                                try { localStorage.removeItem("pending_arshith_order_id"); } catch(e) {}
-                                finishOrder(verifyData.orderId || dbOrderId, "Razorpay (Online)", response.razorpay_payment_id, finalTotal);
-                            } else {
-                                console.error("❌ Payment verification failed:", verifyData);
-                                if (verifyData.cancelled) showPaidButCancelled(verifyData.message);
-                                else alert("Payment verification error: " + (verifyData.message || "Invalid signature. Payment could not be verified."));
-                                if (btn) btn.disabled = false;
-                                if (btnText) btnText.textContent = `Pay ₹${finalTotal.toFixed(2)} via Razorpay`;
-                            }
+                            answer = await paymentRequest("/api/payment/verify", {
+                                razorpay_order_id: response.razorpay_order_id || rzpOrder.id,
+                                razorpay_payment_id: response.razorpay_payment_id,
+                                razorpay_signature: response.razorpay_signature,
+                                dbOrderId: dbOrderId
+                            }, 30000);
                         } catch (vErr) {
-                            console.error("❌ Verification network error:", vErr);
-                            alert("Payment verification network error: " + vErr.message);
-                            if (btn) btn.disabled = false;
-                            if (btnText) btnText.textContent = `Pay ₹${finalTotal.toFixed(2)} via Razorpay`;
+                            console.warn("Payment confirmation was not answered, checking the order instead.");
+                        }
+                        if (watch.stopped()) return; // Already finished by the watcher.
+                        if (answer && answer.res.ok && answer.data.success) {
+                            watch.stop();
+                            closeWindow();
+                            try { localStorage.removeItem("pending_arshith_order_id"); } catch(e) {}
+                            finishOrder(dbOrderId, "Razorpay (Online)", response.razorpay_payment_id, finalTotal);
+                        } else if (answer && answer.data.cancelled) {
+                            watch.stop();
+                            showPaidButCancelled(answer.data.message);
+                            resetButton();
+                        } else {
+                            watch.endAfter(60000, () => {
+                                alert("Your payment is not confirmed yet. Please do not pay again. Check My Orders in a few minutes, or contact us with payment number " + response.razorpay_payment_id + ".");
+                                resetButton();
+                            });
                         }
                     },
                     modal: {
-                        ondismiss: function () {
-                            console.log("ℹ️ Razorpay checkout modal dismissed by user.");
-                            if (typeof rzpStatusPoller !== "undefined" && rzpStatusPoller) clearInterval(rzpStatusPoller);
-                            if (dbOrderId) {
-                                fetch(`${API_BASE}/api/payment/payment-incomplete`, {
-                                    method: "POST",
-                                    headers: { "Content-Type": "application/json" },
-                                    body: JSON.stringify({
-                                        dbOrderId,
-                                        status: "dismissed",
-                                        reason: "Customer closed Razorpay payment modal without paying."
-                                    })
-                                }).catch(() => {});
-                            }
-                            if (btn) btn.disabled = false;
-                            if (btnText) btnText.textContent = `Pay ₹${finalTotal.toFixed(2)} via Razorpay`;
+                        ondismiss: async function () {
+                            if (confirming || watch.stopped()) return;
+                            if (btnText) btnText.textContent = "Checking your payment...";
+                            tellServer(lastFailure ? "failed" : "dismissed", lastFailure || "Customer closed Razorpay payment modal without paying.");
+                            // A UPI payment can still arrive after the window is closed, so look now and for a little longer.
+                            await watch.look();
+                            if (watch.stopped()) return;
+                            watch.endAfter(180000);
+                            resetButton();
+                            if (lastFailure) showToast("Payment failed: " + lastFailure);
                         }
                     }
                 };
 
-                let rzpStatusPoller = null;
-                let modalSuccessfullyOpened = false;
-
-                if (typeof Razorpay !== "undefined" && rzpKey) {
-                    try {
-                        rzpInstance = new Razorpay(options);
-                        window.ArshithClosePayment = () => rzpInstance.close();
-                        rzpInstance.on('payment.failed', function (resp){
-                            if (rzpStatusPoller) clearInterval(rzpStatusPoller);
-                            const errMsg = resp.error ? resp.error.description : 'Transaction declined';
-                            if (dbOrderId) {
-                                fetch(`${API_BASE}/api/payment/payment-incomplete`, {
-                                    method: "POST",
-                                    headers: { "Content-Type": "application/json" },
-                                    body: JSON.stringify({
-                                        dbOrderId,
-                                        status: "failed",
-                                        reason: errMsg
-                                    })
-                                }).catch(() => {});
-                            }
-                            alert('Payment Failed: ' + errMsg);
-                            if (btn) btn.disabled = false;
-                            if (btnText) btnText.textContent = `Pay ₹${finalTotal.toFixed(2)} via Razorpay`;
-                        });
-                        rzpInstance.open();
-                        modalSuccessfullyOpened = true;
-
-                        // Start status poller to auto-detect payment completion
-                        rzpStatusPoller = setInterval(async () => {
-                            try {
-                                if (!dbOrderId) return;
-                                const pRes = await fetch(`${API_BASE}/api/payment/check-status/${dbOrderId}`);
-                                if (pRes.ok) {
-                                    const pData = await pRes.json();
-                                    if (pData.cancelled) {
-                                        clearInterval(rzpStatusPoller);
-                                        try { rzpInstance.close(); } catch(e) {}
-                                        showPaidButCancelled(pData.message);
-                                    } else if (pData.success && pData.isPaid && pData.order) {
-                                        clearInterval(rzpStatusPoller);
-                                        try { if (rzpInstance && typeof rzpInstance.close === "function") rzpInstance.close(); } catch(e) {}
-                                        try { localStorage.removeItem("pending_arshith_order_id"); } catch(e) {}
-                                        finishOrder(pData.order._id || dbOrderId, "Razorpay (Online)", pData.order.razorpayPaymentId || "Paid", finalTotal);
-                                    }
-                                }
-                            } catch(e) {}
-                        }, 2500);
-                    } catch (sdkErr) {
-                        console.warn("⚠️ Razorpay SDK open failed, secure checkout unavailable:", sdkErr);
-                        modalSuccessfullyOpened = false;
-                    }
-                }
-
-                if (!modalSuccessfullyOpened) {
-                    throw new Error("Secure payment checkout is unavailable. Please try again later.");
-                }
+                rzpInstance = new Razorpay(options);
+                window.ArshithClosePayment = closeWindow;
+                // Razorpay shows the failure and a retry in its own window. A pop-up here would freeze that window.
+                rzpInstance.on('payment.failed', function (resp) {
+                    lastFailure = resp.error?.description || "The payment was declined.";
+                });
+                const watch = watchPayment(dbOrderId, finalTotal, closeWindow, resetButton);
+                try { rzpInstance.open(); } catch (openError) { watch.stop(); throw openError; }
 
             } catch (err) {
                 console.error("Checkout error:", err);
-                alert("Checkout failed: " + err.message);
-                if (btn) btn.disabled = false;
-                if (btnText) btnText.textContent = `Pay ₹${finalTotal.toFixed(2)} via Razorpay`;
+                const timedOut = err.name === "TimeoutError" || err.name === "AbortError";
+                const offline = err.name === "TypeError" && /fetch/i.test(err.message);
+                alert(timedOut ? "The store is taking too long to answer. No money was taken. Please try again."
+                    : offline ? "No connection to the store. No money was taken. Please check your internet and try again."
+                    : "Checkout failed: " + err.message);
+                resetButton();
+            } finally {
+                clearTimeout(slowNote);
             }
+        }
+
+        // Every payment call has a time limit, so the button can never wait forever.
+        async function paymentRequest(path, body, limit) {
+            const res = await fetch(API_BASE + path, {
+                method: body ? "POST" : "GET",
+                ...(body ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {}),
+                signal: AbortSignal.timeout(limit)
+            });
+            const data = await res.json().catch(error => {
+                if (error.name === "SyntaxError") return {};
+                throw error;
+            });
+            return { res, data };
+        }
+
+        // The payment window script is fetched again if it did not load with the page.
+        async function loadRazorpay() {
+            for (let i = 0; i < 2 && !window.Razorpay; i++) {
+                await new Promise(done => {
+                    const script = document.createElement("script");
+                    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+                    script.onload = script.onerror = done;
+                    setTimeout(done, 15000);
+                    document.head.append(script);
+                });
+            }
+            if (!window.Razorpay) throw new Error("The payment window could not be loaded. No money was taken. Please check your internet and try again.");
+        }
+
+        // Asks the store whether the order is paid, one question at a time, and straight away
+        // when the customer comes back from a UPI app.
+        let stopPaymentWatch = () => {};
+        function watchPayment(orderId, total, closeWindow, resetButton) {
+            stopPaymentWatch();
+            let timer = null, running = null, ended = false, deadline = Infinity, onEnd = null;
+            const stop = () => {
+                ended = true;
+                clearTimeout(timer);
+                document.removeEventListener("visibilitychange", onReturn);
+            };
+            const ask = async () => {
+                let data = null;
+                try { data = (await paymentRequest("/api/payment/check-status/" + orderId, null, 15000)).data; } catch(e) {}
+                if (ended) return;
+                if (data && data.cancelled) {
+                    stop();
+                    closeWindow();
+                    showPaidButCancelled(data.message);
+                    resetButton();
+                } else if (data && data.success && data.isPaid && data.order) {
+                    stop();
+                    closeWindow();
+                    try { localStorage.removeItem("pending_arshith_order_id"); } catch(e) {}
+                    finishOrder(data.order._id || orderId, "Razorpay (Online)", data.order.razorpayPaymentId || "Paid", total);
+                } else if (Date.now() >= deadline) {
+                    stop();
+                    if (onEnd) onEnd();
+                } else {
+                    timer = setTimeout(look, 3000);
+                }
+            };
+            const look = () => {
+                if (ended) return Promise.resolve();
+                clearTimeout(timer);
+                return running = running || ask().finally(() => { running = null; });
+            };
+            const onReturn = () => { if (!document.hidden) look(); };
+            document.addEventListener("visibilitychange", onReturn);
+            timer = setTimeout(look, 3000);
+            stopPaymentWatch = stop;
+            return { stop, look, stopped: () => ended, endAfter(ms, done) { deadline = Date.now() + ms; onEnd = done; look(); } };
+        }
+
+        // "Email me with news and offers": adds the address to the newsletter list. Never holds up the payment.
+        function saveNewsChoice(email) {
+            if (!document.getElementById("newsCheckbox")?.checked) return;
+            const save = () => paymentRequest("/api/newsletter/subscribers", { email }, 20000).then(({ res }) => { if (!res.ok) throw new Error("not saved"); });
+            save().catch(() => setTimeout(() => save().catch(() => console.warn("The newsletter choice could not be saved.")), 5000));
         }
 
         // Money was taken but the order could not go ahead. Say so once, clearly.
@@ -3407,6 +3423,11 @@
         }
 
         function finishOrder(orderId, paymentMethod, paymentId, total) {
+            const payButton = document.getElementById("payNowBtn");
+            if (payButton) payButton.disabled = false;
+            const payText = document.getElementById("payNowBtnText");
+            if (payText) payText.textContent = payButtonLabel();
+
             // 1. Thoroughly clear cart both in memory array and in localStorage
             if (typeof clearStoreCart === "function") {
                 clearStoreCart();

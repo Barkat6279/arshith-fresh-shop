@@ -4,7 +4,7 @@
   if (window.ArshithSecurityTransport) return;
   window.ArshithSecurityTransport = true;
   const adminPage = location.pathname.startsWith('/admin/');
-  const remote = 'https://arshith-fresh-3wcw.onrender.com';
+  const remote = 'https://arshith-fresh-app.onrender.com';
   // Capacitor and static previews have no API server on their own origin.
   const bundled = location.origin === 'https://localhost' || location.origin.startsWith('capacitor:');
   const staticPreview = ['localhost','127.0.0.1','[::1]'].includes(location.hostname) &&

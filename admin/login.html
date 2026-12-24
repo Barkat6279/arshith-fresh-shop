@@ -118,7 +118,7 @@
 
     document.addEventListener('session-slow', () => {
       const button = loginForm.querySelector('button[type="submit"]');
-      if (button.disabled) button.textContent = 'Waking up the server...';
+      if (button.disabled) button.textContent = 'Still connecting, please wait...';
     });
 
     // Helper function: Display error message banner

@@ -10,6 +10,8 @@ const safeOrder = order => {
   delete value.razorpaySignature;
   return value;
 };
+// The reason in the server log, never a key, customer or payment detail.
+const logGateway = (step, error) => console.error(`[Payment] ${step} failed:`, error?.statusCode || error?.code || error?.name || 'unknown', String(error?.error?.description || '').slice(0, 200));
 const refundDue = order => order.status === 'Cancelled' && order.isPaid;
 const refundMessage = 'We received your payment, but this order was cancelled: it was sold out, or cancelled before the payment finished. Your money will be returned to your original payment method within 5 to 7 working days.';
 function createPaymentRouter({ Order, mongoose, quote, reconcile, gateway, maintenance, publicKey, webhookSecret, onPaid = async () => {} }) {
@@ -54,6 +56,7 @@ function createPaymentRouter({ Order, mongoose, quote, reconcile, gateway, maint
       await order.save();
       res.status(201).json({ success: true, order: paymentOrder, dbOrderId: String(order._id), key: provider.keyId, orderToken: token || undefined, quote: { totalPrice: pricing.totalPrice } });
     } catch (error) {
+      logGateway('create-order', error);
       await Order.updateOne({ _id: order._id, isPaid: false }, { $set: { paymentStatus: 'failed' } }).catch(() => {});
       fail(503, 'PAYMENT_GATEWAY_UNAVAILABLE');
     }
@@ -66,7 +69,7 @@ function createPaymentRouter({ Order, mongoose, quote, reconcile, gateway, maint
     const { razorpay_payment_id: id, razorpay_signature: signature, razorpay_order_id: suppliedOrder } = req.body;
     if (!/^pay_[A-Za-z0-9]+$/.test(String(id || '')) || suppliedOrder !== order.razorpayOrderId
         || !verifyHmac(order.razorpayOrderId + '|' + id, signature, provider.keySecret)) fail(400, 'INVALID_PAYMENT_SIGNATURE');
-    const payment = await provider.client.payments.fetch(id);
+    const payment = await provider.client.payments.fetch(id).catch(error => { logGateway('verify', error); throw error; });
     const updated = await reconcile(order._id, payment);
     void onPaid(order._id).catch(() => {});
     if (refundDue(updated)) return res.status(409).json({ success: false, isPaid: true, cancelled: true, code: 'ORDER_CANCELLED_REFUND_DUE', message: refundMessage, order: safeOrder(updated) });
@@ -80,7 +83,7 @@ function createPaymentRouter({ Order, mongoose, quote, reconcile, gateway, maint
     const paid = value => res.json(refundDue(value) ? { success: false, isPaid: true, cancelled: true, message: refundMessage, order: safeOrder(value) } : { success: true, isPaid: true, order: safeOrder(value) });
     if (order.isPaid) return paid(order);
     if (!order.razorpayOrderId) return res.json({ success: true, isPaid: false });
-    const payments = await gateway().client.orders.fetchPayments(order.razorpayOrderId);
+    const payments = await gateway().client.orders.fetchPayments(order.razorpayOrderId).catch(error => { logGateway('check-status', error); throw error; });
     const captured = payments.items?.find(payment => payment.status === 'captured' && payment.captured === true);
     if (!captured) return res.json({ success: true, isPaid: false, order: safeOrder(order) });
     const updated = await reconcile(order._id, captured);
@@ -101,7 +104,7 @@ function createPaymentRouter({ Order, mongoose, quote, reconcile, gateway, maint
     if (!order) fail(404, 'ORDER_NOT_FOUND');
     // Re-fetch from Razorpay; a signed notification alone cannot substitute a
     // different amount, order association or captured status.
-    const confirmed = await gateway().client.payments.fetch(payment.id);
+    const confirmed = await gateway().client.payments.fetch(payment.id).catch(error => { logGateway('webhook', error); throw error; });
     if (confirmed.order_id !== payment.order_id || confirmed.id !== payment.id || confirmed.amount !== payment.amount || confirmed.currency !== payment.currency || confirmed.status !== payment.status || payment.captured !== true) fail(400, 'WEBHOOK_PAYMENT_MISMATCH');
     await reconcile(order._id, confirmed);
     void onPaid(order._id).catch(() => {});

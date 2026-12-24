@@ -18,7 +18,7 @@ test('website and Android transport preserve payloads/public single-flight reads
     const window = { fetch: async (url, opts) => { calls.push({ url: String(url), opts }); return new Response(JSON.stringify(String(url).includes('create-order') ? { success: true, dbOrderId: 'order1', orderToken: 'test-order-capability' } : { success: true })); } };
     const context = { window, location: { href: origin + '/pages/checkout.html', origin, pathname: '/pages/checkout.html' }, localStorage, sessionStorage, URL, Headers, JSON, atob };
     vm.runInNewContext(source, context);
-    const api = 'https://arshith-fresh-3wcw.onrender.com';
+    const api = 'https://arshith-fresh-app.onrender.com';
     await window.fetch(api + '/api/products', { cache: 'no-store' }); assert(!calls.at(-1).opts.headers);
     const body = JSON.stringify({ totalPrice: 250, dbOrderId: 'order1' });
     await window.fetch(api + '/api/payment/create-order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });

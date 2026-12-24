@@ -129,7 +129,12 @@
       window.openWishlistModal?.();
     } else if (!event.ctrlKey && !event.metaKey && !event.shiftKey && item.href) {
       const url = new URL(item.href);
-      if ((url.pathname === location.pathname && url.search === location.search) || (item.dataset.section === 'home' && activeSection() === 'home')) event.preventDefault();
+      if (item.dataset.section === 'home' && /^\/(index\.html)?$/.test(location.pathname)) {
+        // Already at home: load the newest products and offers, from the top.
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        location.reload();
+      } else if (url.pathname === location.pathname && url.search === location.search) event.preventDefault();
     }
   });
   document.addEventListener('arshith:cartChanged', updateCart);

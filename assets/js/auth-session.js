@@ -23,6 +23,8 @@
       'arshith_admin_session', 'arshith_admin_email', 'arshith_admin_logged_in']) localStorage.removeItem(item);
     localStorage.removeItem('arshith_user_coins');
     localStorage.removeItem('arshith_checkout_details');
+    // No payment reminder for somebody who signed out.
+    if (native) Promise.resolve().then(() => window.Capacitor.nativePromise('Reminders', 'paymentDone', {})).catch(() => {});
   }
   const native = window.Capacitor?.getPlatform?.() === 'android';
   const invalid = () => Object.assign(Error('Sign in again.'), {status:401});

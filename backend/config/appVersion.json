@@ -1,8 +1,8 @@
 {
-  "versionCode": 5,
-  "versionName": "1.4",
-  "url": "https://raw.githubusercontent.com/Barkat6279/arshith-fresh-shop/app-v5/Arshith-Fresh-5.apk",
-  "sha256": "cbd11caf14dee3d6340d4abf6e993775567128b39840585535d7463c9d025e25",
-  "size": 76036777,
-  "notes": "New opening and icon. Easier address and payment at checkout."
+  "versionCode": 6,
+  "versionName": "1.5",
+  "url": "https://raw.githubusercontent.com/Barkat6279/arshith-fresh-shop/app-v6/Arshith-Fresh-6.apk",
+  "sha256": "3cf16559b00dab51cb6c897eed8277bd6aa4565f63d005655b8bc20fa4546bde",
+  "size": 72926760,
+  "notes": "Faster opening animation."
 }

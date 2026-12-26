@@ -89,3 +89,21 @@ npm run seed
 ### 3. Open the Frontend
 - **Customer Store**: Open [index.html](file:///c:/Users/Phani%20Chand/OneDrive/Desktop/folder3/index.html) or run with Live Server.
 - **Admin Dashboard**: Open [admin/dashboard.html](file:///c:/Users/Phani%20Chand/OneDrive/Desktop/folder3/admin/dashboard.html).
+
+## Build the Android app
+
+From the repository root, use Node 24, Java 21 or later, and Android SDK 37. Set
+`JAVA_HOME` and `ANDROID_HOME` or configure the SDK in Android Studio.
+
+```bash
+npm ci --ignore-scripts
+npm run sync:android
+cd android
+./gradlew :app:assembleRelease
+```
+
+On Windows, run `.\gradlew.bat :app:assembleRelease` in the last step. The
+release build is unsigned. Sign the APK outside the repository with the
+certificate used for the installed app to support in-place updates. The
+`assembleLocalTest` variant uses `com.arshithfresh.app.localtest` and a local
+backend on port 5001.

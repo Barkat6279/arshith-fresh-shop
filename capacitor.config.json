@@ -1,0 +1,14 @@
+{
+  "appId": "com.arshithfresh.app",
+  "appName": "Arshith Fresh",
+  "loggingBehavior": "none",
+  "webDir": "www",
+  "plugins": {
+    "SystemBars": {
+      "style": "LIGHT",
+      "hidden": false,
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "auto"
+    }
+  }
+}

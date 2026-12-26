@@ -1,0 +1,17 @@
+{
+  "appId": "com.arshithfresh.app.localtest",
+  "appName": "Arshith Fresh Local",
+  "loggingBehavior": "none",
+  "webDir": "www",
+  "plugins": {
+    "SystemBars": {
+      "style": "LIGHT",
+      "hidden": false,
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "auto"
+    }
+  },
+  "server": {
+    "url": "http://localhost:5001"
+  }
+}

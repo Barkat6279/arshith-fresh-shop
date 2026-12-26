@@ -20,11 +20,12 @@
         if (!opening?.ready) return resolve();
         opening.ready().then(resolve, resolve);
       }));
-      document.addEventListener('DOMContentLoaded', () => {
-        // A slow picture must not hold the page back.
-        const late = setTimeout(drawn, 1500);
-        window.addEventListener('load', () => { clearTimeout(late); drawn(); }, { once: true });
-      }, { once: true });
+      // The document and deferred scripts are ready. Images can keep loading in the page.
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', drawn, { once: true });
+      } else {
+        drawn();
+      }
       setTimeout(resolve, 12000);
     });
   }

@@ -21,3 +21,11 @@ backend/test/.runtime/
 # Old project copies that contain private settings. Never upload.
 project_codebase.zip
 ALL_CODE.md
+
+# Generated Capacitor web assets and private local settings
+/www/
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
